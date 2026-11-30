@@ -1,0 +1,772 @@
+<!--
+  Mockup 11 · Mort's Quiz Night
+  Combines 01 The Groundskeeper and 05 Place Your Bets: Mort IS the quiz host and the whole flow is one conversation.
+  Jackbox principles: host voice / illusion of awareness (RESEARCH.md #1) and TV pacing (#4),
+  pick-one controls and one task at a time (#2, #3), and time to laughter (#5).
+  What changes vs. the current site:
+  - Entry, results, tombstone, tarot and share run as one quiz-show episode, with Mort reacting in one line per step.
+  - Number entry is voiced: Mort comments on each ball and reads out range/duplicate errors (plain field errors too).
+  - The frequency stats buried in the tombstone paragraph become 3 timed rounds (10s lantern wick, pausable) with a bar reveal.
+  - The tombstone gets the score carved on it, and tarot becomes bonus round 4: guess the Present card, then deal one per tap.
+  - The share card carries the score ("I got X/4 shovels"); "Skip the chatter" swaps in plain text with no typing and no timer.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mort's Quiz Night · Lotto Graveyard mockup 11</title>
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  body { background: var(--ink); color: var(--cream); min-height: 100vh; }
+  /* Set chrome: marquee bar with brand, chatter toggle, shovel scoreboard */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 12px 14px; border-bottom: 6px dotted var(--mustard); }
+  .brand { order: 1; flex-basis: 100%; font-size: 17px; color: var(--mustard); }
+  .brand small { display: block; font: 700 11px var(--body); color: var(--tan); letter-spacing: .04em; }
+  .board { order: 3; margin-left: auto; display: flex; align-items: center; gap: 6px; background: var(--mustard); color: var(--ink); border: var(--b); box-shadow: 4px 4px 0 var(--red); padding: 6px 10px; font-family: var(--display); }
+  .board-lbl { font-size: 11px; }
+  .board-n { font-size: 18px; min-width: 2.2em; text-align: right; }
+  .shovels { display: flex; gap: 1px; }
+  .shovel { width: 15px; height: 20px; opacity: .25; }
+  .shovel.on { opacity: 1; }
+  .shovel.bonus path { stroke-dasharray: 3 2; }
+  .chatter { order: 2; min-height: 44px; padding: 0 10px; font: 700 13px var(--body); background: var(--ink); color: var(--cream); border: 3px solid var(--mustard); }
+  .chatter[aria-pressed="true"] { background: var(--mustard); color: var(--ink); }
+  .pips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; list-style: none; margin: 0; padding: 10px 8px; }
+  .pips li { font: 10px var(--display); color: var(--tan); padding: 4px 5px 3px; border: 2px solid var(--brown); }
+  .pips li.done { background: var(--brown); color: var(--cream); }
+  .pips li.on { background: var(--mustard); color: var(--ink); border-color: var(--mustard); }
+
+  main.set { max-width: 1200px; margin: 0 auto; padding: 6px 12px 24px; display: grid; gap: 22px; }
+
+  /* Host column: Mort on his podium + bubble */
+  .host-col { display: flex; gap: 12px; align-items: flex-start; }
+  .figure { flex: 0 0 92px; display: grid; justify-items: center; }
+  #mort { width: 100%; height: auto; display: block; margin-bottom: -3px; background: var(--cream); border: 3px solid var(--mustard); border-bottom: 0; }
+  .podium { width: 100%; background: var(--mustard); color: var(--ink); border: var(--b); box-shadow: 4px 4px 0 var(--red); text-align: center; padding: 4px 2px 6px; position: relative; }
+  .podium::before { content: ""; position: absolute; left: -9px; right: -9px; top: -9px; height: 8px; background: var(--cream); border: var(--b); }
+  .podium b { font: 400 16px var(--display); display: block; }
+  .podium small { font: 700 10px/1.1 var(--body); display: block; }
+  .bulbs { display: flex; justify-content: center; gap: 5px; margin-top: 4px; }
+  .bulbs i { width: 8px; height: 8px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+  .mouth-open { display: none; transform-origin: 95px 165px; transform-box: view-box; }
+  .talking .mouth-open { display: inline; animation: yap .16s steps(2) infinite; }
+  .talking .mouth-shut { display: none; }
+  @keyframes yap { 50% { transform: scaleY(.3); } }
+  .spade { transform-origin: 160px 220px; transform-box: view-box; }
+  .digging .spade { animation: dig .5s ease-in-out 3; }
+  @keyframes dig { 50% { transform: rotate(-14deg); } }
+  /* Lantern flame, shared by Mort's lantern and the wick timer lantern */
+  .flame { transform-origin: 14px 208px; transform-box: view-box; }
+  .lit .flame { animation: flick .3s steps(2) infinite; }
+  .paused .flame { animation: none; }
+  .dark .flame { visibility: hidden; }
+  .dark .glass { fill: var(--brown); }
+  @keyframes flick { 50% { transform: scale(.8, 1.15); } }
+
+  .bubble { flex: 1; min-width: 0; position: relative; background: var(--paper); color: var(--ink); border: var(--b); box-shadow: 6px 6px 0 var(--mustard); padding: 12px 14px 20px; min-height: 130px; font: 800 17px/1.3 var(--body); cursor: pointer; }
+  .bubble::before, .bubble::after { content: ""; position: absolute; border: solid transparent; }
+  .bubble::before { top: 26px; left: -21px; border-width: 10px 20px 10px 0; border-right-color: var(--ink); }
+  .bubble::after { top: 29px; left: -14px; border-width: 7px 14px 7px 0; border-right-color: var(--paper); }
+  .ghost { visibility: hidden; }
+  .caret { display: inline-block; width: .5em; border-bottom: 4px solid var(--red); margin-left: 2px; animation: blink .7s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hint { position: absolute; right: 8px; bottom: 4px; font: 700 11px var(--body); color: var(--brown); }
+
+  /* Play area */
+  .panel { background: var(--cream); color: var(--ink); border: var(--b); box-shadow: 6px 6px 0 var(--mustard); padding: 16px 14px; display: grid; gap: 14px; align-content: start; }
+  .kicker { font: 13px var(--display); color: var(--red); margin: 0; }
+  .waiting { margin: 0; font-weight: 800; color: var(--brown); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .chip { font: 700 11px var(--body); background: var(--ink); color: var(--mustard); padding: 3px 7px; }
+  .linkish { background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; font-weight: 800; justify-self: start; }
+  .rundown { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: r; }
+  .rundown li { display: flex; gap: 10px; align-items: center; background: var(--paper); border: 2px solid var(--ink); padding: 8px 10px; font-weight: 700; }
+  .rundown b { font: 400 13px var(--display); background: var(--ink); color: var(--mustard); padding: 3px 7px; flex: 0 0 auto; }
+
+  .fields { display: flex; flex-wrap: wrap; gap: 7px; }
+  .field { display: grid; gap: 4px; justify-items: center; font: 700 11px var(--body); }
+  .field input { width: 46px; height: 46px; border-radius: 50%; border: var(--b); background: var(--paper); text-align: center; font: 18px var(--display); color: var(--ink); box-shadow: var(--shadow); padding: 0; }
+  .field.pb input { background: var(--red); color: var(--paper); }
+  .field input[aria-invalid="true"] { box-shadow: var(--shadow-red); border-style: dashed; }
+  .errors { color: var(--red); font-weight: 800; min-height: 1.4em; margin: 0; }
+
+  /* Lantern wick timer (05's fuse, relit) */
+  .fuse-row { display: flex; align-items: center; gap: 8px; }
+  .lantern { flex: 0 0 auto; width: 30px; height: 50px; }
+  .fuse { position: relative; flex: 1; height: 14px; border-bottom: 3px dashed var(--brown); }
+  .fuse-live { position: absolute; left: 0; bottom: -3px; height: 9px; width: 100%; background: var(--paper); border: 2px solid var(--ink); }
+  .spark { position: absolute; right: -14px; top: -11px; width: 26px; height: 26px; background: var(--mustard);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: sparkle .18s steps(2) infinite; }
+  .spark::after { content: ""; position: absolute; inset: 8px; background: var(--red); border-radius: 50%; }
+  .fuse.paused .spark { animation: none; background: var(--tan); }
+  .fuse.out .spark { display: none; }
+  @keyframes sparkle { 50% { transform: scale(.7) rotate(25deg); } }
+  .secs { font-family: var(--display); min-width: 26px; text-align: right; }
+  .pause { min-height: 44px; min-width: 44px; padding: 0 10px; font-size: 13px; }
+
+  /* Answer buttons (from 05) */
+  .answers { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; padding: 4px 6px 6px 0; }
+  .ans { position: relative; display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 10px 12px 10px 10px; text-align: left; font: 24px var(--display); color: var(--ink); border: var(--b); box-shadow: 6px 6px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+  .ans:nth-child(4n+1) { background: var(--mustard); transform: rotate(-1.5deg); }
+  .ans:nth-child(4n+2) { background: var(--paper); transform: rotate(1.2deg); }
+  .ans:nth-child(4n+3) { background: var(--red); color: var(--paper); transform: rotate(-.8deg); }
+  .ans:nth-child(4n+4) { background: var(--paper); transform: rotate(1.6deg); }
+  .ans:not(:disabled):hover { box-shadow: 9px 9px 0 var(--ink); }
+  .ans:not(:disabled):active { box-shadow: 1px 1px 0 var(--ink); transform: translate(5px, 5px); }
+  .letter { flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; background: var(--ink); color: var(--mustard); font: 16px var(--display); border-radius: 50%; }
+  .ans small { display: block; font: 700 13px/1.2 var(--body); }
+  .ans:disabled { cursor: default; opacity: .45; }
+  .ans.correct, .ans.picked { opacity: 1; }
+  .ans .tag { position: absolute; right: -6px; top: -14px; font-size: 11px; padding: 3px 6px; border: var(--b); transform: rotate(6deg); }
+  .ans.correct .tag { background: var(--ink); color: var(--mustard); }
+  .ans.picked:not(.correct) .tag { background: var(--paper); color: var(--red); }
+  .ans.picked:not(.correct) .val { text-decoration: line-through 4px; }
+
+  .reveal { border-top: 3px dashed var(--ink); padding-top: 12px; display: grid; gap: 8px; }
+  .verdict { font-size: 26px; }
+  .verdict.right { color: var(--brown); }
+  .verdict.wrong, .verdict.time { color: var(--red); }
+  .fact { margin: 0; font-weight: 800; }
+  .bars { display: grid; gap: 6px; margin: 4px 0; padding: 0; list-style: none; }
+  .bar { display: grid; grid-template-columns: 66px 1fr 46px; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+  .bar .track { display: block; height: 20px; border: var(--b); background: var(--paper); }
+  .bar .fill { display: block; height: 100%; background: var(--tan); border-right: 3px solid var(--ink); width: 0; transition: width .6s steps(8); }
+  .bar.star .fill { background: var(--mustard); }
+  .bar .n { font-family: var(--display); }
+  .note { font-size: 13px; margin: 0; }
+
+  /* Tombstone with the score carved in */
+  .stone { justify-self: center; width: min(100%, 360px); background: var(--tan); border: var(--b); border-radius: 26px 26px 0 0; box-shadow: 8px 8px 0 var(--red); padding: 24px 16px 18px; text-align: center; display: grid; gap: 10px; }
+  .stone h2 { font-size: 32px; }
+  .stone .row { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+  .stone .ball { width: 38px; height: 38px; font-size: 14px; }
+  .epitaph { font: italic 700 17px/1.35 var(--body); margin: 0; }
+  .carved { justify-self: center; font: 22px var(--display); color: var(--brown); text-shadow: 1px 1px 0 var(--cream); border: 3px solid var(--brown); padding: 6px 12px; }
+  .dates { font: 12px var(--display); margin: 0; }
+  .dirt { height: 18px; background: var(--brown); border: var(--b); width: min(100%, 400px); justify-self: center; margin-top: -17px; }
+
+  /* Bonus round: guess the Present, then deal */
+  .guess { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px 4px 6px 0; }
+  .opt { display: grid; gap: 6px; justify-items: center; padding: 8px 6px 10px; border: var(--b); box-shadow: 6px 6px 0 var(--ink); font: 15px var(--display); color: var(--ink); transition: transform .1s, box-shadow .1s; }
+  .opt:nth-child(1) { background: var(--mustard); transform: rotate(-1.5deg); }
+  .opt:nth-child(2) { background: var(--paper); transform: rotate(1.2deg); }
+  .opt:nth-child(3) { background: var(--red); color: var(--paper); transform: rotate(-.8deg); }
+  .opt:not(:disabled):active { box-shadow: 1px 1px 0 var(--ink); transform: translate(5px, 5px); }
+  .opt:disabled { cursor: default; opacity: .45; }
+  .opt.picked { opacity: 1; outline: 4px dashed var(--ink); outline-offset: 3px; }
+  .mat { display: block; width: 100%; background: var(--paper); border: var(--b); padding: 5px; }
+  .mat img { display: block; width: 100%; aspect-ratio: 7 / 12; object-fit: cover; border: 2px solid var(--ink); }
+  .yourguess { margin: 0; font-weight: 800; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .card { text-align: center; display: grid; gap: 6px; align-content: start; }
+  .card .lbl, .card .name { margin: 0; font: 12px var(--display); }
+  .card .name { font: 800 13px/1.2 var(--body); min-height: 2.4em; }
+  .card button.mat { box-shadow: var(--shadow); }
+  .card button.mat:disabled { cursor: default; }
+  .card.later button.mat { opacity: .45; }
+  .card.now button.mat { box-shadow: var(--shadow-red); transform: rotate(-2deg); }
+  .card.flip .mat { animation: flip .5s steps(6); }
+  @keyframes flip { 50% { transform: scaleX(0); } }
+
+  /* Share */
+  .share-card { justify-self: center; width: min(100%, 400px); aspect-ratio: 4 / 5; background: var(--mustard); color: var(--ink); border: var(--b); box-shadow: 8px 8px 0 var(--paper); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .share-card .chip { align-self: flex-start; font: 12px var(--display); padding: 4px 8px; }
+  .share-card h2 { font-size: 34px; }
+  .share-card .row { display: flex; gap: 4px; flex-wrap: wrap; }
+  .share-card .ball { width: 36px; height: 36px; font-size: 13px; }
+  .share-card p { margin: 0; font-weight: 800; }
+  .sharetext { margin: 0; font: 700 13px var(--body); background: var(--paper); border: 2px dashed var(--ink); padding: 8px 10px; overflow-wrap: anywhere; }
+
+  .stepnav { display: flex; justify-content: space-between; gap: 12px; }
+  .stepnav .btn[disabled] { opacity: .4; cursor: not-allowed; }
+  .stepnav .btn:not(.btn-primary) { background: var(--cream); color: var(--ink); }
+
+  /* Skip the chatter: plain text, no host, no typing, no timer */
+  body.quiet .figure, body.quiet .hint, body.quiet .bubble::before, body.quiet .bubble::after { display: none; }
+  body.quiet .bubble { min-height: 0; font-size: 17px; box-shadow: none; background: var(--cream); cursor: default; }
+  .legal { color: var(--tan); }
+
+  @media (min-width: 960px) {
+    .top { padding: 14px 24px 16px; }
+    .brand { font-size: 22px; flex-basis: auto; }
+    .pips li { font-size: 11px; padding: 4px 8px 3px; }
+    .chatter { order: 2; margin-left: auto; }
+    .board { order: 3; margin-left: 0; padding: 8px 14px; }
+    .shovel { width: 22px; height: 28px; }
+    .board-n { font-size: 26px; }
+    main.set { grid-template-columns: minmax(360px, 5fr) 6fr; gap: 40px; padding: 18px 24px 32px; align-items: start; }
+    .host-col { flex-direction: column-reverse; align-items: stretch; gap: 34px; position: sticky; top: 16px; }
+    .figure { flex: none; width: 210px; margin-left: 10px; }
+    .podium b { font-size: 26px; }
+    .podium small { font-size: 12px; }
+    .bubble { font-size: 25px; padding: 22px 24px 28px; min-height: 210px; }
+    .bubble::before { top: auto; bottom: -29px; left: 96px; border-width: 26px 16px 0 16px; border-color: var(--ink) transparent transparent; }
+    .bubble::after { top: auto; bottom: -20px; left: 100px; border-width: 20px 12px 0 12px; border-color: var(--paper) transparent transparent; }
+    .play { grid-column: 2; grid-row: 1; }
+    .host-col { grid-column: 1; grid-row: 1; }
+    .panel { padding: 26px; gap: 18px; }
+    .answers { gap: 22px; }
+    .ans { min-height: 140px; flex-direction: column; justify-content: center; text-align: center; font-size: 34px; }
+    .fields { gap: 12px; }
+    .field input { width: 66px; height: 66px; font-size: 24px; }
+    .guess { gap: 22px; }
+    .cards { gap: 20px; }
+    body.quiet main.set { grid-template-columns: 1fr; max-width: 820px; }
+    body.quiet .play, body.quiet .host-col { grid-column: 1; grid-row: auto; position: static; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">Mort's Quiz Night<small>LOTTO GRAVEYARD · LIVE FROM PLOT 6</small></h1>
+  <div class="board" title="Score in shovels"><span class="board-lbl">SHOVELS</span><span class="shovels" id="shovels" aria-hidden="true"></span><span class="board-n" id="scoreN" aria-hidden="true">0/4</span><span class="sr-only" id="scoreSr" aria-live="polite"></span></div>
+  <button class="chatter" id="chatter" type="button" aria-pressed="false">Skip the chatter</button>
+</header>
+<ol class="pips" id="pips" aria-label="Progress">
+  <li>Hello</li><li>Ticket</li><li>R1</li><li>R2</li><li>R3</li><li>Stone</li><li>Cards</li><li>Share</li>
+</ol>
+
+<main class="set" id="stage">
+  <section class="host-col" aria-label="Host">
+    <div class="figure" aria-hidden="true">
+      <svg id="mort" viewBox="-8 0 208 240">
+        <g class="spade">
+          <rect x="150" y="24" width="30" height="10" fill="#5A3E22" stroke="#1B1A17" stroke-width="4"/>
+          <rect x="160" y="30" width="10" height="160" fill="#5A3E22" stroke="#1B1A17" stroke-width="4"/>
+          <path d="M146 188 h38 v22 q-19 26 -38 0 z" fill="#E8C79A" stroke="#1B1A17" stroke-width="5"/>
+        </g>
+        <path d="M78 196 v26 h-16 M112 196 v26 h16" fill="none" stroke="#1B1A17" stroke-width="7" stroke-linecap="square"/>
+        <path d="M40 160 L16 178" stroke="#1B1A17" stroke-width="7"/>
+        <path d="M3 184 q11 -16 22 0" fill="none" stroke="#1B1A17" stroke-width="4"/>
+        <rect x="0" y="182" width="28" height="6" fill="#1B1A17"/>
+        <rect class="glass" x="3" y="188" width="22" height="26" fill="#FFF6DC" stroke="#1B1A17" stroke-width="4"/>
+        <path class="flame" d="M14 192 q7 9 0 17 q-7 -8 0 -17z" fill="#F2C230" stroke="#C8402F" stroke-width="2"/>
+        <rect x="0" y="214" width="28" height="6" fill="#1B1A17"/>
+        <circle cx="95" cy="140" r="62" fill="#FFF" stroke="#1B1A17" stroke-width="6"/>
+        <path d="M150 140 L165 120" stroke="#1B1A17" stroke-width="7"/>
+        <circle cx="165" cy="118" r="9" fill="#FFF" stroke="#1B1A17" stroke-width="5"/>
+        <rect x="40" y="76" width="110" height="12" fill="#1B1A17"/>
+        <rect x="60" y="22" width="70" height="58" fill="#1B1A17"/>
+        <rect x="60" y="62" width="70" height="10" fill="#C8402F"/>
+        <path d="M68 116 l22 8 M122 116 l-22 8" stroke="#1B1A17" stroke-width="6"/>
+        <circle cx="80" cy="134" r="6" fill="#1B1A17"/><circle cx="110" cy="134" r="6" fill="#1B1A17"/>
+        <path class="mouth-shut" d="M80 168 q15 -8 30 0" fill="none" stroke="#1B1A17" stroke-width="5"/>
+        <ellipse class="mouth-open" cx="95" cy="165" rx="12" ry="9" fill="#1B1A17"/>
+        <text x="95" y="194" text-anchor="middle" font-family="Bungee, Impact" font-size="13" fill="#1B1A17">6 FT</text>
+      </svg>
+      <div class="podium"><b>MORT</b><small>your quizmaster</small><span class="bulbs"><i></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="bubble" id="bubble" tabindex="-1" role="group" aria-label="Mort says">
+      <span id="line" aria-hidden="true"></span><span class="caret" id="caret" aria-hidden="true" hidden></span><span class="ghost" id="ghost" aria-hidden="true"></span>
+      <span class="hint" id="hint" aria-hidden="true" hidden>tap to hurry him</span>
+    </div>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </section>
+
+  <section class="play" aria-label="Quiz">
+    <div class="panel" data-panel="hello">
+      <p class="kicker">TONIGHT'S RUNNING ORDER</p>
+      <ol class="rundown">
+        <li><b>TICKET</b>Your 5 white balls + Powerball, typed or scanned</li>
+        <li><b>R1–R3</b>Three questions on how your numbers did · 10s each</li>
+        <li><b>STONE</b>Tombstone, epitaph, score carved in</li>
+        <li><b>CARDS</b>Bonus round: your three tarot cards</li>
+        <li><b>SHARE</b>Your card, your shovels</li>
+      </ol>
+      <p class="note">Scored in shovels. No prizes. Very on brand.</p>
+    </div>
+
+    <div class="panel" data-panel="ticket" hidden>
+      <p class="kicker">TONIGHT'S CONTESTANTS</p>
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="sr-only">Your ticket: five white balls from 1 to 69 and a Powerball from 1 to 26</legend>
+        <div class="fields" id="fields"></div>
+      </fieldset>
+      <p class="errors" id="errors" aria-live="polite"></p>
+      <div class="actions"><button class="btn" id="scan" type="button">Scan ticket instead</button><span class="chip">sample data: scan fills the sample ticket</span></div>
+      <button class="linkish" id="sample" type="button">Use the sample ticket</button>
+    </div>
+
+    <div class="panel" data-panel="round" hidden>
+      <p class="kicker" id="kicker">ROUND 1 OF 3</p>
+      <p class="waiting" id="waiting">Mort's reading the question… (tap his bubble to hurry him)</p>
+      <div class="fuse-row" id="fuseRow" hidden>
+        <svg class="lantern" viewBox="-1 172 30 50" aria-hidden="true">
+          <path d="M3 184 q11 -16 22 0" fill="none" stroke="#1B1A17" stroke-width="4"/>
+          <rect x="0" y="182" width="28" height="6" fill="#1B1A17"/>
+          <rect class="glass" x="3" y="188" width="22" height="26" fill="#FFF6DC" stroke="#1B1A17" stroke-width="4"/>
+          <path class="flame" d="M14 192 q7 9 0 17 q-7 -8 0 -17z" fill="#F2C230" stroke="#C8402F" stroke-width="2"/>
+          <rect x="0" y="214" width="28" height="6" fill="#1B1A17"/>
+        </svg>
+        <div class="fuse" id="fuse" role="progressbar" aria-label="Lantern wick, seconds left" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10">
+          <div class="fuse-live" id="fuseLive"><span class="spark"></span></div>
+        </div>
+        <span class="secs" id="secs" aria-hidden="true">10</span>
+        <button class="btn pause" id="pause" type="button" aria-pressed="false">❚❚ PAUSE</button>
+      </div>
+      <div class="answers" id="answers" role="group" hidden></div>
+      <div class="reveal" id="reveal" hidden aria-live="polite">
+        <h2 class="verdict" id="verdict"></h2>
+        <p class="fact" id="fact"></p>
+        <ul class="bars" id="bars"></ul>
+        <p class="note" id="note"></p>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="stone" hidden>
+      <div class="stone" id="stone">
+        <h2>Here lies</h2>
+        <div class="row" aria-label="7, 14, 22, 31, 38, Powerball 9"><span class="ball">07</span><span class="ball">14</span><span class="ball hit">22</span><span class="ball">31</span><span class="ball hit">38</span><span class="ball pb">09</span></div>
+        <p class="epitaph">“Checked 1,497 times. Came within two balls and a red one, once, in October. Rest easy.”</p>
+        <p class="carved" id="carved">SHOVELS: 0/3</p>
+        <p class="dates">3 JAN 2015 – 21 NOV 2026 · NEVER WON</p>
+      </div>
+      <div class="dirt" aria-hidden="true"></div>
+      <p class="note" style="text-align:center">Yellow balls: your closest call, 12 Oct 2026 (22 · 28 · 38 · 51 · 69, PB 09).</p>
+    </div>
+
+    <div class="panel" data-panel="cards" hidden>
+      <p class="kicker">BONUS ROUND 4 · THE CARDS · WORTH 1 SHOVEL</p>
+      <p class="waiting" id="cardWait">Mort's shuffling… (tap his bubble to hurry him)</p>
+      <div class="guess" id="guess" role="group" aria-label="Which card shows up as your Present?" hidden></div>
+      <div id="dealWrap" hidden>
+        <p class="yourguess" id="yourGuess"></p>
+        <div class="cards" id="deal" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="share" hidden>
+      <div class="share-card" id="shareCard">
+        <span class="chip">MORT'S QUIZ NIGHT</span>
+        <h2 id="shareBig">I got 0/4 shovels</h2>
+        <div class="row" aria-label="7, 14, 22, 31, 38, Powerball 9"><span class="ball">07</span><span class="ball">14</span><span class="ball">22</span><span class="ball">31</span><span class="ball">38</span><span class="ball pb">09</span></div>
+        <p>Never won in 1,497 drawings. Closest: 2 whites + PB, 12 Oct 2026.</p>
+        <p style="font-weight:700">Page of Cups · Death · King of Pentacles</p>
+      </div>
+      <p class="sharetext" id="shareText"></p>
+      <div class="actions">
+        <button class="btn btn-primary" id="copy" type="button">Copy share text</button>
+        <button class="btn" id="again" type="button">Play again</button>
+      </div>
+      <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+    </div>
+
+    <nav class="stepnav" aria-label="Quiz steps" style="margin-top:20px">
+      <button class="btn" id="back" type="button">← Back</button>
+      <button class="btn btn-primary" id="next" type="button">Next</button>
+    </nav>
+  </section>
+</main>
+
+<footer class="legal">For entertainment only. If playing stops being fun, call 1-800-522-4700.<br>Rider-Waite tarot imagery (1909, public domain).</footer>
+<a class="mock-label" href="index.html">← All mockups · 11 Mort's Quiz Night</a>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const SAMPLE = [7, 14, 22, 31, 38, 9];
+  const BACK = '../assets/tarot/Cover.jpg';
+  const LIMIT = 10000;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SHOVEL = '<svg class="shovel{c}" viewBox="0 0 22 26"><rect x="9" y="0" width="4" height="13" fill="#1B1A17"/><rect x="5" y="0" width="12" height="3" fill="#1B1A17"/><path d="M3 12h16v6l-8 7-8-7z" fill="#5A3E22" stroke="#1B1A17" stroke-width="2"/></svg>';
+
+  const STEPS = [
+    { id: 'hello', panel: 'hello', next: 'Hand over my ticket →' },
+    { id: 'ticket', panel: 'ticket', next: "Let's dig →" },
+    { id: 'r1', panel: 'round', round: 0 },
+    { id: 'r2', panel: 'round', round: 1 },
+    { id: 'r3', panel: 'round', round: 2 },
+    { id: 'stone', panel: 'stone', next: 'Bonus round →' },
+    { id: 'cards', panel: 'cards', next: 'To the share card →' },
+    { id: 'share', panel: 'share', next: null }
+  ];
+  const LAST = STEPS.length - 1;
+
+  const ROUNDS = [
+    { ask: 'Round one. Your five white balls had a whole year to show off. Which one turned up MOST in the past year?',
+      plain: 'Round 1 of 3: Which of your white balls appeared most in the past year?',
+      opts: [['07', ''], ['14', ''], ['31', ''], ['38', '']], answer: 1, counts: { '07': 8, '31': 12, '38': 10 },
+      right: () => 'Fourteen! Dead right. Fifteen appearances in 157 drawings. Most popular ball at the party, still went home with nothing.',
+      wrong: p => `Not ${p}, I'm afraid. ${p} turned up ${ROUNDS[0].counts[p]} times. Fourteen did 15. Fourteen gets about. Never brings anything home, mind.`,
+      time: () => "Wick's out. It was fourteen: 15 appearances, and not one of them useful. Busy ball. Busy doing nothing.",
+      rightP: () => 'Correct. Ball 14 appeared 15 times in the past year (157 drawings).',
+      wrongP: p => `Not quite. ${p} appeared ${ROUNDS[0].counts[p]} times; 14 appeared most, 15 times.`,
+      timeP: () => "Time's up. Ball 14 appeared most, 15 times in 157 drawings.",
+      fact: 'Ball 14: 15× in 157 drawings. Ball 22 barely bothered: 5×.',
+      bars: [['07', 8], ['14', 15], ['22', 5], ['31', 12], ['38', 10]], max: 15, star: '14',
+      note: 'Past year, 157 drawings. Average for any white ball is about 11.' },
+    { ask: 'Round two. The red one. Powerball 09. How many times did it bother turning up in the past year?',
+      plain: 'Round 2 of 3: How many times did Powerball 09 appear in the past year?',
+      opts: [['0', 'never'], ['4', 'times'], ['11', 'times'], ['26', 'times']], answer: 1,
+      right: () => 'Four! Spot on. The red ball clocked in four days a year and called it a career.',
+      wrong: p => ({ '0': "Not never. It did turn up: four times. Lazy, not dead. Well. Lazy.",
+        '11': "Eleven? That's far too much credit for that ball. Four. It knows the odds are 1 in 26 and it's pacing itself.",
+        '26': "Twenty-six? That ball's never worked that hard in its life. Four times. Four." })[p],
+      time: () => 'Lantern\'s out. It was four. About as often as the red ball could be bothered.',
+      rightP: () => 'Correct. Powerball 09 appeared 4 times in the past year.',
+      wrongP: p => `Not ${p}. Powerball 09 appeared 4 times in the past year.`,
+      timeP: () => "Time's up. Powerball 09 appeared 4 times in the past year.",
+      fact: 'Powerball 09: 4× in 157 drawings, against an average of about 6.',
+      bars: [['PB 09', 4], ['Average', 6]], max: 11, star: 'PB 09',
+      note: '157 drawings ÷ 26 Powerballs ≈ 6 each. Yours came in under par.' },
+    { ask: "Final round. Think back to your numbers' finest hour. Their best-ever match had how many white balls?",
+      plain: 'Round 3 of 3: How many white balls were in your best-ever match?',
+      opts: [['0', 'whites'], ['1', 'white'], ['2', 'whites'], ['5', 'whites']], answer: 2,
+      right: () => 'Two! 22 and 38, plus the red one, on 12 October 2026. The other three balls slept through it.',
+      wrong: p => ({ '0': 'More than none! Two whites, 22 and 38, plus the Powerball, on 12 October 2026. Those two dragged the rest along. Nearly.',
+        '1': "One's too modest. Two: 22 and 38, plus the red one, on 12 October 2026. The other three were having a lie-in.",
+        '5': "Five? If it were five you'd not be chatting to a gravedigger. Two: 22 and 38, plus the Powerball, 12 October 2026." })[p],
+      time: () => 'Lantern\'s out. Best ever: two whites plus the Powerball, 12 October 2026. Three of your balls missed the bus.',
+      rightP: () => 'Correct. Best match: 2 white balls (22, 38) + Powerball on 12 Oct 2026.',
+      wrongP: p => `Not ${p}. Best match: 2 white balls (22, 38) + Powerball on 12 Oct 2026.`,
+      timeP: () => "Time's up. Best match: 2 white balls (22, 38) + Powerball on 12 Oct 2026.",
+      fact: '12 Oct 2026: drawn 22 · 28 · 38 · 51 · 69, PB 09. You had 22, 38 and the 09.',
+      bars: [['0 whites', 1037], ['1 white', 407], ['2 whites', 52], ['3 whites', 1]], max: 1037, star: '2 whites',
+      note: "All 1,497 drawings. The single 3-white night didn't have the Powerball. Typical." }
+  ];
+  const DIG = "Dug through 1,497 drawings, January 2015 to November 2026. Never won. Not once. Right: quiz time! ";
+  const DIG_P = '1,497 drawings checked (3 Jan 2015 – 21 Nov 2026). Never won. ';
+  const OTHER = "Mockup's only got the one ticket buried, so tonight we're playing 07 14 22 31 38, red 09. ";
+  const OTHER_P = 'Mockup: playing with the sample ticket. ';
+
+  const GUESSES = ['Death', 'The Sun', 'The Fool'];
+  const GUESS_LINE = [
+    "Death. Bold call at a funeral. Let's see. Tap the first card and I'll deal.",
+    'The Sun. An optimist, in a graveyard. I like it. Tap the first card and I\'ll deal.',
+    'The Fool. The card of fresh starts. Very hopeful for a cemetery. Tap the first card and I\'ll deal.'
+  ];
+  const CARDS = [
+    { pos: 'Past', name: 'Page of Cups', img: '../assets/tarot/cups-11.jpg',
+      host: () => "Past: Page of Cups. A lad grinning at a fish in a cup. That's the hope your numbers started with. The numbers let it down, not you.",
+      plain: () => 'Past: Page of Cups. Hope, curiosity, a new feeling.' },
+    { pos: 'Present', name: 'Death', img: '../assets/tarot/major-13.jpg',
+      host: g => g === 0 ? 'Present: Death. You called it! Bonus shovel. It means endings and change, not doom. Mind you, we are at a funeral.'
+        : `Present: Death. Not ${GUESSES[g]}, sorry. ${g === 1 ? "The Sun's off shining on someone else's numbers." : "The Fool's wandered off a cliff edge, as he does."} Death means endings and change, not doom.`,
+      plain: g => `Present: Death. An ending and a change. ${g === 0 ? 'Correct guess: +1 shovel.' : 'Your guess was ' + GUESSES[g] + '.'}` },
+    { pos: 'Future', name: 'King of Pentacles', img: '../assets/tarot/pentacles-14.jpg',
+      host: () => 'Future: King of Pentacles. Steady money, sitting very still. The cards say keep your coins in your pocket. For once I agree with the cards.',
+      plain: () => 'Future: King of Pentacles. Security, keeping what you have.' }
+  ];
+
+  const stage = $('stage'), mort = $('mort'), bubble = $('bubble'), lineEl = $('line'), ghost = $('ghost'), caret = $('caret'), hint = $('hint'), live = $('live');
+  const nextBtn = $('next'), backBtn = $('back');
+  let quiet = false, booted = false, step = 0, hist = [], otherTicket = false;
+  let sayTimer = null, sayDone = null, full = '';
+  let fuseTimer = null, left = LIMIT, paused = false;
+  let rounds = [null, null, null];           // per round: { pick: index, or -1 for timeout }
+  let cards = { guess: null, dealt: 0 };
+
+  // ---------- Mort talks ----------
+  function say(host, plain, done) {
+    clearInterval(sayTimer);
+    const text = quiet ? (plain || host) : host;
+    full = text; sayDone = done || null;
+    live.textContent = text;
+    if (quiet || reduced) { finishSay(); return; }
+    let i = 0;
+    lineEl.textContent = ''; ghost.textContent = text;
+    caret.hidden = false; hint.hidden = false; mort.classList.add('talking');
+    sayTimer = setInterval(() => {
+      i += 1;
+      lineEl.textContent = text.slice(0, i); ghost.textContent = text.slice(i);
+      if (i >= text.length) finishSay();
+    }, 22);
+  }
+  function finishSay() {
+    clearInterval(sayTimer); sayTimer = null;
+    lineEl.textContent = full; ghost.textContent = '';
+    caret.hidden = true; hint.hidden = true; mort.classList.remove('talking');
+    const d = sayDone; sayDone = null;
+    if (d) d();
+  }
+  bubble.addEventListener('click', finishSay);
+  bubble.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finishSay(); } });
+
+  // ---------- Score ----------
+  const roundPts = () => rounds.filter((s, i) => s && s.pick === ROUNDS[i].answer).length;
+  const bonusPt = () => (cards.guess === 0 && cards.dealt >= 2 ? 1 : 0);
+  function renderScore() {
+    const rp = roundPts(), total = rp + bonusPt();
+    const lit = [0, 1, 2].map(i => i < rp).concat(bonusPt() === 1);
+    $('shovels').innerHTML = lit.map((on, i) => SHOVEL.replace('{c}', (on ? ' on' : '') + (i === 3 ? ' bonus' : ''))).join('');
+    $('scoreN').textContent = total + '/4';
+    $('scoreSr').textContent = `Score: ${total} of 4 shovels`;
+  }
+
+  // ---------- Ticket entry (from 01) ----------
+  const errorsEl = $('errors');
+  const inputs = SAMPLE.map((_, i) => {
+    const pb = i === 5, wrap = document.createElement('label');
+    wrap.className = 'field' + (pb ? ' pb' : '');
+    wrap.innerHTML = `<input inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="errors"><span>${pb ? 'Powerball' : 'Ball ' + (i + 1)}</span>`;
+    $('fields').appendChild(wrap);
+    return wrap.querySelector('input');
+  });
+  const WORDS = { 7: 'Seven! Every lucky-number fan on earth picked that one, and the machine still shrugs.',
+    14: 'Fourteen. Busy ball, that one. Gets about. Remember that, there may be a question.', 22: 'Twenty-two. Lazy ball. Barely leaves the house.',
+    31: 'Thirty-one. Solid. Says nothing, wins nothing.', 38: "Thirty-eight. Fine. I've buried worse.",
+    13: "Thirteen. Brave. The machine isn't superstitious, so neither am I.", 69: 'Sixty-nine. Top of the yard. Nice view up there.' };
+  const SPARE = ["{n}. Noted. The balls don't remember either.", "{n}. Fair pick. The odds don't care, which is honestly restful.",
+    '{n}. Into the hole it goes.', "{n}. Hm. The machine's never heard of it, and it never will. Nothing personal."];
+  function problem(i) {
+    const v = inputs[i].value;
+    if (v === '') return null;
+    const n = Number(v), pb = i === 5, max = pb ? 26 : 69;
+    if (n < 1 || n > max) {
+      return pb ? { host: `The red one only goes up to 26. ${v} won't fit in that hole.`, plain: 'Powerball must be 1–26.' }
+        : n === 0 ? { host: "Zero isn't a ball. It's a mood.", plain: 'White balls must be 1–69.' }
+        : { host: `69's the far wall of this graveyard. ${v} is in the car park.`, plain: 'White balls must be 1–69.' };
+    }
+    if (!pb && inputs.slice(0, 5).some((o, j) => j !== i && o.value !== '' && Number(o.value) === n)) {
+      return { host: `You've already buried a ${n}. One body per plot.`, plain: `${n} is already used. White balls must all be different.` };
+    }
+    return null;
+  }
+  function validate() {
+    const msgs = [];
+    inputs.forEach((inp, i) => { const p = problem(i); inp.setAttribute('aria-invalid', p ? 'true' : 'false'); if (p) msgs.push(p.plain); });
+    errorsEl.textContent = [...new Set(msgs)].join(' ');
+    const ok = !msgs.length && inputs.every(inp => inp.value !== '');
+    if (STEPS[step].id === 'ticket') nextBtn.disabled = !ok;
+    return ok;
+  }
+  function react(i) {
+    const inp = inputs[i], n = Number(inp.value), p = problem(i);
+    if (inp.value === '' || inp.dataset.said === inp.value) return;
+    inp.dataset.said = inp.value;
+    if (p) { say(p.host, p.plain); return; }
+    if (validate()) { say("That's the full line-up. Hit Let's dig and I'll get the shovel out.", "All six numbers entered. Press Let's dig."); return; }
+    if (i === 5) { say(n === 9 ? 'Powerball nine. The red one. That one breaks hearts.' : `Powerball ${n}. The red one. Heartbreaker, that.`, `Powerball ${n} entered.`); return; }
+    say(WORDS[n] || SPARE[n % SPARE.length].replace('{n}', n), `Ball ${i + 1}: ${n}.`);
+  }
+  inputs.forEach((inp, i) => {
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/g, '').slice(0, 2);
+      validate();
+      if (inp.value.length === 2 || Number(inp.value) > 6 || (i === 5 && Number(inp.value) > 2)) { react(i); if (!problem(i) && i < 5) inputs[i + 1].focus(); }
+    });
+    inp.addEventListener('change', () => react(i));
+  });
+  function fillSample() { inputs.forEach((inp, i) => { inp.value = String(SAMPLE[i]).padStart(2, '0'); inp.dataset.said = inp.value; }); validate(); }
+  $('sample').addEventListener('click', () => { fillSample(); say("Seven, fourteen, twenty-two, thirty-one, thirty-eight and a red nine. Classic line-up. Hit Let's dig.", "Sample ticket entered. Press Let's dig."); nextBtn.focus(); });
+  $('scan').addEventListener('click', () => { fillSample(); say("Squinted at your ticket by lantern light. I think it says this. Check I read it right, then dig.", "Ticket scanned (mockup: sample numbers). Check them, then press Let's dig."); nextBtn.focus(); });
+
+  // ---------- Lantern wick timer ----------
+  function setFlame(state) { stage.classList.remove('lit', 'paused', 'dark'); if (state) stage.classList.add(state); }
+  function drawFuse() {
+    $('fuseLive').style.width = (left / LIMIT * 100) + '%';
+    const s = Math.ceil(left / 1000);
+    $('secs').textContent = s; $('fuse').setAttribute('aria-valuenow', s);
+  }
+  function startFuse() {
+    left = LIMIT; paused = false;
+    $('fuseRow').hidden = false; $('pause').hidden = false;
+    $('fuse').classList.remove('out', 'paused');
+    $('pause').setAttribute('aria-pressed', 'false'); $('pause').textContent = '❚❚ PAUSE';
+    setFlame('lit'); drawFuse();
+    clearInterval(fuseTimer); fuseTimer = setInterval(tick, 100);
+  }
+  function stopFuse() { clearInterval(fuseTimer); fuseTimer = null; }
+  function tick() {
+    if (paused) return;
+    left = Math.max(0, left - 100); drawFuse();
+    if (left === 0) pick(-1);
+  }
+  $('pause').addEventListener('click', () => {
+    paused = !paused;
+    $('fuse').classList.toggle('paused', paused);
+    setFlame(paused ? 'paused' : 'lit');
+    $('pause').setAttribute('aria-pressed', String(paused));
+    $('pause').textContent = paused ? '▶ RESUME' : '❚❚ PAUSE';
+  });
+
+  // ---------- Rounds (from 05) ----------
+  function curRound() { return STEPS[step].round; }
+  function renderRound(r) {
+    const R = ROUNDS[r], st = rounds[r];
+    $('kicker').textContent = `ROUND ${r + 1} OF 3 · 10 SECONDS · PAUSE ANY TIME`;
+    $('answers').setAttribute('aria-label', R.plain.replace(/^Round \d of 3: /, ''));
+    $('answers').innerHTML = R.opts.map((o, i) =>
+      `<button class="ans" type="button" data-i="${i}"><span class="letter" aria-hidden="true">${'ABCD'[i]}</span><span><span class="val">${o[0]}</span>${o[1] ? `<small>${o[1]}</small>` : ''}</span></button>`).join('');
+    $('reveal').hidden = true; $('fuseRow').hidden = true;
+    if (st) { $('answers').hidden = false; $('waiting').hidden = true; markAnswered(r); speakReaction(r); return; }
+    $('answers').hidden = true; $('waiting').hidden = quiet || reduced;
+    const ask = r === 0 ? (otherTicket ? OTHER : '') + DIG + R.ask : R.ask;
+    const askP = r === 0 ? (otherTicket ? OTHER_P : '') + DIG_P + R.plain : R.plain;
+    say(ask, askP, () => {
+      if (curRound() !== r || rounds[r]) return;
+      $('waiting').hidden = true; $('answers').hidden = false;
+      if (!quiet) startFuse();
+      $('answers').querySelector('.ans').focus({ preventScroll: true });
+    });
+  }
+  function pick(i) {
+    const r = curRound();
+    if (r === undefined || rounds[r]) return;
+    stopFuse();
+    rounds[r] = { pick: i };
+    if (i === -1) setFlame('dark'); else setFlame(null);
+    renderScore(); markAnswered(r); speakReaction(r);
+  }
+  function kindOf(r) { const p = rounds[r].pick; return p === -1 ? 'time' : p === ROUNDS[r].answer ? 'right' : 'wrong'; }
+  function markAnswered(r) {
+    const R = ROUNDS[r], p = rounds[r].pick;
+    $('fuse').classList.add('out'); $('pause').hidden = true;
+    [...$('answers').children].forEach((b, i) => {
+      b.disabled = true;
+      if (i === R.answer) { b.classList.add('correct'); b.insertAdjacentHTML('beforeend', '<span class="tag">THE TRUTH</span>'); }
+      if (i === p) { b.classList.add('picked'); if (i !== R.answer) b.insertAdjacentHTML('beforeend', '<span class="tag">YOUR BET</span>'); }
+    });
+  }
+  function speakReaction(r) {
+    const R = ROUNDS[r], kind = kindOf(r), p = rounds[r].pick, lbl = p >= 0 ? R.opts[p][0] : '';
+    nextBtn.hidden = true;
+    say(R[kind](lbl), R[kind + 'P'](lbl), () => { if (curRound() === r) showReveal(r, kind); });
+  }
+  function showReveal(r, kind) {
+    const R = ROUNDS[r];
+    $('verdict').className = 'verdict ' + kind;
+    $('verdict').textContent = { right: '+1 SHOVEL!', wrong: 'NO SHOVEL', time: 'WICK OUT!' }[kind];
+    $('fact').textContent = R.fact;
+    $('bars').innerHTML = R.bars.map(([l, n]) =>
+      `<li class="bar ${l === R.star ? 'star' : ''}"><span>${l}</span><span class="track"><span class="fill" data-w="${Math.max(2, n / R.max * 100)}"></span></span><span class="n">${n.toLocaleString('en-US')}</span></li>`).join('');
+    $('note').textContent = R.note;
+    $('reveal').hidden = false;
+    setTimeout(() => document.querySelectorAll('#bars .fill').forEach(f => { f.style.width = f.dataset.w + '%'; }), 30);
+    showNext(r < 2 ? 'Next round →' : 'Carve the stone →');
+    nextBtn.focus({ preventScroll: true });
+  }
+
+  // ---------- Bonus round: the cards ----------
+  function renderCards(flipIdx) {
+    const g = cards.guess;
+    $('guess').innerHTML = GUESSES.map((name, i) =>
+      `<button class="opt${g === i ? ' picked' : ''}" type="button" data-g="${i}" ${g !== null ? 'disabled' : ''}><span class="letter" aria-hidden="true">${'ABC'[i]}</span><span class="mat"><img src="${BACK}" alt=""></span><span>${name}</span></button>`).join('');
+    if (g === null) {
+      $('dealWrap').hidden = true; $('guess').hidden = true; $('cardWait').hidden = quiet || reduced;
+      say("Bonus round, worth one shovel. Your numbers always draw the same three cards: past, present, future. Which card do you reckon shows up as your PRESENT?",
+        'Bonus round (1 shovel): Which card do you reckon shows up as your Present?',
+        () => { if (STEPS[step].id !== 'cards' || cards.guess !== null) return; $('cardWait').hidden = true; $('guess').hidden = false; $('guess').querySelector('.opt').focus({ preventScroll: true }); });
+      return;
+    }
+    $('cardWait').hidden = true; $('guess').hidden = false; $('dealWrap').hidden = false;
+    $('yourGuess').textContent = `Your guess for the Present: ${GUESSES[g]}.` + (cards.dealt >= 2 ? (g === 0 ? ' Correct: +1 shovel.' : ' No shovel this time.') : '');
+    $('deal').innerHTML = CARDS.map((c, i) => {
+      const face = i < cards.dealt, now = i === cards.dealt;
+      const label = face ? `${c.pos}: ${c.name}` : now ? `Deal the ${c.pos} card` : `${c.pos} card, face down`;
+      return `<div class="card${now ? ' now' : ''}${!face && !now ? ' later' : ''}${i === flipIdx ? ' flip' : ''}"><p class="lbl">${c.pos.toUpperCase()}</p><button class="mat" type="button" data-c="${i}" ${now ? '' : 'disabled'} aria-label="${label}"><img src="${face ? c.img : BACK}" alt=""></button><p class="name">${face ? c.name : now ? 'Tap to deal' : '?'}</p></div>`;
+    }).join('');
+    if (cards.dealt === 3) showNext('To the share card →'); else nextBtn.hidden = true;
+  }
+  $('guess').addEventListener('click', e => {
+    const b = e.target.closest('.opt');
+    if (!b || b.disabled || cards.guess !== null) return;
+    cards.guess = Number(b.dataset.g);
+    renderCards();
+    const g = cards.guess;
+    say(GUESS_LINE[g], `Your guess: ${GUESSES[g]}. Tap each card to deal it.`);
+    $('deal').querySelector('.now .mat').focus({ preventScroll: true });
+  });
+  $('deal').addEventListener('click', e => {
+    const b = e.target.closest('button.mat');
+    if (!b || b.disabled || Number(b.dataset.c) !== cards.dealt) return;
+    const i = cards.dealt;
+    cards.dealt += 1;
+    renderCards(i); renderScore();
+    say(CARDS[i].host(cards.guess), CARDS[i].plain(cards.guess));
+    const nxt = $('deal').querySelector('.now .mat');
+    (nxt || nextBtn).focus({ preventScroll: true });
+  });
+  function speakDealt() {
+    const g = cards.guess;
+    if (cards.dealt === 0) say(GUESS_LINE[g], `Your guess: ${GUESSES[g]}. Tap each card to deal it.`);
+    else say(CARDS[cards.dealt - 1].host(g), CARDS[cards.dealt - 1].plain(g));
+  }
+
+  // ---------- Stone & share ----------
+  function stoneLine(s) {
+    return [ "Nil shovels. Don't fret, the balls got nil jackpots in 1,497 goes, so you're level. Carved it on the stone anyway.",
+      'One shovel. More than your balls managed in 1,497 drawings. Carved it on the stone.',
+      'Two shovels out of three. Respectable dig. Carved it on the stone so the balls can see it.',
+      "Three shovels. You know these balls better than they know themselves. Carved it myself. Spelling's mostly right." ][s];
+  }
+  function shareText() { return `Mort's Quiz Night: 07·14·22·31·38 +09 · I got ${roundPts() + bonusPt()}/4 shovels · never won in 1,497 drawings`; }
+
+  // ---------- Steps ----------
+  function showNext(label) { nextBtn.hidden = false; nextBtn.disabled = false; nextBtn.inert = false; nextBtn.textContent = label; }
+  function go(to, push) {
+    to = Math.max(0, Math.min(LAST, to));
+    if (push && to !== step) hist.push(step);
+    step = to;
+    const s = STEPS[step];
+    stopFuse(); setFlame(null); paused = false;
+    document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== s.panel; });
+    document.querySelectorAll('#pips li').forEach((li, i) => {
+      li.classList.toggle('on', i === step); li.classList.toggle('done', i < step);
+      if (i === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    backBtn.disabled = hist.length === 0;
+    if (step === LAST) { nextBtn.hidden = true; nextBtn.disabled = true; nextBtn.inert = true; }
+    else if (s.next) showNext(s.next);
+    else nextBtn.hidden = true;
+    if (booted) bubble.focus({ preventScroll: true });
+
+    if (s.id === 'hello') say("Evening, and welcome to Mort's Quiz Night! I'm Mort, I dig the graves round here. Tonight's contestants: your lottery numbers. Hand over your ticket.",
+      "Mort's Quiz Night: enter your Powerball numbers, then answer 3 questions about how they did across 1,497 drawings.");
+    else if (s.id === 'ticket') {
+      validate();
+      say("Five white balls, 1 to 69. Then the red one, 1 to 26. I'll be commenting.", "Enter five white balls (1–69) and a Powerball (1–26), then press Let's dig.");
+      if (booted) (inputs.find(i => i.value === '') || nextBtn).focus({ preventScroll: true });
+    }
+    else if (s.round !== undefined) renderRound(s.round);
+    else if (s.id === 'stone') { $('carved').textContent = `SHOVELS: ${roundPts()}/3`; say(stoneLine(roundPts()), `Your tombstone. Score so far: ${roundPts()}/3 shovels.`); }
+    else if (s.id === 'cards') { renderCards(); if (cards.guess !== null) speakDealt(); }
+    else if (s.id === 'share') {
+      const t = roundPts() + bonusPt();
+      $('shareBig').textContent = `I got ${t}/4 shovels`;
+      $('shareText').textContent = shareText();
+      $('copy').textContent = 'Copy share text';
+      say(`${t} out of 4 shovels. That's the show. Take the card, show someone. Leave the ticket shop out of it.`, `Final score: ${t}/4 shovels. Share your card.`);
+    }
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (step >= LAST || nextBtn.hidden || nextBtn.disabled) return;
+    const s = STEPS[step];
+    if (s.id === 'ticket') {
+      if (!validate()) return;
+      otherTicket = !inputs.every((inp, i) => Number(inp.value) === SAMPLE[i]);
+      mort.classList.remove('digging'); void mort.getBBox(); mort.classList.add('digging');
+    }
+    go(step + 1, true);
+  });
+  backBtn.addEventListener('click', () => { if (hist.length) go(hist.pop(), false); });
+  $('answers').addEventListener('click', e => { const b = e.target.closest('.ans'); if (b && !b.disabled) pick(Number(b.dataset.i)); });
+  $('chatter').addEventListener('click', e => {
+    quiet = !quiet;
+    e.currentTarget.setAttribute('aria-pressed', String(quiet));
+    document.body.classList.toggle('quiet', quiet);
+    go(step, false);
+  });
+  $('copy').addEventListener('click', () => {
+    const t = shareText();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      () => { $('copyStatus').textContent = 'Share text copied.'; $('copy').textContent = 'Copied ✓'; say('Copied. Go on, show someone the grave.', 'Share text copied.'); },
+      () => { $('copyStatus').textContent = 'Copy failed. Select the share text above instead.'; $('copy').textContent = 'Copy failed'; say("Didn't take. The text's right there above the button, select it the old way.", 'Copy failed. Select the share text instead.'); });
+  });
+  $('again').addEventListener('click', () => {
+    inputs.forEach(i => { i.value = ''; delete i.dataset.said; i.setAttribute('aria-invalid', 'false'); });
+    errorsEl.textContent = '';
+    rounds = [null, null, null]; cards = { guess: null, dealt: 0 }; hist = []; otherTicket = false;
+    renderScore(); go(0, false); window.scrollTo(0, 0);
+  });
+
+  renderScore();
+  go(0, false);
+  booted = true;
+})();
+</script>
+</body>
+</html>
