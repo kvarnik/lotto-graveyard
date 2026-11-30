@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kiroween-judge",
+  "version": "1.0.0",
+  "description": "Scores a project on demand against the Kiroween 2026 hackathon rules and judging criteria, then gives 10 ranked suggestions to raise the score. Works fully offline: the rules are bundled, so no web search is needed.",
+  "author": {
+    "name": "kvarnik"
+  },
+  "keywords": [
+    "kiroween",
+    "kiroween 2026",
+    "hackathon",
+    "devpost",
+    "judge my project",
+    "score my project",
+    "hackathon score",
+    "submission review",
+    "judging criteria"
+  ],
+  "license": "MIT"
+}
