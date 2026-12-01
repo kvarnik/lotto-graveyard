@@ -1,0 +1,20 @@
+{
+  "id": 1,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Knight of Swords",
+      "reading": "Crows screamed, a knight charged. Your numbers ran into battle holding sword backwards."
+    },
+    {
+      "position": "Present",
+      "card": "Page of Cups",
+      "reading": "Little fish peeks from cup. Strange new feeling, da? Curiosity. Not indigestion, I think."
+    },
+    {
+      "position": "Future",
+      "card": "The Empress",
+      "reading": "Spirits of garden whisper. Comfort grows. Water plant, bake bread, keep coins in pocket."
+    }
+  ]
+}

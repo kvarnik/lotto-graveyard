@@ -1,0 +1,20 @@
+{
+  "id": 2,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Judgement",
+      "reading": "Trumpet sounded, dead rose from graves to check your ticket. They lay back down, disappointed."
+    },
+    {
+      "position": "Present",
+      "card": "Eight of Wands",
+      "reading": "Eight sticks flying. News comes fast now, mostly from the dead. They gossip."
+    },
+    {
+      "position": "Future",
+      "card": "Queen of Pentacles",
+      "reading": "Queen with coin in lap says: practical comfort. Warm socks, hot tea, early bed. Is good, is good."
+    }
+  ]
+}
