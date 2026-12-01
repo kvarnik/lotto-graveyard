@@ -2,7 +2,7 @@
 // Tests all acceptance criteria for Requirements 1.5-1.15
 
 // Import the validation module
-const { validateLotteryNumbers, ERROR_MESSAGES } = require('./validation.js');
+const { validateLotteryNumbers, ERROR_MESSAGES } = require('../../js/validation.js');
 
 // Helper function to run tests
 function runTests() {

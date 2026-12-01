@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-on-ledger-save",
+      "trigger": "PostFileSave",
+      "matcher": "js/ledger-reading\\.js$",
+      "action": {
+        "type": "command",
+        "command": "npm test --silent"
+      }
+    }
+  ]
+}

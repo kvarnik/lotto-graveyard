@@ -30,6 +30,26 @@ The page is a burial register drawn as an old ledger, lit by one candle. Mort's 
 
 The same ticket always gets the same questions, tombstone and cards, whatever order you enter the numbers in.
 
+## Why it matters
+
+Americans spend [more than $100 billion a year](https://knowledge.wharton.upenn.edu/article/why-do-people-play-the-lottery/) on lottery tickets, and in the poorest zip codes the average adult spends [almost 5% of their income](https://fortune.com/2024/04/04/lottery-tickets-poor-rich-income-powerball-mega-millions-jackpot-odds-les-bernal-stop-predatory-gambling/) on them. Researchers [recommend](https://cssh.northeastern.edu/gap/wp-content/uploads/sites/62/2025/11/ssrn-3660130.pdf) that lottery communications show expected earnings. Almost none do.
+
+Lotto Graveyard shows those numbers, for your own ticket, as a game people actually want to play and share. It doesn't judge players. People enjoy the lottery, and the app takes that seriously. It just makes sure the truth is part of the fun.
+
+## Who it's for
+
+- **People who already play:** see how your numbers have done, honestly.
+- **Teachers:** a ready-made probability and money lesson.
+- **Responsible-gambling and financial-education groups:** a shareable, non-preachy way to reach players.
+
+## Designed not to encourage play
+
+- No links to buy tickets, ever
+- Jackpot odds stated plainly: 1 in 292,201,338
+- Near misses shown as data, not excitement
+- Jokes about the odds, never about the player
+- Problem-gambling helpline (1-800-522-4700) on every page
+
 ### Accessibility
 
 - Every line Mort and Tomba say has a plain twin with no jokes or slang. Screen readers get the plain line through `aria-live` regions.
@@ -74,6 +94,7 @@ The Lambda, CDK stack and `js/fortune-client.js` are still in the repo as the ve
 | Steering | `.kiro/steering/mort-character.md` | Mort's voice, hard rules and the plain-twin rule. Loaded only for the files where Mort speaks (`fileMatch`). |
 | Steering | `.kiro/steering/tarotmancer.md` | Tomba's voice and the fortune format. Loaded only for `fortunes/**` and the fortune script. |
 | Hook | `.kiro/hooks/regenerate-fortunes.kiro.hook` | Manually triggered. Regenerates and commits the fortune pool. |
+| Hook | `.kiro/hooks/test-on-ledger-save.json` | Runs `npm test` automatically whenever `js/ledger-reading.js` is saved |
 | Power | `.kiro/powers/tarotmancer/` | Generates, checks, replaces, commits and restores the fortunes |
 | Power | `.kiro/powers/kiroween-judge/` | Scores the project offline against the Kiroween 2026 rules and suggests improvements |
 
@@ -115,16 +136,23 @@ npm run fetch-data
 
 ## Tests
 
+All tests live in `tests/`.
+
 ```bash
-node tests/ledger-reading.test.js
-node scripts/fortunes.js check
+npm test
 ```
 
-`tests/ledger-reading.test.js` builds a full game for every white ball in every slot, every Powerball, edge-case and real winning tickets, synthetic data for the tie and never-matched paths, and 20,000 random tickets. It checks every round, every answer (including time-outs), the tombstone, the cards and the guess, and that no text contains `undefined`, `NaN` or `null`.
+`npm test` runs the two checks for the current app:
 
-`node scripts/fortunes.js check` validates the fortune pool.
+- `tests/ledger-reading.test.js` builds a full game for every white ball in every slot, every Powerball, edge-case and real winning tickets, synthetic data for the tie and never-matched paths, and 20,000 random tickets. It checks every round, every answer (including time-outs), the tombstone, the cards and the guess, and that no text contains `undefined`, `NaN` or `null`.
+- `node scripts/fortunes.js check` validates the fortune pool.
 
-The HTML and JS test pages at the repo root (`test-*.html`, `*-test.html`, `demo-*.html`) are manual checks from version 1.
+In Kiro, saving `js/ledger-reading.js` runs `npm test` automatically (hook: `.kiro/hooks/test-on-ledger-save.json`).
+
+The rest are from version 1:
+
+- `tests/unit/`: Node tests for the version 1 modules (analysis, data loader, tarot, tombstone, validation). Run each with `node`, for example `node tests/unit/validation.test.js`.
+- `tests/browser/`: manual test pages. Serve the repo root and open them in a browser, for example `http://localhost:8000/tests/browser/webcam-test.html`.
 
 ## Regenerate the fortunes
 
