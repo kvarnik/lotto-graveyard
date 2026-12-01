@@ -1,5 +1,5 @@
-/* Lotto Graveyard · Ticket Graveyard styles (design from opus-mockups/13a-inkwell.html). Shared tokens first, then the ledger styles. */
-/* Shared Funeral March tokens for the opus mockups. Each mockup adds its own styles. */
+/* Lotto Graveyard · Ticket Graveyard styles (Inkwell ledger design). Shared tokens first, then the ledger styles. */
+/* Shared Funeral March tokens. */
 :root {
   --mustard: #F2C230;
   --ink: #1B1A17;
@@ -390,7 +390,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     body.quiet .host { position: static; }
   }
 
-/* ---------- Production additions (not in the mockup) ---------- */
+/* ---------- Production additions ---------- */
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 1000; background: var(--mustard); color: var(--ink); padding: 10px 14px; font-weight: 800; border: var(--b); }
 .skip-link:focus { top: 8px; }
 .legal a { color: var(--mustard); font-weight: 700; }
