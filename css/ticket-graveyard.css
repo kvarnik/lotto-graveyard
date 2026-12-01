@@ -106,7 +106,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .host { display: flex; gap: 12px; align-items: flex-start; }
   .figure { flex: 0 0 88px; display: grid; gap: 4px; justify-items: center; }
   .etching { width: 100%; border: 4px double var(--iron); background: var(--bone-hi); padding: 3px; }
-  #mort { display: block; width: 100%; height: auto; }
+  #mort, #tomba { display: block; width: 100%; height: auto; }
+  /* Tomba, who reads the cards: her candle and crystal ball glow, and the flame flickers while she speaks */
+  .tflame { transform-origin: 14px 158px; transform-box: view-box; }
+  #tomba.talking .tflame { animation: flicker .35s ease-in-out infinite alternate; }
+  @keyframes flicker { to { transform: scale(.85, 1.12) rotate(4deg); } }
   .caption { text-align: center; line-height: 1.1; }
   .caption b { display: block; font: 400 13px var(--display); }
   .caption i { font: italic 13px var(--fell); color: var(--faded); }
@@ -282,6 +286,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .torn .ball { width: 36px; height: 36px; font-size: 13px; }
   .torn p { margin: 0; font-weight: 800; }
   .torn .sig { font: italic 400 17px var(--fell); border-top: 1px solid var(--rule); padding-top: 8px; }
+  /* Tomba's reading on the torn page: thumbnail + the full line for each card */
+  .torn .fortune { list-style: none; margin: 2px 0 0; padding: 8px 0 0; display: grid; gap: 10px; border-top: 1px solid var(--rule); }
+  .torn .fortune li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; }
+  .torn .fortune img { width: 44px; height: 73px; object-fit: cover; border: 2px solid var(--ink); background: var(--paper); display: block; }
+  .torn .fortune b { display: block; font: 12px var(--display); color: var(--redink); }
+  .torn .fortune span { font: italic 400 16px/1.3 var(--fell); color: var(--ink); }
+  .torn .by { font: italic 400 15px var(--fell); color: var(--faded); text-align: right; }
+  .socials { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .socials p { margin: 0; font: 13px var(--display); color: var(--redink); }
+  .socials .btn { min-height: 44px; padding: 0 14px; font-size: 14px; text-decoration: none; color: var(--ink); }
   .sharetext { margin: 0; font: 700 13px var(--body); background: var(--bone-hi); border: 2px dashed var(--ink); padding: 8px 10px; overflow-wrap: anywhere; }
 
   .stepnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }

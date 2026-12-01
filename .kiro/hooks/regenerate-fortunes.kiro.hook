@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Regenerate Tomba's fortunes",
+  "description": "Deletes every fortune in fortunes/ and writes a new pool of poolSize (config.json) 3-card readings in Tomba's voice, then validates and commits them.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Regenerate Tomba's fortunes from scratch. Use the tarotmancer power (skill: tarotmancer-fortunes) and follow its 'regenerate the whole pool' workflow exactly. Keep the current poolSize in config.json. If the power isn't installed, read .kiro/powers/tarotmancer/skills/tarotmancer-fortunes/SKILL.md and .kiro/steering/tarotmancer.md and follow them. Commit with scripts/fortunes.js but don't push."
+  }
+}

@@ -19,8 +19,8 @@
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   const STEPS = [
-    { id: 'hello', panel: 'hello', label: 'Hello', title: 'The Index', next: 'Open the register →' },
-    { id: 'ticket', panel: 'ticket', label: 'Ticket', title: 'The Register Line', next: "Let's dig →" },
+    { id: 'hello', panel: 'hello', label: 'Hello', title: 'The Index', next: 'Start the Game →' },
+    { id: 'ticket', panel: 'ticket', label: 'Ticket', title: "Tonight's Contestant", next: "Let's dig →" },
     { id: 'r1', panel: 'round', label: 'R1', title: 'Round One', round: 0 },
     { id: 'r2', panel: 'round', label: 'R2', title: 'Round Two', round: 1 },
     { id: 'r3', panel: 'round', label: 'R3', title: 'Round Three', round: 2 },
@@ -70,11 +70,22 @@
   });
 
   // ---------- The unseen hand writes Mort's lines ----------
-  function say(host, plain, done) {
+  // Two speakers share the entry: Mort hosts, Tomba hosts the bonus round and reads the cards. Only one figure shows at a time.
+  const SPEAKERS = { mort: { fig: mort.closest('.figure'), svg: mort, name: 'Mort' }, tomba: { fig: $('tombaFig'), svg: $('tomba'), name: 'Tomba' } };
+  let talker = SPEAKERS.mort;
+  function setSpeaker(who) {
+    const s = SPEAKERS[who] || SPEAKERS.mort;
+    if (s === talker) return;
+    talker.svg.classList.remove('talking');
+    talker.fig.hidden = true; s.fig.hidden = false; talker = s;
+    bubble.setAttribute('aria-label', s.name + ' says');
+  }
+  function say(host, plain, done, who) {
     clearInterval(sayTimer); sayTimer = null; clearTimeout(settleTimer); pending = null;
+    setSpeaker(who);
     const text = quiet ? (plain || host) : host;
     full = text; sayDone = done || null;
-    live.textContent = text;
+    live.textContent = (talker === SPEAKERS.tomba ? 'Tomba: ' : '') + text;
     lineEl.className = 'line';
     if (quiet || reduced) {
       lineEl.textContent = text; ghost.textContent = ''; nib.hidden = true; hint.hidden = true;
@@ -82,7 +93,7 @@
     }
     let i = 0;
     lineEl.textContent = ''; ghost.textContent = text; lineEl.classList.add('writing');
-    nib.hidden = false; hint.hidden = false; mort.classList.add('talking');
+    nib.hidden = false; hint.hidden = false; talker.svg.classList.add('talking');
     sayTimer = setInterval(() => {
       i += 1;
       const k = Math.max(0, i - 7);
@@ -95,7 +106,7 @@
   function inkDries() {
     clearInterval(sayTimer); sayTimer = null;
     lineEl.textContent = full; ghost.textContent = '';
-    nib.hidden = true; hint.hidden = true; mort.classList.remove('talking');
+    nib.hidden = true; hint.hidden = true; talker.svg.classList.remove('talking');
     lineEl.className = 'line'; void lineEl.offsetWidth; lineEl.className = 'line settle';
     pending = sayDone; sayDone = null;
     settleTimer = setTimeout(flushPending, SETTLE);   // once the ink has dried, whatever waits may appear
@@ -261,11 +272,32 @@
   function ensureReading() {
     const t = readTicket(), key = LedgerReading.ticketKey(t.whites, t.pb);
     if (READING && READING.key === key) return;
-    READING = LedgerReading.buildReading(t.whites, t.pb, DRAWINGS, DECK);
-    ROUNDS = READING.rounds; CARDS = READING.cards; GUESSES = READING.guesses; GUESS_LINE = READING.guessLines; GUESS_ANSWER = READING.guessAnswer;
+    const idx = fortuneIdx(t.whites, t.pb);
+    READING = LedgerReading.buildReading(t.whites, t.pb, DRAWINGS, DECK, idx === null ? null : FORTUNES.get(idx));
+    ROUNDS = READING.rounds; setCards(READING);
     rounds = [null, null, null]; cards = { guess: null, dealt: 0 }; furthest = 1; hist = hist.filter(i => i <= 1);
     renderScore();
+    if (idx !== null && !FORTUNES.has(idx)) loadFortune(idx).then(f => {
+      // Swap in Tomba's spread if this ticket is still on screen and no card has been guessed yet
+      if (!f || !READING || READING.key !== key || cards.guess !== null) return;
+      setCards(LedgerReading.buildReading(t.whites, t.pb, DRAWINGS, DECK, f));
+    });
   }
+  function setCards(R) { CARDS = R.cards; GUESSES = R.guesses; GUESS_LINE = R.guessLines; GUESS_ANSWER = R.guessAnswer; }
+  // ---------- Prepopulated fortunes (config.json poolSize + fortunes/NNN.json) ----------
+  // If config.json or a fortune file can't be fetched, the cards fall back to a seeded spread.
+  let POOL = null;
+  const FORTUNES = new Map();
+  const fortuneIdx = (whites, pb) => (POOL ? LedgerReading.fortuneIndex(whites, pb, POOL) : null);
+  function loadFortune(idx) {
+    return fetch(LedgerReading.fortuneFile(idx))
+      .then(r => (r.ok ? r.json() : null))
+      .then(f => { if (f) FORTUNES.set(idx, f); return f; })
+      .catch(() => null);
+  }
+  fetch('config.json').then(r => (r.ok ? r.json() : null)).then(c => {
+    if (c && Number.isInteger(c.poolSize) && c.poolSize > 0) POOL = c.poolSize;
+  }).catch(() => {});
   function renderStone() {
     const R = READING, S = R.stone, hits = new Set(S.balls.filter(b => b.hit).map(b => b.n));
     $('stoneBalls').innerHTML = ballsHTML(R.whites, R.pb, hits, S.pbHit);
@@ -279,8 +311,41 @@
     const R = READING;
     $('shareBalls').innerHTML = ballsHTML(R.whites, R.pb);
     $('shareBalls').setAttribute('aria-label', ticketLabel(R.whites, R.pb));
-    $('shareFate').textContent = (R.stone.jackpot ? `Hit the jackpot once in ${fmtN(R.N)} drawings. ` : `Never won in ${fmtN(R.N)} drawings. `) + R.stone.closest;
-    $('shareCards').textContent = CARDS.map(c => c.name).join(' · ');
+    $('shareFate').textContent = fateLine() + ' ' + R.stone.closest;
+    // The whole reading: thumbnail, card, and Tomba's line (or the card's meaning if no fortune loaded)
+    $('shareCards').innerHTML = CARDS.map(c => `<li><img src="${c.img}" alt="" width="44" height="73"><div><b>${c.pos.toUpperCase()} · ${esc(c.name.toUpperCase())}</b><span>${esc(cardText(c))}</span></div></li>`).join('');
+    $('shareBy').textContent = byTomba() ? '— read by Tomba, Reader of the Cards' : '';
+    $('shareBy').hidden = !byTomba();
+    // Social links and the image are ready before the player taps, so the share sheet opens straight away
+    const url = pageUrl(), text = shareText(false);
+    $('shareX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + (url ? '&url=' + encodeURIComponent(url) : '');
+    $('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(text + (url ? ' ' + url : ''));
+    $('shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url || 'https://kvarnik.github.io/lotto-graveyard/');
+    prepareImage();
+  }
+  const cardText = c => c.reading || c.meaning;
+  const byTomba = () => CARDS.length === 3 && CARDS.every(c => c.reading);
+  const fateLine = () => (READING.stone.jackpot ? `Hit the jackpot once in ${fmtN(READING.N)} drawings.` : `Never won in ${fmtN(READING.N)} drawings.`);
+  const pageUrl = () => (/^https?:/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : '');
+  // ---------- Share image (js/share-image.js) ----------
+  let shareImg = null;   // { key, promise: Promise<Blob>, url: objectURL }
+  function prepareImage() {
+    if (typeof ShareImage === 'undefined') return null;
+    const score = roundPts() + bonusPt(), key = READING.key + '|' + score + '|' + CARDS.map(c => c.name + (c.reading ? '*' : '')).join(',');
+    if (shareImg && shareImg.key === key) return shareImg.promise;
+    if (shareImg && shareImg.url) URL.revokeObjectURL(shareImg.url);
+    const R = READING, entry = { key, url: null };
+    entry.promise = ShareImage.render({
+      score, whites: R.whites, pb: R.pb, fate: fateLine(), closest: R.stone.closest, url: pageUrl(), byTomba: byTomba(),
+      cards: CARDS.map(c => ({ pos: c.pos, name: c.name, img: c.img, text: cardText(c) }))
+    }).then(blob => {
+      if (shareImg === entry) { entry.url = URL.createObjectURL(blob); $('shareImg').href = entry.url; }
+      return blob;
+    });
+    entry.promise.catch(() => {});
+    shareImg = entry;
+    $('shareImg').removeAttribute('href');
+    return entry.promise;
   }
 
   // ---------- Historical drawings (static JSON, cached by DataLoader) ----------
@@ -405,6 +470,7 @@
   }
 
   // ---------- Bonus round: the tucked cards ----------
+  // Tomba hosts the whole bonus round: the guess, her reaction, and each card's reading
   function renderCards(pulledIdx) {
     const g = cards.guess;
     $('guess').className = 'answers' + (g !== null && pulledIdx !== 'fresh' ? ' still' : '');
@@ -412,9 +478,9 @@
     [...$('guess').children].forEach((b, i) => { if (g !== null) { b.disabled = true; if (i === g) { b.classList.add('picked'); const t = b.querySelector('.tag'); t.hidden = false; t.textContent = 'your guess for the Present'; } } });
     if (g === null) {
       $('dealWrap').hidden = true; $('guess').hidden = true; $('cardWait').hidden = quiet || reduced;
-      say("Bonus round, worth one shovel. Your numbers always draw the same three cards: past, present, future. They're tucked in the book. One of these three is your PRESENT. Which one?",
-        'Bonus round (1 shovel): Which card do you reckon shows up as your Present?',
-        () => { if (STEPS[step].id !== 'cards' || cards.guess !== null) return; $('cardWait').hidden = true; $('guess').hidden = false; $('guess').querySelector('.ans').focus({ preventScroll: true }); });
+      say("Come closer, my friend. I am Tomba, I read the cards. Your numbers always draw same three: past, present, future. They hide in the book. One of these is your PRESENT. Which one? Guess right, Mort gives you shovel.",
+        'Bonus round (1 shovel): Which card do you think shows up as your Present?',
+        () => { if (STEPS[step].id !== 'cards' || cards.guess !== null) return; $('cardWait').hidden = true; $('guess').hidden = false; $('guess').querySelector('.ans').focus({ preventScroll: true });  }, 'tomba');
       return;
     }
     $('cardWait').hidden = true; $('guess').hidden = false; $('dealWrap').hidden = false;
@@ -430,7 +496,7 @@
     if (cards.guess !== null || $('guess').hidden || covered) return;
     cards.guess = g;
     renderCards('fresh');
-    say(GUESS_LINE[g], `Your guess: ${GUESSES[g]}. Pull each card out by its ribbon.`);
+    say(GUESS_LINE[g], `Your guess: ${GUESSES[g]}. Pull each card out by its ribbon.`, null, 'tomba');
     $('deal').querySelector('.now .pull').focus({ preventScroll: true });
   }
   $('guess').addEventListener('click', e => { const b = e.target.closest('.ans'); if (b && !b.disabled) chooseGuess(Number(b.dataset.i)); });
@@ -440,13 +506,13 @@
     const i = cards.dealt;
     cards.dealt += 1;
     renderCards(i); renderScore();
-    say(CARDS[i].host(cards.guess), CARDS[i].plain(cards.guess));
+    say(CARDS[i].host(cards.guess), CARDS[i].plain(cards.guess), null, 'tomba');
     ($('deal').querySelector('.now .pull') || nextBtn).focus({ preventScroll: true });
   });
   function speakDealt() {
     const g = cards.guess;
-    if (cards.dealt === 0) say(GUESS_LINE[g], `Your guess: ${GUESSES[g]}. Pull each card out by its ribbon.`);
-    else say(CARDS[cards.dealt - 1].host(g), CARDS[cards.dealt - 1].plain(g));
+    if (cards.dealt === 0) say(GUESS_LINE[g], `Your guess: ${GUESSES[g]}. Pull each card out by its ribbon.`, null, 'tomba');
+    else { const c = CARDS[cards.dealt - 1]; say(c.host(g), c.plain(g), null, 'tomba'); }
   }
 
   // ---------- Stone & share ----------
@@ -461,10 +527,10 @@
       'Two shovels out of three. Respectable dig. Engraved on the plate so the balls can see it.',
       "Three shovels. You know these balls better than they know themselves. Engraved it myself. Spelling's mostly right." ][s];
   }
-  function shareText() {
+  function shareText(withUrl = true) {
     const R = READING, fate = R.stone.jackpot ? `hit the jackpot once in ${fmtN(R.N)} drawings` : `no jackpot in ${fmtN(R.N)} drawings`;
-    const url = /^https?:/.test(location.protocol) ? ' · ' + location.origin + location.pathname : '';
-    return `Lotto Graveyard · Mort's Quiz Night: ${R.whites.map(pad2).join('·')} +${pad2(R.pb)} · I got ${roundPts() + bonusPt()}/4 shovels · ${fate}${url}`;
+    const url = withUrl && pageUrl() ? ' · ' + pageUrl() : '';
+    return `Lotto Graveyard · Mort's Quiz Night: ${R.whites.map(pad2).join('·')} +${pad2(R.pb)} · I got ${roundPts() + bonusPt()}/4 shovels · ${fate} · Cards: ${CARDS.map(c => c.name).join(', ')}${url}`;
   }
 
   // ---------- Mort's lantern: a hazy spotlight on the focus ----------
@@ -644,7 +710,7 @@
     if (booted) bubble.focus({ preventScroll: true });
     if (booted && moved) $('stepLive').textContent = `Page ${step + 1} of 8: ${s.title}.`;
 
-    if (s.id === 'hello') say("Evening, and welcome to Mort's Quiz Night! I'm Mort. I dig the graves round here and keep the register. Tonight's contestants: your lottery numbers. Hand over your ticket.",
+    if (s.id === 'hello') say("Evening, and welcome to Mort's Quiz Night! I'm Mort. I dig the graves round here and keep the register. Tonight's contestants: your lottery numbers. Pull up a headstone, make yourself comfortable, and show me your ticket when you're ready.",
       "Mort's Quiz Night: enter your Powerball numbers, then answer 3 questions about how they did in every drawing since 2015.");
     else if (s.id === 'ticket') {
       validate();
@@ -696,6 +762,29 @@
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
       () => { $('copyStatus').textContent = 'Share text copied.'; $('copy').textContent = 'Copied ✓'; say('Copied. Go on, show someone the grave.', 'Share text copied.'); },
       () => { $('copyStatus').textContent = 'Copy failed. Select the share text above instead.'; $('copy').textContent = 'Copy failed'; say("Didn't take. The text's right there above the button, select it the old way.", 'Copy failed. Select the share text instead.'); });
+  });
+  // Share: the phone's share sheet with the torn-page image where it can take files, the text and link
+  // where it can't. Without a share sheet (most desktop browsers) the X / Facebook / WhatsApp / Download
+  // row below does the job, so point the player there.
+  $('shareBtn').addEventListener('click', async () => {
+    if (!READING) return;
+    const title = 'RIP my numbers · Lotto Graveyard', text = shareText(false), url = pageUrl();
+    const done = () => { $('copyStatus').textContent = 'Shared.'; say('Sent. Go on, let them see the grave.', 'Shared.'); };
+    const noSheet = () => { $('copyStatus').textContent = 'Use the buttons below to post it.'; say('No share sheet on this desk. Use the buttons underneath, or download the picture.', 'Sharing is not available here. Use the X, Facebook, WhatsApp or Download image buttons.'); $('shareX').focus(); };
+    if (!navigator.share) return noSheet();
+    let data = { title, text, url: url || undefined };
+    try {
+      const p = prepareImage(), blob = p && await p;
+      const file = blob && new File([blob], 'lotto-graveyard.png', { type: 'image/png' });
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) data = { title, text: text + (url ? ' ' + url : ''), files: [file] };
+    } catch (e) { /* share the text and link instead */ }
+    try { await navigator.share(data); done(); }
+    catch (e) {
+      if (e.name === 'AbortError') return;
+      // Some browsers refuse files (or a late call) with NotAllowedError: retry once with text and link only
+      if (data.files) { try { await navigator.share({ title, text, url: url || undefined }); return done(); } catch (e2) { if (e2.name === 'AbortError') return; } }
+      noSheet();
+    }
   });
   $('again').addEventListener('click', () => request(() => {
     if (STEPS[step].id !== 'share') return;

@@ -1,0 +1,20 @@
+{
+  "id": 3,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Death",
+      "reading": "Bony rider came for your numbers. Not doom, only ending. They were ready, I think."
+    },
+    {
+      "position": "Present",
+      "card": "The Star",
+      "reading": "One star burns over the graves. Hope sits beside you now, eating your snacks."
+    },
+    {
+      "position": "Future",
+      "card": "The Chariot",
+      "reading": "Chariot waits, horses snorting smoke. Drive forward, my friend. Not to ticket shop."
+    }
+  ]
+}

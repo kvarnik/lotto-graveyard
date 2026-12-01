@@ -159,5 +159,26 @@ for (let i = 0; i < 2000; i++) {
 assert.ok(spreads.size / RANDOM > 0.95, `random tickets get varied spreads (${spreads.size}/${RANDOM} distinct)`);
 assert.ok(changed / trials > 0.99, `changing one number changes the spread (${changed}/${trials})`);
 assert.strictEqual(ticketKey([5, 4, 3, 2, 1], 9), ticketKey([1, 2, 3, 4, 5], 9));
+// 6. Prepopulated fortunes: config.json poolSize picks fortunes/NNN.json deterministically
+const { fortuneIndex, fortuneFile } = require('../js/ledger-reading.js');
+const POOL = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8')).poolSize;
+const used = new Set();
+for (let i = 0; i < 5000; i++) {
+    const t = randomTicket(), pb = 1 + Math.floor(rnd() * 26);
+    const idx = fortuneIndex(t, pb, POOL);
+    assert.ok(Number.isInteger(idx) && idx >= 0 && idx < POOL, 'fortune index in range');
+    assert.strictEqual(fortuneIndex(t.slice().reverse(), pb, POOL), idx, 'fortune index is order-independent');
+    used.add(idx);
+    if (i < 300) {
+        const f = JSON.parse(fs.readFileSync(path.join(ROOT, fortuneFile(idx)), 'utf8'));
+        const R = buildReading(t, pb, data.drawings, TAROT_DECK, f);
+        assert.deepStrictEqual(R.cards.map(c => c.name), f.cards.map(c => c.card), 'cards come from the fortune file');
+        R.cards.forEach((c, k) => { assert.ok(c.host(0).includes(f.cards[k].reading), 'host line is the Tarotmancer reading'); text(c.plain(0), 'fortune plain'); });
+        assert.strictEqual(R.guesses[R.guessAnswer], R.cards[1].name, 'Present card is one of the guesses');
+        assert.strictEqual(new Set(R.guesses).size, 3, 'fortune guesses distinct');
+    }
+}
+assert.strictEqual(used.size, POOL, `every fortune in the pool of ${POOL} gets used`);
+assert.throws(() => fortuneIndex([1, 2, 3, 4, 5], 1, 0));
 
 console.log(`OK: ${checked} tickets checked. ${spreads.size} distinct spreads in ${RANDOM} random tickets; one-number changes altered the spread ${changed}/${trials} times.`);
