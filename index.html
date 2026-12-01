@@ -30,7 +30,7 @@
 <div class="veil" id="veil" aria-hidden="true"></div>
 <a href="#book" class="skip-link">Skip to the register</a>
 <header class="top">
-  <h1 class="brand">Lotto Graveyard<small>Mort's Quiz Night · The Burial Register, Vol. VI</small></h1>
+  <h1 class="brand">Lotto Graveyard<small>Gameshow for losing lottery tickets</small></h1>
   <button class="chatter" id="chatter" type="button" aria-pressed="false">Skip the chatter</button>
   <div class="board" title="Score in shovels"><span class="board-lbl">TALLY</span><span class="shovels" id="shovels" aria-hidden="true"></span><span class="board-n" id="scoreN" aria-hidden="true">0/4</span><span class="sr-only" id="scoreSr" aria-live="polite"></span></div>
 </header>
@@ -94,6 +94,60 @@
             </div>
             <p class="caption"><b>MORT</b><i>Keeper of the Register</i></p>
           </div>
+          <div class="figure" id="tombaFig" aria-hidden="true" hidden>
+            <div class="etching">
+              <svg id="tomba" viewBox="-12 0 212 244">
+                <defs>
+                  <pattern id="t1" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="1.3" height="4" fill="#2B2118"/></pattern>
+                  <pattern id="t2" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><rect width="1.2" height="3.4" fill="#2B2118"/></pattern>
+                  <clipPath id="tBallClip"><circle cx="95" cy="140" r="62"/></clipPath>
+                </defs>
+                <ellipse cx="98" cy="228" rx="82" ry="9" fill="url(#t1)"/>
+                <!-- candle at her side -->
+                <g class="candle-t">
+                  <circle class="thalo" cx="14" cy="150" r="20" fill="#FFD873" opacity=".5"/>
+                  <path class="tflame" d="M14 138 C 8 148, 10 156, 14 158 C 18 156, 20 148, 14 138 Z" fill="#F2C230" stroke="#2B2118" stroke-width="2"/>
+                  <path d="M14 158 V164" stroke="#2B2118" stroke-width="2"/>
+                  <rect x="6" y="164" width="16" height="56" fill="#F6EDD6" stroke="#2B2118" stroke-width="3"/>
+                  <rect x="16" y="166" width="4" height="52" fill="url(#t1)"/>
+                  <path d="M8 164 v10 q2 4 4 0 v-10" fill="#F6EDD6" stroke="#2B2118" stroke-width="2"/>
+                  <rect x="0" y="218" width="28" height="6" fill="#2B2118"/>
+                </g>
+                <!-- the ball of a body, with its shading -->
+                <path d="M84 196 v28 h-14 M106 196 v28 h14" fill="none" stroke="#2B2118" stroke-width="6" stroke-linecap="square"/>
+                <circle cx="95" cy="140" r="62" fill="#F6EDD6"/>
+                <g clip-path="url(#tBallClip)">
+                  <path fill-rule="evenodd" fill="url(#t1)" d="M20 70 H170 V210 H20 Z M18 126 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0 Z"/>
+                  <path fill-rule="evenodd" fill="url(#t2)" d="M20 70 H170 V210 H20 Z M26 133 a64 64 0 1 0 128 0 a64 64 0 1 0 -128 0 Z"/>
+                </g>
+                <circle cx="95" cy="140" r="62" fill="none" stroke="#2B2118" stroke-width="5"/>
+                <!-- the hood, with stars and a moon -->
+                <path d="M95 12 C 52 30, 24 84, 28 170 L 46 158 C 42 116, 58 92, 95 90 C 132 92, 148 116, 144 158 L 162 170 C 166 84, 138 30, 95 12 Z" fill="#F6EDD6" stroke="#2B2118" stroke-width="4"/>
+                <path d="M95 12 C 52 30, 24 84, 28 170 L 46 158 C 42 116, 58 92, 95 90 C 132 92, 148 116, 144 158 L 162 170 C 166 84, 138 30, 95 12 Z" fill="url(#t2)"/>
+                <path d="M95 12 C 52 30, 24 84, 28 170 L 46 158 C 42 116, 58 92, 95 90 C 132 92, 148 116, 144 158 L 162 170 C 166 84, 138 30, 95 12 Z" fill="url(#t1)"/>
+                <path d="M46 158 C 42 116, 58 92, 95 90 C 132 92, 148 116, 144 158" fill="none" stroke="#A92E20" stroke-width="5"/>
+                <path d="M88 44 a14 14 0 1 0 16 18 a11 11 0 1 1 -16 -18 Z" fill="#F2C230" stroke="#2B2118" stroke-width="2"/>
+                <path d="M60 74 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 Z" fill="#F6EDD6" stroke="#2B2118" stroke-width="1.5"/>
+                <path d="M126 70 l2.5 -6 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 Z" fill="#F6EDD6" stroke="#2B2118" stroke-width="1.5"/>
+                <circle cx="95" cy="10" r="6" fill="#A92E20" stroke="#2B2118" stroke-width="3"/>
+                <!-- face: knowing, half-closed eyes -->
+                <path d="M70 116 q10 -7 20 -2 M120 116 q-10 -7 -20 -2" fill="none" stroke="#2B2118" stroke-width="4"/>
+                <path d="M72 132 q8 7 16 0 M102 132 q8 7 16 0" fill="none" stroke="#2B2118" stroke-width="4"/>
+                <path d="M74 135 l-3 5 M80 138 v5 M86 135 l3 5 M104 135 l-3 5 M110 138 v5 M116 135 l3 5" stroke="#2B2118" stroke-width="2"/>
+                <path class="mouth-shut" d="M84 162 q11 7 22 0" fill="none" stroke="#2B2118" stroke-width="5"/>
+                <ellipse class="mouth-open" cx="95" cy="165" rx="9" ry="7" fill="#2B2118"/>
+                <text x="78" y="194" text-anchor="middle" font-family="'IM Fell English', Georgia, serif" font-style="italic" font-size="15" fill="#2B2118">XIII</text>
+                <!-- the crystal ball, glowing, held in both hands -->
+                <circle class="thalo" cx="172" cy="158" r="28" fill="#FFD873" opacity=".5"/>
+                <path d="M148 176 L 168 194" stroke="#2B2118" stroke-width="6"/>
+                <circle cx="172" cy="158" r="18" fill="#F6EDD6" stroke="#2B2118" stroke-width="4"/>
+                <path d="M163 153 a10 10 0 0 1 8 -7" fill="none" stroke="#2B2118" stroke-width="2"/>
+                <path d="M160 180 h24 l-4 -6 h-16 Z" fill="#2B2118"/>
+                <circle cx="172" cy="190" r="8" fill="#F6EDD6" stroke="#2B2118" stroke-width="4"/>
+              </svg>
+            </div>
+            <p class="caption"><b>TOMBA</b><i>Reader of the Cards</i></p>
+          </div>
           <div class="entry" id="bubble" tabindex="-1" role="group" aria-label="Mort says">
             <span class="line" id="line" aria-hidden="true"></span><span class="nib" id="nib" aria-hidden="true" hidden><svg viewBox="0 0 40 50"><path d="M9 39 C 14 21, 26 8, 39 1 C 36 15, 26 30, 12 42 Z" fill="rgba(247,239,218,.55)" stroke="rgba(58,36,20,.55)" stroke-width="1.2"/><path d="M5 44 L 37 3" stroke="rgba(58,36,20,.7)" stroke-width="1.4"/><path d="M1 50 L5 39 L10 43 Z" fill="#1E2B4A"/></svg></span><span class="ghost" id="ghost" aria-hidden="true"></span>
             <span class="hint" id="hint" aria-hidden="true" hidden>tap to hurry the hand</span>
@@ -112,7 +166,7 @@
               <li><b>TICKET</b><span class="lead"></span><em>f. II</em><span class="d">Your 5 white balls + Powerball, typed or scanned</span></li>
               <li><b>ROUNDS I–III</b><span class="lead"></span><em>f. III</em><span class="d">Three questions on how your numbers did · 10s of candle each</span></li>
               <li><b>THE PLATE</b><span class="lead"></span><em>f. VI</em><span class="d">Tombstone, epitaph, score carved in</span></li>
-              <li><b>THE CARDS</b><span class="lead"></span><em>f. VII</em><span class="d">Bonus round: three tarot cards tucked in the book</span></li>
+              <li><b>THE CARDS</b><span class="lead"></span><em>f. VII</em><span class="d">Bonus round: Tomba hosts, with three tarot cards tucked in the book</span></li>
               <li><b>THE TORN PAGE</b><span class="lead"></span><em>f. VIII</em><span class="d">Your share card, your shovels</span></li>
             </ol>
             <p class="note">Follow Mort's lantern: it lights whatever's next. When the ink dries, answer. Scored in shovels. No prizes.</p>
@@ -216,7 +270,7 @@
           </div>
 
           <div class="panel" data-panel="cards" hidden>
-            <p class="kicker">BONUS ROUND IV · THE TUCKED CARDS · WORTH 1 SHOVEL</p>
+            <p class="kicker">BONUS ROUND IV · TOMBA'S TUCKED CARDS · WORTH 1 SHOVEL</p>
             <p class="waiting" id="cardWait">The hand is shuffling… (tap the entry to hurry it)</p>
             <div class="answers" id="guess" role="group" aria-label="Which card shows up as your Present?" hidden></div>
             <div id="dealWrap" hidden>
@@ -233,14 +287,23 @@
                 <h2 id="shareBig">I got 0/4 shovels</h2>
                 <div class="row" id="shareBalls" role="img" aria-label=""></div>
                 <p id="shareFate"></p>
-                <p style="font-weight:700" id="shareCards"></p>
+                <ul class="fortune" id="shareCards" aria-label="Your tarot reading"></ul>
+                <p class="by" id="shareBy"></p>
                 <p class="sig">Entered by the unseen hand, for Mort. Burial Register, Vol. VI.</p>
               </div>
             </div>
             <p class="sharetext" id="shareText"></p>
             <div class="actions">
-              <button class="btn btn-primary" id="copy" type="button">Copy share text</button>
+              <button class="btn btn-primary" id="shareBtn" type="button">Share</button>
+              <button class="btn" id="copy" type="button">Copy share text</button>
               <button class="btn" id="again" type="button">Play again</button>
+            </div>
+            <div class="socials" id="socials">
+              <p>Post it:</p>
+              <a class="btn" id="shareX" target="_blank" rel="noopener">X</a>
+              <a class="btn" id="shareFb" target="_blank" rel="noopener">Facebook</a>
+              <a class="btn" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn" id="shareImg" download="lotto-graveyard.png">Download image</a>
             </div>
             <p class="sr-only" id="copyStatus" aria-live="polite"></p>
           </div>
@@ -266,6 +329,7 @@
 <script src="js/tarot-deck.js"></script>
 <script src="js/webcam-scanner.js"></script>
 <script src="js/ledger-reading.js"></script>
+<script src="js/share-image.js"></script>
 <script src="js/ticket-graveyard-app.js"></script>
 </body>
 </html>

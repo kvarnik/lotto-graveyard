@@ -6,7 +6,8 @@
  * and in Node (see tests/ledger-reading.test.js).
  *
  * Deterministic: the same ticket always gets the same reading, whatever order the white balls
- * were typed in. The tarot spread is seeded from the sorted white balls + Powerball.
+ * were typed in. The tarot spread comes from a prepopulated fortune (fortunes/NNN.json, picked by
+ * fortuneIndex); without one it is seeded from the sorted white balls + Powerball.
  */
 (function (root) {
     'use strict';
@@ -132,51 +133,43 @@
         'Nine of Pentacles': 'self-sufficiency and comfort', 'Ten of Pentacles': 'wealth, legacy and family', 'Page of Pentacles': 'study, a new venture',
         'Knight of Pentacles': 'slow and steady work', 'Queen of Pentacles': 'practical care and comfort', 'King of Pentacles': 'security, keeping what you have'
     };
-    const SPECIAL_QUIP = {
-        'Death': 'It means endings and change, not doom. Mind you, we are at a funeral.',
-        'The Tower': 'Everything falls down at once. Rather like your numbers on draw night.',
-        'Wheel of Fortune': "The lottery's own card, and it still won't help.",
-        'The Fool': 'Fresh starts. Very hopeful, for a cemetery.',
-        'The Sun': "An optimist's card, in a graveyard. I like it.",
-        'The Star': "Hope. You've clearly got plenty. You bought a ticket.",
-        'Ten of Swords': 'Ten swords in the back. Even I wince, and I bury people.',
-        'Nine of Cups': "The wish card. Wish for something the lottery can't pick.",
-        'Three of Swords': "Heartbreak. I see you've met the Powerball.",
-        'Five of Pentacles': 'Hard times in the snow. Put the ticket money in the coat fund.',
-        'Ten of Pentacles': 'Family money. Not the kind that comes from scratch-offs.',
-        'King of Pentacles': 'The cards say keep your coins in your pocket. For once I agree with the cards.'
-    };
-    const QUIPS = {
-        Past: { major: 'A big card for a small ticket. That is where your numbers came from.',
-            cups: 'That is the hope your numbers started with. The numbers let it down, not you.',
-            wands: 'Your numbers set out full of ambition. Bless them.',
-            swords: 'Rough start. Explains a lot about the results.',
-            pentacles: 'Money on the mind from the start. Ironic, given the results.' },
-        Present: { major: 'A heavy card for a light wallet.',
-            cups: 'Feelings, at a funeral. Fitting.',
-            wands: 'Still some fight in you, then. Not in your numbers, mind.',
-            swords: 'Sharp edges. Mind the shovel.',
-            pentacles: 'The coins are watching you. Watch them back.' },
-        Future: { major: 'Big things ahead. Probably not from the lottery.',
-            cups: "Something good for the heart. The ticket's not invited.",
-            wands: 'Get up and do something. Preferably not buying another ticket.',
-            swords: 'Bit of a storm coming. Bring a coat, skip the ticket shop.',
-            pentacles: 'Steady money, if you keep it. The cards say keep your coins in your pocket.' }
-    };
+    // Tomba hosts the bonus round: her reaction to the player's guess for the Present card
     const GUESS_SPECIAL = {
-        'Death': 'Death. Bold call at a funeral.',
-        'The Sun': 'The Sun. An optimist, in a graveyard. I like it.',
-        'The Fool': 'The Fool. The card of fresh starts. Very hopeful for a cemetery.',
-        'The Tower': 'The Tower. Expecting the worst. Sensible, round here.',
-        'Wheel of Fortune': 'Wheel of Fortune. Of course you did. You play the lottery.'
+        'Death': 'Death. Brave choice, in graveyard. Is not doom, only change.',
+        'The Sun': 'The Sun. Sunshine, here, among the graves? Optimist. I like.',
+        'The Fool': 'The Fool. Fresh start, leap into fog. Very hopeful, my friend.',
+        'The Tower': 'The Tower. You expect everything to fall. Sensible, in this place.',
+        'Wheel of Fortune': "Wheel of Fortune. Of course. Wheel is lottery's cousin, but nicer."
     };
     const meaningOf = c => MEANINGS[c.name] || 'a message the cards keep to themselves';
-    const groupOf = c => (c.arcana === 'major' ? 'major' : c.suit || 'major');
 
-    function buildCards(whites, pb, deck) {
+    /**
+     * Which prepopulated fortune (fortunes/NNN.json) this ticket gets. Same ticket, same pool size,
+     * same fortune. Changing the pool size reassigns tickets.
+     */
+    function fortuneIndex(whites, pb, poolSize) {
+        if (!Number.isInteger(poolSize) || poolSize < 1) throw new Error('Pool size must be a whole number of 1 or more.');
+        return hash('fortune:' + ticketKey(whites, pb)) % poolSize;
+    }
+    const fortuneFile = i => `fortunes/${String(i).padStart(3, '0')}.json`;
+
+    /**
+     * Deal the spread. With a fortune (one of fortunes/NNN.json) the three cards and Tomba's lines
+     * come from the file, and each card has `reading` set. Without one (file missing or not loaded yet)
+     * the cards are seeded from the ticket and Tomba gives their plain meaning (`reading` is null).
+     */
+    function buildCards(whites, pb, deck, fortune) {
         const sorted = whites.slice().sort((a, b) => a - b);
         const rng = rngFrom('tarot:' + sorted.join(',') + '|' + pb);
-        const shuffled = shuffle(deck, rng);
+        let shuffled = shuffle(deck, rng);
+        const readings = {};
+        if (fortune && Array.isArray(fortune.cards) && fortune.cards.length === 3) {
+            const picked = fortune.cards.map(f => deck.find(c => c.name === f.card));
+            if (picked.every(Boolean)) {
+                fortune.cards.forEach(f => { readings[f.card] = String(f.reading || '').trim(); });
+                shuffled = picked.concat(shuffled.filter(c => !picked.includes(c)));
+            }
+        }
         const drawn = shuffled.slice(0, 3);
         const present = drawn[1];
         // Two decoys of the same kind as the Present card (major with major, minor with minor), never one of the drawn cards
@@ -186,13 +179,15 @@
         const positions = ['Past', 'Present', 'Future'];
         const cards = drawn.map((c, i) => {
             const pos = positions[i], meaning = cap(meaningOf(c)) + '.';
-            const quip = SPECIAL_QUIP[c.name] || QUIPS[pos][groupOf(c)];
+            // Tomba reads her line from the fortune file; without one she gives the plain meaning
+            const told = readings[c.name];
+            const quip = told || meaning;
             return {
-                pos, name: c.name, img: c.imageUrl,
+                pos, name: c.name, img: c.imageUrl, reading: told || null, meaning,
                 host: g => {
-                    if (pos !== 'Present') return `${pos}: ${c.name}. ${meaning} ${quip}`;
-                    const lead = g === answer ? 'You called it! Bonus shovel.' : `Not ${guesses[g]}, sorry.`;
-                    return `Present: ${c.name}. ${lead} ${meaning} ${quip}`;
+                    if (pos !== 'Present') return `${pos}: ${c.name}. ${quip}`;
+                    const lead = g === answer ? 'You saw it coming. Bonus shovel.' : `Not ${guesses[g]}. Cards had other plans.`;
+                    return `Present: ${c.name}. ${lead} ${quip}`;
                 },
                 plain: g => {
                     if (pos !== 'Present') return `${pos}: ${c.name}. ${meaning}`;
@@ -203,8 +198,8 @@
         const guessLines = guesses.map(name => {
             const card = deck.find(c => c.name === name);
             const lead = GUESS_SPECIAL[name] || (card && card.arcana === 'major'
-                ? `${name}. A big card to call. Let's see.` : `${name}. Very specific. I respect that. Let's see.`);
-            return lead + ' Pull the first ribbon and the card comes out.';
+                ? `${name}. Big card to call. We will see.` : `${name}. Very specific. Spirits respect this.`);
+            return lead + ' Pull first ribbon, and card comes out.';
         });
         return { cards, guesses, answer, guessLines };
     }
@@ -436,7 +431,7 @@
      * @param {Array} drawings historical drawings [{drawDate, whiteBalls, powerball}]
      * @param {Array} deck the 78-card tarot deck (TAROT_DECK)
      */
-    function buildReading(whitesIn, pb, drawings, deck) {
+    function buildReading(whitesIn, pb, drawings, deck, fortune) {
         const err = ticketError(whitesIn, pb);
         if (err) throw new Error(err);
         if (!Array.isArray(drawings) || !drawings.length) throw new Error('No historical drawings loaded.');
@@ -448,7 +443,7 @@
         const rng = rngFrom('quiz:' + key);
         const rounds = [roundOne(whites, S, rng), roundTwo(pb, S, rng), roundThree(whites, pb, S, B, rng)];
         const stone = buildStone(whites, pb, S, B);
-        const tarot = buildCards(whites, pb, deck);
+        const tarot = buildCards(whites, pb, deck, fortune);
         const range = `${monthYear(S.earliest)} to ${monthYear(S.latest)}`;
         const dig = `Dug through ${fmt(S.N)} drawings, ${range}. ` +
             (stone.jackpot ? "And... hold on. One of them's a jackpot. Keep that quiet. Right: quiz time! "
@@ -461,7 +456,7 @@
         };
     }
 
-    const api = { buildReading, ticketError, ticketKey, words, pad, rngFrom, MEANINGS };
+    const api = { buildReading, ticketError, ticketKey, fortuneIndex, fortuneFile, words, pad, rngFrom, MEANINGS };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.LedgerReading = api;
 })(typeof window !== 'undefined' ? window : this);
