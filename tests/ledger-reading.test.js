@@ -133,6 +133,10 @@ assert.strictEqual(tieAll.rounds[0].star, 'each', 'all-tied falls back to the nu
 assert.strictEqual(Number(tieAll.rounds[1].opts[tieAll.rounds[1].answer][0]), 0);
 const nothing = check([10, 20, 30, 40, 50], 7, fake);    // never matched anything
 assert.ok(/Never matched a thing/.test(nothing.stone.epitaph));
+assert.strictEqual(nothing.stone.prize, false, 'no matches means no prize');
+assert.strictEqual(check([1, 2, 30, 40, 50], 3, fake).stone.prize, false, '2 white balls, no Powerball, pays nothing');
+assert.strictEqual(check([1, 2, 3, 60, 61], 7, fake).stone.prize, true, '3 white balls pays a prize');
+assert.strictEqual(check([10, 20, 30, 40, 50], 20, fake).stone.prize, true, 'the Powerball alone pays a prize');
 check([10, 20, 30, 40, 50], 20, fake);                    // only ever the Powerball
 check([1, 2, 3, 60, 61], 20, fake);                       // 3-vs-2 tie split
 check([1, 2, 60, 61, 62], 3, fake);

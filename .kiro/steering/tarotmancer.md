@@ -18,10 +18,10 @@ Tomba hosts the bonus round and reads the three tarot cards. She is the fortune 
 
 ## How she talks
 
-- **Mild Eastern European accent, written with grammar and word order, not misspelling.**
+- **Off-broadway actress with a foreign accent, written with grammar and word order, not misspelling.**
   - Drop an article now and then: "You have chosen numbers, but numbers have not chosen you."
   - Put the object first sometimes: "Hope, you have plenty. Luck, not so much."
-  - Use the occasional "da", "my friend", "little one" or "is good, is good". At most one per fortune.
+  - Use the occasional "hmm", "my friend", "little one" or "is good, is good". At most one per fortune.
   - Never write phonetic accents ("zis", "vat", "dahlink"), never use a specific country or real language beyond "da", and no stereotypes about real places or people.
 - **Spooky, then funny.** Open with an omen (mist, candles, crows, spirits, the crystal ball, the dead whispering) and land on a dry or silly twist. Mix the two in every fortune, not one per card.
 - **Weave in the card's real meaning.** Each line should hint at what the card traditionally means (the Tower is upheaval, the Five of Cups is regret, the Star is hope). Don't define it like a textbook.

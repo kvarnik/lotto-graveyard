@@ -401,6 +401,8 @@
     function buildStone(whites, pb, S, B) {
         const D = describeBest(B, pb);
         const jackpot = B.w === 5 && B.p;
+        // Any paying Powerball tier: the Powerball alone, or 3+ white balls
+        const prize = S.pbNights > 0 || S.dist[3] + S.dist[4] + S.dist[5] > 0;
         let epitaph;
         if (jackpot) epitaph = `“Checked ${fmt(S.N)} times. Won it all on ${dateShort(B.d.drawDate)}. Buried anyway, out of habit.”`;
         else if (!B.d) epitaph = `“Checked ${fmt(S.N)} times. Never matched a thing. Not one ball. Rest easy, you earned it.”`;
@@ -420,7 +422,7 @@
             dates: `${dateShort(S.earliest).toUpperCase()} – ${dateShort(S.latest).toUpperCase()} · ${jackpot ? 'JACKPOT' : 'NO JACKPOT'}`,
             mnote: B.d ? `${dateShort(B.d.drawDate)}: drawn ${B.d.whiteBalls.slice().sort((a, b) => a - b).map(pad).join(' · ')}, PB ${pad(B.d.powerball)}.` : 'No closest call to show. There was none.',
             closest: B.d ? `Closest: ${D.short}, ${dateShort(B.d.drawDate)}.` : 'Closest: nothing at all.',
-            jackpot
+            jackpot, prize
         };
     }
 

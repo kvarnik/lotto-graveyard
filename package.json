@@ -8,7 +8,7 @@
     "serve": "npx http-server -p 8000 -c-1",
     "deploy:github": "./scripts/deploy-github-pages.sh",
     "deploy:s3": "./scripts/deploy-s3.sh",
-    "test": "echo \"Tests will be implemented in later tasks\" && exit 0"
+    "test": "node tests/ledger-reading.test.js && node scripts/fortunes.js check"
   },
   "repository": {
     "type": "git",
@@ -22,7 +22,7 @@
     "mystical"
   ],
   "author": "",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "devDependencies": {
     "http-server": "^14.1.1"
   },

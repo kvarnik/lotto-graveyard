@@ -5,7 +5,7 @@
  * Tests various scenarios to ensure epitaph generation works correctly
  */
 
-const TombstoneRenderer = require('./js/tombstone.js');
+const TombstoneRenderer = require('../../js/tombstone.js');
 
 // ANSI color codes for terminal output
 const colors = {

@@ -325,7 +325,11 @@
   }
   const cardText = c => c.reading || c.meaning;
   const byTomba = () => CARDS.length === 3 && CARDS.every(c => c.reading);
-  const fateLine = () => (READING.stone.jackpot ? `Hit the jackpot once in ${fmtN(READING.N)} drawings.` : `Never won in ${fmtN(READING.N)} drawings.`);
+  const fateLine = () => {
+    const S = READING.stone, N = fmtN(READING.N);
+    if (S.jackpot) return `Hit the jackpot once in ${N} drawings.`;
+    return S.prize ? `No jackpot in ${N} drawings.` : `Never won a prize in ${N} drawings.`;
+  };
   const pageUrl = () => (/^https?:/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : '');
   // ---------- Share image (js/share-image.js) ----------
   let shareImg = null;   // { key, promise: Promise<Blob>, url: objectURL }

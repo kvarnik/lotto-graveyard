@@ -2,7 +2,7 @@
  * Webcam Scanner Test Script
  * Tests the WebcamScanner class functionality
  * 
- * To run: Open webcam-test.html in a browser with HTTPS or localhost
+ * To run: Open tests/browser/webcam-test.html in a browser with HTTPS or localhost
  */
 
 // Test suite for WebcamScanner
