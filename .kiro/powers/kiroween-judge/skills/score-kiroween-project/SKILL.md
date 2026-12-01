@@ -10,8 +10,14 @@ for the Kiroween hackathon, or asks how to improve their chances.
 
 ## Ground rules
 
-- **Do not use web search or web fetch.** Everything you need is in `references/`
-  and in the user's repo. The bundled rules are a snapshot dated Nov 16, 2026. If
+- **Stay inside the project repo.** All files this skill needs live in the
+  project at `.kiro/powers/kiroween-judge/skills/score-kiroween-project/`
+  (called the skill folder below). Use that exact path. Never search the
+  filesystem for the skill or its files, and never read or list anything
+  outside the project root. If the skill folder is missing, tell the user and
+  stop.
+- **Do not use web search or web fetch.** Everything you need is in the skill
+  folder's `references/` and in the user's repo. The bundled rules are a snapshot dated Nov 16, 2026. If
   the user says the rules changed, ask them to paste the new text.
 - **Read-only.** Do not edit the user's project during scoring. Offer to implement
   suggestions afterwards.
@@ -22,7 +28,8 @@ for the Kiroween hackathon, or asks how to improve their chances.
 
 ## Step 1: Load the rules and rubric
 
-Read all three reference files before looking at the project:
+Read all three reference files before looking at the project. They are in
+`.kiro/powers/kiroween-judge/skills/score-kiroween-project/references/`:
 
 - `references/kiroween-2026-rules.md`: requirements, categories, criteria, prizes
 - `references/scoring-rubric.md`: scoring anchors and how to pick suggestions
@@ -34,7 +41,7 @@ Run the bundled script from the project root. It is read-only and makes no
 network calls:
 
 ```bash
-bash <path-to-this-skill>/scripts/collect-evidence.sh "<project-root>"
+bash .kiro/powers/kiroween-judge/skills/score-kiroween-project/scripts/collect-evidence.sh .
 ```
 
 If the script cannot run, collect the same facts by hand with git and file reads.
@@ -89,7 +96,7 @@ estimate realistic.
 
 ## Step 6: Deliver
 
-- Reply in chat using `references/report-template.md`.
+- Reply in chat using `.kiro/powers/kiroween-judge/skills/score-kiroween-project/references/report-template.md`.
 - If the user asks for a file, save the report as `KIROWEEN_SCORECARD.md` at the
   project root. Otherwise do not create files.
 - Close by offering to implement any of the suggestions.

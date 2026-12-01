@@ -1,366 +1,141 @@
 # Lotto Graveyard
 
-A web application that analyzes Powerball lottery numbers against historical data and provides mystical tarot readings. The project features a 1909 Rider-Waite artistic theme throughout.
+**Play it: [lottograveyard.com](https://lottograveyard.com)**
 
-## Overview
+A game show for losing lottery tickets. Enter your Powerball numbers and Mort, the gravedigger who keeps the Burial Register, quizzes you on how badly they've done across every drawing since 2015. Then he carves them a tombstone. Tomba, the fortune teller at the back of the yard, reads three tarot cards for them. You leave with a torn page from the register to share.
 
-The Lotto Graveyard allows users to:
-- **Enter lottery numbers** manually or via webcam scanning
-- **View historical analysis** showing if numbers ever won and closest near-misses
-- **See frequency statistics** for how often each number appeared in the past year
-- **Receive tarot readings** with AI-generated fortunes based on their numbers
+![The Tonight's Contestant page of the Burial Register. On the left page, an etching of Mort, a lottery ball in a top hat holding a lantern and a shovel, says: "Five white balls, 1 to 69. Then the red one, 1 to 26. The hand writes them in, I comment." On the right page, a register line holds the white balls 42, 28, 16, 15 and 8 and the red Powerball 4, each under a small skull, with buttons for Scan ticket instead, Use the sample ticket, Back and Let's dig.](assets/lotto-graveyard-capture.png)
+
+Kiroween 2026 category: **Costume Contest**.
+
+## Why it exists
+
+Most lottery tickets lose, and most people who buy one never find out how close their numbers ever came. Lotto Graveyard gives a losing ticket a send-off: real statistics from real drawings, told by a host who jokes about the odds and never about you. It's built for people who already play, not to get them to play more. Mort steers players away from buying more tickets, the fortunes never promise a win, and the game page carries the problem-gambling helpline (1-800-522-4700).
+
+## How a game works
+
+The page is a burial register drawn as an old ledger, lit by one candle. Mort's lines appear in the margin as if an unseen hand were writing them.
+
+1. **The Index.** Mort introduces the show.
+2. **Tonight's Contestant.** Type your 5 white balls (1–69) and Powerball (1–26), scan the ticket with your camera, or use the sample ticket. Mort comments on each number as you enter it and explains any mistake.
+3. **Rounds I–III.** Three multiple-choice questions about your own numbers, built from the historical data. Each round has a 10-second candle timer, which you can pause.
+   - Which of your white balls turned up most in the past year?
+   - How many times did your Powerball turn up in the past year?
+   - How many white balls were in your numbers' best-ever match?
+
+   Each reveal shows the true figure, a bar chart and the drawing it came from. Every right answer earns a shovel.
+4. **The tombstone.** Your numbers on a headstone, with an epitaph, your score and the dates of the drawings checked. Your closest-call balls are highlighted.
+5. **Bonus round.** Tomba takes over. She asks which of four cards will show up as your Present, then turns over Past, Present and Future with a short reading for each. A right guess earns a fourth shovel.
+6. **The torn page.** Your score, numbers and tarot reading on a page torn from the register. Share it through the device's share sheet (with a PNG of the page), post it to X, Facebook or WhatsApp, download the image, or copy the text.
+
+The same ticket always gets the same questions, tombstone and cards, whatever order you enter the numbers in.
+
+### Accessibility
+
+- Every line Mort and Tomba say has a plain twin with no jokes or slang. Screen readers get the plain line through `aria-live` regions.
+- **Skip the chatter** switches the whole show to the plain lines.
+- Keyboard play throughout: keys A–D answer questions, Enter or Space hurries the writing hand, and a skip link jumps to the register.
+- The candle timer can be paused, and animations stop when the system asks for reduced motion.
+
+## From Lambda and Bedrock to pre-cached fortunes
+
+The tarot readings went through three versions.
+
+**Version 1: live AI fortunes.** The first spec (`.kiro/specs/ticket-graveyard/`) had the user type a question. The page then sent the question and three seeded cards to an AWS Lambda function (`lambda/fortune-generator/index.py`). The Lambda called Claude 3 Haiku on Amazon Bedrock and returned a fortune. `js/fortune-client.js` handled timeouts and up to 3 retries, and an AWS CDK stack (`cdk/`) deployed the function with Bedrock permissions.
+
+That worked, but it put a paid, rate-limited backend behind a static joke site. Every reading cost a model call and waited on one. It needed AWS credentials and CORS set up to run at all. The output also couldn't be reviewed before players saw it, which mattered once the characters had firm rules: never promise a win, never mock the player, never encourage buying tickets.
+
+**Version 2: seeded cards, no fortune.** When the app became Mort's Quiz Night (`js/ledger-reading.js`), the cards were dealt from a seed built from the ticket and shown with their plain meanings. There was no AI call at all.
+
+**Version 3: pre-cached fortunes written through a Kiro power.** Tomba's readings are now LLM output generated ahead of time, reviewed and committed to the repo:
+
+- `config.json` sets the pool size (`poolSize`, 1–1000; currently 5).
+- `fortunes/000.json` … `fortunes/NNN.json` each hold one 3-card reading.
+- The page hashes the ticket's numbers to pick a fortune file, so a given ticket always gets the same reading. If a file can't be loaded, it falls back to the seeded spread with plain meanings.
+
+The fortunes are written in Kiro by the **Tarotmancer** power (`.kiro/powers/tarotmancer/`). The work is split so that the model only writes:
+
+- `scripts/fortunes.js deal` deals the cards, never the model. That keeps the deck rules fixed: 3 different cards from the 78-card deck, at least one Major Arcana.
+- The agent fills in only the `reading` fields, in Tomba's voice from `.kiro/steering/tarotmancer.md`.
+- `scripts/fortunes.js check` enforces the rules: every reading filled in, cards valid, 50 words or fewer per fortune.
+- `scripts/fortunes.js commit` commits only `fortunes/` and `config.json`. `history` and `restore` roll the pool back.
+- The **Regenerate Tomba's fortunes** hook (`.kiro/hooks/regenerate-fortunes.kiro.hook`) runs the whole workflow on demand.
+
+As a result, the live site makes no AI calls. It's fully static, costs nothing per reading, and responds instantly. Every fortune a player sees has been checked by the script and is in version control. The trade-off is that readings no longer answer a personal question, and players share a fixed pool of readings.
+
+The Lambda, CDK stack and `js/fortune-client.js` are still in the repo as the version 1 record. The current page doesn't load them.
+
+## Built with Kiro
+
+| Kiro feature | Where | What it does |
+|---|---|---|
+| Specs | `.kiro/specs/ticket-graveyard/` | The original app: requirements, design (with 8 correctness properties) and tasks |
+| Specs | `.kiro/specs/funeral-march-redesign/` | The bold "Funeral March" visual redesign, whose tokens the current CSS still uses |
+| Steering | `.kiro/steering/mort-character.md` | Mort's voice, hard rules and the plain-twin rule. Loaded only for the files where Mort speaks (`fileMatch`). |
+| Steering | `.kiro/steering/tarotmancer.md` | Tomba's voice and the fortune format. Loaded only for `fortunes/**` and the fortune script. |
+| Hook | `.kiro/hooks/regenerate-fortunes.kiro.hook` | Manually triggered. Regenerates and commits the fortune pool. |
+| Power | `.kiro/powers/tarotmancer/` | Generates, checks, replaces, commits and restores the fortunes |
+| Power | `.kiro/powers/kiroween-judge/` | Scores the project offline against the Kiroween 2026 rules and suggests improvements |
 
 ## Architecture
 
-### Frontend (Static Site)
-- **Technology**: Vanilla HTML, CSS, JavaScript (ES6+)
-- **Dependencies**: 
-  - Tesseract.js v5+ (OCR for ticket scanning)
-  - seedrandom (deterministic RNG for tarot cards)
-- **Hosting**: GitHub Pages or S3 + CloudFront
-- **Features**:
-  - Manual number input with validation
-  - Webcam-based lottery ticket scanning (client-side OCR)
-  - Historical analysis with tombstone display
-  - Deterministic three-card tarot spread
-  - Responsive design (mobile, tablet, desktop)
-  - Full WCAG 2.1 AA accessibility compliance
+- **Frontend:** static HTML, CSS and JavaScript with no framework and no build step.
+  - `index.html`: the whole show, including the hand-drawn SVG etchings of Mort, Tomba and the candle
+  - `css/ticket-graveyard.css`: the ledger design and its design tokens
+  - `js/ledger-reading.js`: pure functions that build every question, answer, line, tombstone and spread for a ticket. No DOM, so it runs in Node tests too.
+  - `js/ticket-graveyard-app.js`: the UI, timer, host dialogue, scanner and sharing
+  - `js/share-image.js`: draws the torn page as a PNG on a canvas
+  - `js/webcam-scanner.js`: camera capture and OCR. Tesseract.js is loaded from jsDelivr only when the camera opens, and everything runs in the browser.
+  - `js/tarot-deck.js`, `assets/tarot/`: the 78-card deck, using the public domain 1909 Rider-Waite images
+- **Data:** `data/historical-data.json` holds every Powerball drawing since January 2015 (1,497 as of Nov 21, 2026). `scripts/fetch-powerball-data.js` downloads them from the New York State Open Data API (`data.ny.gov`).
+- **Fortunes:** `config.json` and `fortunes/*.json` (see above).
+- **Automation:**
+  - `.github/workflows/update-lottery-data.yml` refreshes the drawings nightly at 2am UTC and commits the change.
+  - `.github/workflows/deploy.yml` deploys the site to GitHub Pages on every push to `main`.
+- **Hosting:** GitHub Pages, served at [lottograveyard.com](https://lottograveyard.com).
 
-### Backend (AWS Lambda)
-- **Runtime**: Python 3.11+
-- **Function**: Fortune Generator
-- **Deployment**: AWS Lambda with Function URL
-- **Purpose**: Generates AI-powered tarot fortune interpretations
-- **AI Integration**: AWS Bedrock or external AI API
+## Run it locally
 
-### Data Pipeline
-- **Storage**: Flat JSON file (`data/historical-data.json`)
-- **Updates**: GitHub Actions cron job (nightly at 2am UTC)
-- **Source**: Powerball official API or website scraping
-- **Format**: Historical drawings with dates, numbers, and jackpot amounts
-
-## Project Structure
-
-```
-lotto-graveyard/
-├── index.html              # Main HTML page
-├── css/                    # Stylesheets
-│   └── main.css           # Main styles with Rider-Waite theme
-├── js/                     # JavaScript modules
-│   ├── input.js           # Input module (manual + webcam)
-│   ├── webcam-scanner.js  # Webcam scanning with OCR
-│   ├── validation.js      # Number validation
-│   ├── data-loader.js     # Historical data fetching/caching
-│   ├── analysis.js        # Historical analysis logic
-│   ├── tombstone.js       # Tombstone renderer
-│   ├── tarot.js           # Tarot card selection & display
-│   ├── tarot-deck.js      # 78-card tarot deck data
-│   ├── fortune-client.js  # Lambda client with retry logic
-│   └── config.js          # Configuration (Lambda URL, etc.)
-├── assets/                 # Static assets
-│   └── tarot/             # 78 Rider-Waite tarot card images
-├── data/                   # Historical data
-│   └── historical-data.json # Powerball historical results
-├── lambda/                 # AWS Lambda functions
-│   └── fortune-generator/
-│       ├── index.py       # Lambda handler
-│       └── requirements.txt # Python dependencies
-├── cdk/                    # AWS CDK infrastructure
-│   ├── lib/               # CDK stack definitions
-│   ├── bin/               # CDK app entry point
-│   ├── scripts/           # Deployment scripts
-│   ├── package.json       # CDK dependencies
-│   ├── README.md          # CDK documentation
-│   └── DEPLOYMENT_GUIDE.md # Quick start guide
-├── scripts/                # Data pipeline scripts
-│   └── fetch-powerball-data.js # Nightly data fetcher
-├── .github/workflows/      # CI/CD
-│   ├── update-lottery-data.yml # Nightly data update
-│   └── deploy.yml         # Deployment workflow
-└── README.md              # This file
-```
-
-## Setup Instructions
-
-### Prerequisites
-- Node.js 20+ (for scripts and development)
-- Python 3.11+ (for Lambda function)
-- AWS Account (for Lambda deployment)
-- AWS CLI configured (for deployment)
-
-### Local Development
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd lotto-graveyard
-   ```
-
-2. **Install frontend dependencies** (if using npm for development)
-   ```bash
-   npm install
-   ```
-
-3. **Install Lambda dependencies**
-   ```bash
-   cd lambda/fortune-generator
-   pip install -r requirements.txt
-   cd ../..
-   ```
-
-4. **Configure Lambda URL**
-   - Update `js/config.js` with your Lambda Function URL after deployment
-
-5. **Serve the static site locally**
-   ```bash
-   # Using Python's built-in server
-   python -m http.server 8000
-   
-   # Or using Node's http-server
-   npx http-server -p 8000
-   ```
-
-6. **Access the application**
-   - Open `http://localhost:8000` in your browser
-
-### Deployment
-
-#### Quick Start
-
-For complete deployment instructions, see **[DEPLOYMENT.md](DEPLOYMENT.md)**.
-
-#### Deploy Lambda Function (Backend)
-
-The Lambda function provides AI-powered fortune generation. Deploy using AWS CDK:
-
-1. **Navigate to CDK directory**
-   ```bash
-   cd cdk
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Run deployment script**
-   ```bash
-   ./scripts/deploy.sh
-   ```
-
-4. **Copy the Function URL** from the output and update `js/config.js`
-
-For detailed Lambda deployment instructions, see [cdk/DEPLOYMENT_GUIDE.md](cdk/DEPLOYMENT_GUIDE.md).
-
-#### Deploy Static Site (Frontend)
-
-Choose one of two deployment options:
-
-**Option 1: GitHub Pages (Recommended for Quick Start)**
-
-Easiest deployment with free hosting:
+Requirements: Node.js 20+.
 
 ```bash
-# Run the setup helper script
-./scripts/deploy-github-pages.sh
-
-# Or manually:
-# 1. Push code to GitHub
-# 2. Enable GitHub Pages in repository settings
-# 3. Wait for automatic deployment via GitHub Actions
+git clone https://github.com/kvarnik/lotto-graveyard.git
+cd lotto-graveyard
+npm install
+npm run serve        # http://localhost:8000
 ```
 
-Your site will be available at: `https://<username>.github.io/<repo-name>`
+Any static server works, for example `python3 -m http.server 8000`. The camera scanner needs HTTPS or `localhost`.
 
-**Option 2: AWS S3 + CloudFront (Production)**
-
-Best performance with global CDN:
+Refresh the drawings by hand:
 
 ```bash
-# Run the deployment script
-./scripts/deploy-s3.sh [bucket-name] [cloudfront-distribution-id]
-
-# Example:
-./scripts/deploy-s3.sh lotto-graveyard ABCDEFGHIJK
+npm run fetch-data
 ```
 
-Your site will be available at: `https://<distribution-id>.cloudfront.net`
+## Tests
 
-**For complete deployment documentation**, including:
-- Detailed setup instructions for both options
-- Custom domain configuration
-- GitHub Actions automation
-- Troubleshooting guide
-
-See **[DEPLOYMENT.md](DEPLOYMENT.md)**
-
-### Environment Variables
-
-**Lambda Function:**
-- `AI_API_KEY` - API key for AI service (Bedrock, OpenAI, etc.)
-- `AI_MODEL_ENDPOINT` - (Optional) Custom AI endpoint URL
-
-**Static Site:**
-- Update `js/config.js` with:
-  - `FORTUNE_LAMBDA_URL` - Your Lambda Function URL
-  - `DATA_FILE_PATH` - Path to historical data JSON
-  - `TAROT_IMAGES_PATH` - Path to tarot card images
-
-## GitHub Actions
-
-### Nightly Data Update
-- **Schedule**: Daily at 2am UTC
-- **Workflow**: `.github/workflows/update-lottery-data.yml`
-- **Action**: Fetches latest Powerball results and commits to repository
-- **Trigger**: Automatic (cron) or manual (workflow_dispatch)
-
-### Deployment
-- **Trigger**: Push to `main` branch
-- **Workflow**: `.github/workflows/deploy.yml`
-- **Action**: Deploys static site to hosting platform
-
-## Testing
-
-### Unit Tests
-Run unit tests for data processing and validation:
 ```bash
-npm test
+node tests/ledger-reading.test.js
+node scripts/fortunes.js check
 ```
 
-### Property-Based Tests
-Run property-based tests (requires fast-check):
-```bash
-npm run test:property
-```
+`tests/ledger-reading.test.js` builds a full game for every white ball in every slot, every Powerball, edge-case and real winning tickets, synthetic data for the tie and never-matched paths, and 20,000 random tickets. It checks every round, every answer (including time-outs), the tombstone, the cards and the guess, and that no text contains `undefined`, `NaN` or `null`.
 
-### Manual Testing
-- Test manual number input with valid/invalid values
-- Test webcam scanning with real lottery tickets
-- Test responsive design on various devices
-- Test accessibility with screen readers
-- Test Lambda fortune generation end-to-end
+`node scripts/fortunes.js check` validates the fortune pool.
 
-## Features
+The HTML and JS test pages at the repo root (`test-*.html`, `*-test.html`, `demo-*.html`) are manual checks from version 1.
 
-### Number Input
-- **Manual Entry**: 5 white balls (1-69) + 1 Powerball (1-26)
-- **Validation**: Real-time validation with error messages
-- **Webcam Scanning**: Client-side OCR using Tesseract.js
-- **Camera Support**: Front/rear camera selection on mobile
-- **Fallback**: Manual input if OCR fails
+## Regenerate the fortunes
 
-### Historical Analysis
-- **Exact Matches**: Identifies if numbers ever won jackpot
-- **Near Misses**: Finds closest match (most matching numbers)
-- **Frequency Stats**: Past year occurrence for each number
-- **Date Range**: Shows span of historical data analyzed
+Open the project in Kiro, then either run the **Regenerate Tomba's fortunes** hook or ask for it ("regenerate the fortunes with a pool of 50"). To change the pool size, ask Kiro to do it, or set `poolSize` in `config.json` first. The power deals, writes, checks and commits the pool but doesn't push. The live site updates after you push to `main`.
 
-### Tombstone Display
-- **Visual Design**: 1909 Rider-Waite themed tombstone
-- **Epitaph**: Detailed performance history
-- **Responsive**: Adapts to desktop, tablet, mobile
-- **Typography**: Minimum 24pt for numbers, serif fonts
-- **Grayscale Palette**: Black, white, grays
+## Version 1 backend (not used by the live site)
 
-### Tarot Reading
-- **Deterministic**: Same numbers + question = same cards
-- **Three-Card Spread**: Past, Present, Future
-- **Card Selection**: Seeded shuffle of 78-card deck
-- **Imagery**: Authentic 1909 Rider-Waite card images
-- **AI Fortune**: Generated interpretation via Lambda
-
-### Accessibility
-- **WCAG 2.1 AA Compliant**
-- **Screen Reader Support**: ARIA labels, semantic HTML
-- **Keyboard Navigation**: Full keyboard access
-- **Touch Targets**: Minimum 44px for mobile
-- **Contrast Ratio**: Minimum 4.5:1 for all text
-- **Responsive Text**: Minimum 14px on mobile
-
-## API Documentation
-
-### Fortune Generator Lambda
-
-**Endpoint**: POST `https://<function-url>.lambda-url.<region>.on.aws/`
-
-**Request**:
-```json
-{
-  "question": "Will I find success in my career?",
-  "cards": [
-    { "name": "The Fool", "position": "past" },
-    { "name": "The Magician", "position": "present" },
-    { "name": "The World", "position": "future" }
-  ]
-}
-```
-
-**Response** (200 OK):
-```json
-{
-  "fortune": "The Fool in your past suggests...",
-  "generatedAt": "2025-01-15T12:34:56Z"
-}
-```
-
-**Error** (400 Bad Request):
-```json
-{
-  "error": "ValidationError",
-  "message": "Invalid question length"
-}
-```
-
-**Error** (500 Internal Server Error):
-```json
-{
-  "error": "ServerError",
-  "message": "Fortune generation failed"
-}
-```
-
-## Troubleshooting
-
-### Webcam not working
-- Check browser permissions for camera access
-- Ensure HTTPS is enabled (required for camera API)
-- Try different browser (Chrome, Firefox, Safari)
-- Use manual input as fallback
-
-### Historical data not loading
-- Check network connection
-- Verify `data/historical-data.json` exists
-- Clear browser cache and reload
-- Check browser console for errors
-
-### Fortune generation timeout
-- Check Lambda function logs in CloudWatch
-- Verify Function URL is correct in `js/config.js`
-- Check CORS configuration on Lambda
-- Try retry button (up to 3 attempts)
-
-### Cards not displaying
-- Verify tarot images exist in `assets/tarot/`
-- Check image file names match `tarot-deck.js` data
-- Clear browser cache
-- Check browser console for 404 errors
+The Lambda fortune generator is kept for reference. To deploy it, see `cdk/README.md` and `cdk/DEPLOYMENT_GUIDE.md`. It expects AWS credentials with Bedrock access, and `BEDROCK_MODEL_ID` defaults to `anthropic.claude-3-haiku-20240307-v1:0`.
 
 ## License
 
-This project uses public domain 1909 Rider-Waite tarot card imagery.
+GPL-3.0. See [LICENSE](LICENSE). The tarot card images are the 1909 Rider-Waite deck, which is in the public domain.
 
-## Contributing
-
-Contributions are welcome! Please follow these guidelines:
-1. Fork the repository
-2. Create a feature branch
-3. Write tests for new features
-4. Ensure all tests pass
-5. Submit a pull request
-
-## Support
-
-For issues and questions:
-- Open an issue on GitHub
-- Check existing documentation
-- Review troubleshooting section above
+For entertainment only. If playing stops being fun, call 1-800-522-4700.
