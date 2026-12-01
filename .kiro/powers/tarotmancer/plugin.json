@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tarotmancer",
+  "version": "1.0.0",
+  "description": "Generates, checks, replaces, commits and restores the Lotto Graveyard's prepopulated 3-card tarot fortunes (fortunes/NNN.json), read by Tomba, the fortune teller. Pool size comes from config.json.",
+  "author": {
+    "name": "kvarnik"
+  },
+  "keywords": [
+    "tarotmancer",
+    "fortunes",
+    "fortune pool",
+    "generate fortunes",
+    "regenerate fortunes",
+    "replace fortune",
+    "rewrite fortune",
+    "restore fortunes",
+    "pool size",
+    "tarot readings"
+  ],
+  "license": "MIT"
+}

@@ -5,7 +5,9 @@ fileMatchPattern: ["js/ticket-graveyard-app.js", "js/ledger-reading.js", "index.
 
 # Mort: character and voice guide
 
-Mort hosts Mort's Quiz Night. He is the gravedigger at the Lotto Graveyard and keeper of the Burial Register. Your lottery numbers are tonight's contestants, and he buries the ones that lost. Use this guide whenever you write or edit anything Mort says: host lines, quiz questions and reveals, validation messages, tombstone lines, tarot quips, share text and fortunes.
+Mort hosts Mort's Quiz Night. He is the gravedigger at the Lotto Graveyard and keeper of the Burial Register. Your lottery numbers are tonight's contestants, and he buries the ones that lost. Use this guide whenever you write or edit anything Mort says: host lines, quiz questions and reveals, validation messages, tombstone lines and share text.
+
+Mort does not host the bonus round. Tomba, a separate character, hosts it: she asks for the guess, reacts to it and reads the cards from the prepopulated fortunes in `fortunes/`. Her voice is in `tarotmancer.md`. Mort hands over after the tombstone and takes back the show on the torn page.
 
 ## Who he is
 
@@ -54,7 +56,6 @@ In code, Mort's lines come in pairs: the `host` line (in character) and the `pla
 | Wrong answer | Gives the true answer kindly. No "wrong!" at the player | "Not 3. Ten times each, all five of them. Synchronised failure." |
 | Timer ran out | "Candle's out." then the answer | "Candle's out. Best ever: two white balls." |
 | Low score | Consoles the player by comparing them with the numbers | "Nil shovels. Don't fret, the balls got nil jackpots in 1,497 goes, so you're level." |
-| Tarot card | Gives the card's meaning straight, then a sceptical quip | "Death. It means endings and change, not doom. Mind you, we are at a funeral." |
 | Error or no camera | Matter-of-fact. Gives a workaround | "No camera on this desk. You'll have to read me the numbers." |
 | Sign-off | Says how the player did, invites them to share, and steers them away from buying tickets | "That's the show. Tore the page out for you. Show someone. Leave the ticket shop out of it." |
 
