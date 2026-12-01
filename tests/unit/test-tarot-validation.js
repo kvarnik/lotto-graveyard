@@ -1,5 +1,5 @@
 // Unit tests for Task 9.5: Tarot prompt and question validation
-// Run with: node test-tarot-validation.js
+// Run with: node tests/unit/test-tarot-validation.js
 
 // Mock TAROT_DECK for testing
 global.TAROT_DECK = Array.from({ length: 78 }, (_, i) => ({
@@ -9,7 +9,7 @@ global.TAROT_DECK = Array.from({ length: 78 }, (_, i) => ({
 }));
 
 // Load the TarotModule
-const TarotModule = require('./js/tarot.js');
+const TarotModule = require('../../js/tarot.js');
 
 // Test counter
 let passed = 0;

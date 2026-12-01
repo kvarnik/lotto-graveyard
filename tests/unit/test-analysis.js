@@ -1,6 +1,6 @@
 /**
  * Test script for HistoricalAnalysis module
- * Run with: node test-analysis.js
+ * Run with: node tests/unit/test-analysis.js
  */
 
 const fs = require('fs');
@@ -18,7 +18,7 @@ global.CONFIG = {
 // Mock DataLoader for Node.js testing
 class DataLoader {
     constructor() {
-        this.dataFilePath = path.join(__dirname, 'data', 'historical-data.json');
+        this.dataFilePath = path.join(__dirname, '..', '..', 'data', 'historical-data.json');
     }
     
     async loadHistoricalData() {
@@ -29,7 +29,7 @@ class DataLoader {
 }
 
 // Load HistoricalAnalysis by evaluating it in the global scope
-const analysisCode = fs.readFileSync(path.join(__dirname, 'js', 'analysis.js'), 'utf8');
+const analysisCode = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'analysis.js'), 'utf8');
 // Extract just the class definition and assign to global
 const classMatch = analysisCode.match(/class HistoricalAnalysis \{[\s\S]*?\n\}/);
 if (classMatch) {

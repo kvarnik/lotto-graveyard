@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["js/ticket-graveyard-app.js", "js/ledger-reading.js", "index.html", "opus-mockups/**/*.html", "lambda/**/*.py"]
+fileMatchPattern: ["js/ticket-graveyard-app.js", "js/ledger-reading.js", "index.html", "lambda/**/*.py"]
 ---
 
 # Mort: character and voice guide

@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 
 // Test script for TarotModule card selection
-// Run with: node test-tarot.js
+// Run with: node tests/unit/test-tarot.js
 
 // Load seedrandom
 const seedrandom = require('seedrandom');
 Math.seedrandom = seedrandom;
 
 // Load tarot deck and make it global for TarotModule
-const { TAROT_DECK } = require('./js/tarot-deck.js');
+const { TAROT_DECK } = require('../../js/tarot-deck.js');
 global.TAROT_DECK = TAROT_DECK;
 
 // Load TarotModule
-const TarotModule = require('./js/tarot.js');
+const TarotModule = require('../../js/tarot.js');
 
 // Create instance
 const tarotModule = new TarotModule();

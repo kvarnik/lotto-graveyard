@@ -6,7 +6,7 @@
  */
 
 // Import the tombstone module
-const TombstoneRenderer = require('./tombstone.js');
+const TombstoneRenderer = require('../../js/tombstone.js');
 
 // Mock DOM for Node.js environment
 global.document = {

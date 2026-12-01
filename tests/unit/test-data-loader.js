@@ -23,7 +23,7 @@ global.localStorage = {
 global.fetch = async function(url) {
     return new Promise((resolve, reject) => {
         // Simulate file loading
-        const filePath = path.join(__dirname, url);
+        const filePath = path.join(__dirname, '..', '..', url);
         
         if (fs.existsSync(filePath)) {
             const data = fs.readFileSync(filePath, 'utf8');
@@ -40,10 +40,10 @@ global.fetch = async function(url) {
 };
 
 // Load modules
-const CONFIG = require('./js/config.js');
+const CONFIG = require('../../js/config.js');
 // Make CONFIG global for DataLoader
 global.CONFIG = CONFIG;
-const DataLoader = require('./js/data-loader.js');
+const DataLoader = require('../../js/data-loader.js');
 
 // Test suite
 async function runTests() {

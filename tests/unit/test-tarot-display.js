@@ -31,9 +31,9 @@ if (typeof Math.seedrandom === 'undefined') {
     Math.seedrandom = seedrandom;
 }
 
-const deckModule = require('./js/tarot-deck.js');
+const deckModule = require('../../js/tarot-deck.js');
 global.TAROT_DECK = deckModule.TAROT_DECK;
-const TarotModule = require('./js/tarot.js');
+const TarotModule = require('../../js/tarot.js');
 
 console.log('=== Tarot Card Display Test (Task 9.7) ===\n');
 

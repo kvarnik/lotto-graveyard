@@ -20,7 +20,7 @@ global.localStorage = {
 
 global.fetch = async function(url) {
     return new Promise((resolve, reject) => {
-        const filePath = path.join(__dirname, url);
+        const filePath = path.join(__dirname, '..', '..', url);
         
         if (fs.existsSync(filePath)) {
             const data = fs.readFileSync(filePath, 'utf8');
@@ -36,9 +36,9 @@ global.fetch = async function(url) {
     });
 };
 
-const CONFIG = require('./js/config.js');
+const CONFIG = require('../../js/config.js');
 global.CONFIG = CONFIG;
-const DataLoader = require('./js/data-loader.js');
+const DataLoader = require('../../js/data-loader.js');
 
 async function runIntegrationTest() {
     console.log('=== Integration Test: DataLoader with Historical Data ===\n');
