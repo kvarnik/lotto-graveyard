@@ -1,7 +1,55 @@
 {
-  "lastUpdated": "2026-11-23T18:27:01.065Z",
-  "totalDrawings": 1497,
+  "lastUpdated": "2026-12-02T14:31:00.407Z",
+  "totalDrawings": 1519,
   "drawings": [
+    {
+      "drawDate": "2026-11-30",
+      "whiteBalls": [
+        1,
+        4,
+        32,
+        51,
+        68
+      ],
+      "powerball": 23,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2026-11-28",
+      "whiteBalls": [
+        1,
+        25,
+        38,
+        44,
+        67
+      ],
+      "powerball": 2,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2026-11-25",
+      "whiteBalls": [
+        23,
+        43,
+        57,
+        58,
+        68
+      ],
+      "powerball": 12,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2026-11-23",
+      "whiteBalls": [
+        7,
+        9,
+        27,
+        40,
+        58
+      ],
+      "powerball": 19,
+      "jackpot": null
+    },
     {
       "drawDate": "2026-11-21",
       "whiteBalls": [
@@ -17307,6 +17355,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-09-12",
+      "whiteBalls": [
+        2,
+        3,
+        13,
+        16,
+        35
+      ],
+      "powerball": 27,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-09-09",
       "whiteBalls": [
         44,
@@ -17403,6 +17463,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-08-12",
+      "whiteBalls": [
+        8,
+        13,
+        29,
+        38,
+        52
+      ],
+      "powerball": 28,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-08-08",
       "whiteBalls": [
         9,
@@ -17439,6 +17511,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-07-29",
+      "whiteBalls": [
+        4,
+        22,
+        27,
+        28,
+        52
+      ],
+      "powerball": 35,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-07-25",
       "whiteBalls": [
         27,
@@ -17460,6 +17544,18 @@
         57
       ],
       "powerball": 11,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-07-18",
+      "whiteBalls": [
+        6,
+        37,
+        39,
+        45,
+        55
+      ],
+      "powerball": 33,
       "jackpot": null
     },
     {
@@ -17523,6 +17619,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-06-27",
+      "whiteBalls": [
+        18,
+        28,
+        35,
+        46,
+        49
+      ],
+      "powerball": 27,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-06-24",
       "whiteBalls": [
         3,
@@ -17556,6 +17664,18 @@
         54
       ],
       "powerball": 7,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-06-13",
+      "whiteBalls": [
+        29,
+        41,
+        48,
+        52,
+        54
+      ],
+      "powerball": 29,
       "jackpot": null
     },
     {
@@ -17643,6 +17763,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-05-16",
+      "whiteBalls": [
+        24,
+        29,
+        38,
+        48,
+        52
+      ],
+      "powerball": 32,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-05-13",
       "whiteBalls": [
         1,
@@ -17664,6 +17796,30 @@
         58
       ],
       "powerball": 17,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-05-06",
+      "whiteBalls": [
+        23,
+        24,
+        27,
+        39,
+        41
+      ],
+      "powerball": 30,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-05-02",
+      "whiteBalls": [
+        2,
+        6,
+        11,
+        30,
+        31
+      ],
+      "powerball": 33,
       "jackpot": null
     },
     {
@@ -17715,6 +17871,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-04-15",
+      "whiteBalls": [
+        1,
+        16,
+        21,
+        29,
+        40
+      ],
+      "powerball": 30,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-04-11",
       "whiteBalls": [
         1,
@@ -17724,6 +17892,30 @@
         58
       ],
       "powerball": 12,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-04-08",
+      "whiteBalls": [
+        1,
+        19,
+        45,
+        46,
+        58
+      ],
+      "powerball": 29,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-04-04",
+      "whiteBalls": [
+        33,
+        39,
+        40,
+        41,
+        54
+      ],
+      "powerball": 28,
       "jackpot": null
     },
     {
@@ -17799,6 +17991,42 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-03-11",
+      "whiteBalls": [
+        11,
+        24,
+        31,
+        40,
+        44
+      ],
+      "powerball": 27,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-03-07",
+      "whiteBalls": [
+        34,
+        36,
+        38,
+        42,
+        50
+      ],
+      "powerball": 33,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-03-04",
+      "whiteBalls": [
+        8,
+        12,
+        15,
+        35,
+        50
+      ],
+      "powerball": 32,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-02-28",
       "whiteBalls": [
         11,
@@ -17847,6 +18075,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-02-14",
+      "whiteBalls": [
+        1,
+        24,
+        44,
+        45,
+        51
+      ],
+      "powerball": 28,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-02-11",
       "whiteBalls": [
         11,
@@ -17859,6 +18099,18 @@
       "jackpot": null
     },
     {
+      "drawDate": "2015-02-07",
+      "whiteBalls": [
+        5,
+        10,
+        21,
+        34,
+        58
+      ],
+      "powerball": 33,
+      "jackpot": null
+    },
+    {
       "drawDate": "2015-02-04",
       "whiteBalls": [
         24,
@@ -17868,6 +18120,18 @@
         56
       ],
       "powerball": 22,
+      "jackpot": null
+    },
+    {
+      "drawDate": "2015-01-31",
+      "whiteBalls": [
+        5,
+        11,
+        16,
+        26,
+        50
+      ],
+      "powerball": 34,
       "jackpot": null
     },
     {
