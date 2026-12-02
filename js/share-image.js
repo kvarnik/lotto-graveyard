@@ -66,7 +66,7 @@
         let y = 120;
         // Chip
         ctx.font = `30px ${DISPLAY}`;
-        const chip = 'LOTTO GRAVEYARD', cw = ctx.measureText(chip).width + 32;
+        const chip = 'LottoGraveyard.com', cw = ctx.measureText(chip).width + 32;
         ctx.fillStyle = INK; ctx.fillRect(M, y - 34, cw, 48);
         ctx.fillStyle = MUSTARD; ctx.fillText(chip, M + 16, y + 2);
         y += 100;
