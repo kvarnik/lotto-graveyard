@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Lotto Graveyard</title>
+  <!-- Headstone: stone grey with an ink outline, so it reads on light and dark tab bars -->
+  <path d="M14 55V27a18 18 0 0 1 36 0v28z" fill="#BDB4A0" stroke="#1B1A17" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Carved cross -->
+  <path d="M29 17h6v26h-6z M22 24h20v6H22z" fill="#2E2A24"/>
+  <!-- Mustard ground -->
+  <rect x="5" y="51" width="54" height="9" rx="2" fill="#F2C230" stroke="#1B1A17" stroke-width="4"/>
+</svg>
