@@ -6,38 +6,37 @@ on:
       - main
   workflow_dispatch:
 
+# Read-only by default. Only the deploy job gets Pages permissions.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Allow only one concurrent deployment
+# Allow one deployment at a time; don't cancel a deploy that's in progress
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy-github-pages:
-    name: Deploy to GitHub Pages
+  build-github-pages:
+    name: Build GitHub Pages artifact
     runs-on: ubuntu-latest
-    # Only run if not using S3 (comment out this job if using S3)
-    
+    # Only run if not using S3 (comment out this job and deploy-github-pages if using S3)
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-      
+
       - name: Install dependencies
         run: |
           if [ -f package.json ]; then
             npm ci
           fi
-      
+
       - name: Verify required files exist
         run: |
           echo "Checking required files..."
@@ -48,7 +47,7 @@ jobs:
           test -d assets || { echo "ERROR: assets directory not found"; exit 1; }
           test -d data || { echo "ERROR: data directory not found"; exit 1; }
           echo "✓ All required files present"
-      
+
       - name: Validate configuration
         run: |
           echo "Validating js/config.js..."
@@ -58,30 +57,59 @@ jobs:
           else
             echo "✓ Configuration appears valid"
           fi
-      
-      # Option 1: Deploy to GitHub Pages using peaceiris action
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        if: github.ref == 'refs/heads/main'
+
+      - name: Stage site files
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude '_site' \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.gitignore' \
+            --exclude '.kiro' \
+            --exclude '.DS_Store' \
+            --exclude 'lambda' \
+            --exclude 'scripts' \
+            --exclude 'node_modules' \
+            --exclude 'cdk' \
+            --exclude '*.md' \
+            --exclude 'bucket-policy.json' \
+            --exclude 'cloudfront-config.json'
+          test -f _site/index.html || { echo "ERROR: _site/index.html missing"; exit 1; }
+          echo "✓ Staged $(find _site -type f | wc -l) files"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./
-          exclude_assets: '.github,lambda,scripts,.kiro,.git*,node_modules,cdk,*.md,bucket-policy.json,cloudfront-config.json'
-          force_orphan: true
-          user_name: 'github-actions[bot]'
-          user_email: 'github-actions[bot]@users.noreply.github.com'
-          commit_message: 'Deploy static site: ${{ github.event.head_commit.message }}'
-      
+          path: _site
+
+  deploy-github-pages:
+    name: Deploy to GitHub Pages
+    needs: build-github-pages
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
       - name: Deployment summary
         if: success()
         run: |
           echo "✅ Deployment successful!"
           echo ""
-          echo "Your site will be available at:"
-          echo "  https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
-          echo ""
-          echo "Note: It may take 1-2 minutes for changes to appear."
-  
+          echo "Your site is available at:"
+          echo "  ${{ steps.deployment.outputs.page_url }}"
+
   deploy-s3-cloudfront:
     name: Deploy to AWS S3 + CloudFront
     runs-on: ubuntu-latest
@@ -220,7 +248,8 @@ jobs:
       - name: Test site accessibility
         run: |
           # Test GitHub Pages URL
-          SITE_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          SITE_URL="${{ needs.deploy-github-pages.outputs.page_url }}"
+          SITE_URL="${SITE_URL%/}"
           echo "Testing site at: $SITE_URL"
           
           HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL" || echo "000")
@@ -237,7 +266,8 @@ jobs:
       
       - name: Test required resources
         run: |
-          SITE_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          SITE_URL="${{ needs.deploy-github-pages.outputs.page_url }}"
+          SITE_URL="${SITE_URL%/}"
           
           echo "Testing critical resources..."
           

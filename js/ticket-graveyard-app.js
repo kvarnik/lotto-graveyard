@@ -730,6 +730,7 @@
       renderShare();
       $('shareText').textContent = shareText();
       $('copy').textContent = 'Copy share text';
+      $('copyImg').textContent = 'Copy image';
       say(`${t} out of 4 shovels. That's the show. Tore the page out for you. Show someone. Leave the ticket shop out of it.`, `Final score: ${t}/4 shovels. Share your page.`);
     }
     light();
@@ -766,6 +767,23 @@
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
       () => { $('copyStatus').textContent = 'Share text copied.'; $('copy').textContent = 'Copied ✓'; say('Copied. Go on, show someone the grave.', 'Share text copied.'); },
       () => { $('copyStatus').textContent = 'Copy failed. Select the share text above instead.'; $('copy').textContent = 'Copy failed'; say("Didn't take. The text's right there above the button, select it the old way.", 'Copy failed. Select the share text instead.'); });
+  });
+  // Copy image: puts the torn-page PNG on the clipboard so a desktop player can paste it into the X,
+  // Facebook or WhatsApp Web composer, which the link-only intents can't carry. The ClipboardItem gets
+  // the render promise rather than the finished blob, so Safari still counts the write as part of the
+  // click. Hidden where the browser can't write images to the clipboard.
+  const canCopyImg = typeof ShareImage !== 'undefined' && window.isSecureContext && typeof ClipboardItem !== 'undefined'
+    && !!(navigator.clipboard && navigator.clipboard.write)
+    && (typeof ClipboardItem.supports !== 'function' || ClipboardItem.supports('image/png'));
+  $('copyImg').hidden = !canCopyImg;
+  $('copyImg').addEventListener('click', () => {
+    if (!READING) return;
+    const ok = () => { $('copyStatus').textContent = 'Image copied. Paste it into your post.'; $('copyImg').textContent = 'Copied ✓'; say("Picture's on your clipboard. Open X, Facebook or WhatsApp and paste it in the post.", 'Image copied. Paste it into your X, Facebook or WhatsApp post.'); };
+    const failed = () => { $('copyStatus').textContent = 'Copy failed. Use Download image instead.'; $('copyImg').textContent = 'Copy failed'; say("Clipboard wouldn't take the picture. Use Download image and attach it by hand.", 'Copying the image failed. Use Download image and attach the file to your post.'); };
+    const p = prepareImage();
+    if (!p) return failed();
+    try { navigator.clipboard.write([new ClipboardItem({ 'image/png': p })]).then(ok, failed); }
+    catch (e) { failed(); }
   });
   // Share: the phone's share sheet with the torn-page image where it can take files, the text and link
   // where it can't. Without a share sheet (most desktop browsers) the X / Facebook / WhatsApp / Download
