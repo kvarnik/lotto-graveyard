@@ -29,6 +29,8 @@ const https = require('https');
 
 // Minimum date for historical data (January 1, 2015)
 const MIN_DATE = '2015-01-01';
+// First drawing under the current 5/69 + 1/26 matrix
+const MATRIX_CHANGE_DATE = '2015-10-07';
 
 /**
  * Fetches Powerball data from NY Open Data API
@@ -103,9 +105,14 @@ function validateDrawing(drawing) {
         throw new Error('Invalid whiteBalls: must be array of 5 numbers');
     }
     
+    // Powerball changed its number matrix on 2015-10-07.
+    // Before: white balls 1-59, Powerball 1-35. From then on: 1-69 and 1-26.
+    const isOldMatrix = drawing.drawDate < MATRIX_CHANGE_DATE;
+    const maxWhite = isOldMatrix ? 59 : 69;
+    const maxPowerball = isOldMatrix ? 35 : 26;
     for (const ball of drawing.whiteBalls) {
-        if (!Number.isInteger(ball) || ball < 1 || ball > 69) {
-            throw new Error(`Invalid white ball: ${ball} (must be 1-69)`);
+        if (!Number.isInteger(ball) || ball < 1 || ball > maxWhite) {
+            throw new Error(`Invalid white ball: ${ball} (must be 1-${maxWhite})`);
         }
     }
     
@@ -115,8 +122,8 @@ function validateDrawing(drawing) {
         throw new Error('White balls must be unique');
     }
     
-    if (!Number.isInteger(drawing.powerball) || drawing.powerball < 1 || drawing.powerball > 26) {
-        throw new Error(`Invalid powerball: ${drawing.powerball} (must be 1-26)`);
+    if (!Number.isInteger(drawing.powerball) || drawing.powerball < 1 || drawing.powerball > maxPowerball) {
+        throw new Error(`Invalid powerball: ${drawing.powerball} (must be 1-${maxPowerball})`);
     }
 }
 

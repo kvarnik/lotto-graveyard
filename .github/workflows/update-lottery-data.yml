@@ -5,6 +5,9 @@ on:
     - cron: '0 2 * * *'  # 2am UTC daily
   workflow_dispatch:      # Manual trigger
 
+permissions:
+  contents: write  # Required to push the updated data file
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
