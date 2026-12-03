@@ -38,7 +38,7 @@
   const fmtN = n => n.toLocaleString('en-US');
   const pad2 = n => String(n).padStart(2, '0');
   const ballsHTML = (whites, pb, hit, pbHit) => whites.map(n => `<span class="ball${hit && hit.has(n) ? ' hit' : ''}">${pad2(n)}</span>`).join('') + `<span class="ball pb${pbHit ? ' hit' : ''}">${pad2(pb)}</span>`;
-  const ticketLabel = (whites, pb) => `${whites.join(', ')}, Powerball ${pb}`;
+  const ticketLabel = (whites, pb) => `${whites.join(', ')}, red ball ${pb}`;
 
   const mort = $('mort'), bubble = $('bubble'), lineEl = $('line'), ghost = $('ghost'), nib = $('nib'), hint = $('hint'), live = $('live');
   const nextBtn = $('next'), backBtn = $('back'), candle = $('candle'), root = document.documentElement;
@@ -80,32 +80,71 @@
     talker.fig.hidden = true; s.fig.hidden = false; talker = s;
     bubble.setAttribute('aria-label', s.name + ' says');
   }
+  // Lines may carry light markup: *words* are emphasised, [words](next) is a link that presses the main button.
+  const MARK = /\*([^*]+)\*|\[([^\]]+)\]\((\w+)\)/g;
+  function parseLine(src) {
+    const segs = []; let last = 0, m;
+    MARK.lastIndex = 0;
+    while ((m = MARK.exec(src))) {
+      if (m.index > last) segs.push({ s: src.slice(last, m.index) });
+      segs.push(m[1] !== undefined ? { s: m[1], em: true } : { s: m[2], act: m[3] });
+      last = MARK.lastIndex;
+    }
+    if (last < src.length) segs.push({ s: src.slice(last) });
+    return segs;
+  }
+  const unmark = src => src.replace(MARK, (_, em, link) => em !== undefined ? em : link);
+  // HTML for characters [from, to) of the line. Characters from `wet` on are still wet ink. Links are only live once dry.
+  function inkHTML(segs, from, to, wet = to, live = false) {
+    let o = 0, html = '';
+    for (const g of segs) {
+      const a = Math.max(from, o), b = Math.min(to, o + g.s.length);
+      if (a < b) {
+        const w = Math.max(a, Math.min(b, wet));
+        let inner = esc(g.s.slice(a - o, w - o));
+        if (w < b) inner += '<span class="wet">' + esc(g.s.slice(w - o, b - o)) + '</span>';
+        if (g.em) inner = '<strong class="hl">' + inner + '</strong>';
+        else if (g.act) inner = live ? `<button type="button" class="say-link" data-act="${esc(g.act)}">${inner}</button>` : `<span class="say-link">${inner}</span>`;
+        html += inner;
+      }
+      o += g.s.length;
+    }
+    return html;
+  }
+  let segs = [];
+  function dryLine() {
+    lineEl.innerHTML = inkHTML(segs, 0, full.length, full.length, true);
+    // The live region already speaks the line; only expose the written copy when it holds a link to reach
+    if (segs.some(g => g.act)) lineEl.removeAttribute('aria-hidden'); else lineEl.setAttribute('aria-hidden', 'true');
+  }
   function say(host, plain, done, who) {
     clearInterval(sayTimer); sayTimer = null; clearTimeout(settleTimer); pending = null;
     setSpeaker(who);
-    const text = quiet ? (plain || host) : host;
+    const src = quiet ? (plain || host) : host;
+    segs = parseLine(src);
+    const text = unmark(src);
     full = text; sayDone = done || null;
     live.textContent = (talker === SPEAKERS.tomba ? 'Tomba: ' : '') + text;
-    lineEl.className = 'line';
+    lineEl.className = 'line'; lineEl.setAttribute('aria-hidden', 'true');
     if (quiet || reduced) {
-      lineEl.textContent = text; ghost.textContent = ''; nib.hidden = true; hint.hidden = true;
+      dryLine(); ghost.textContent = ''; nib.hidden = true; hint.hidden = true;
       const d = sayDone; sayDone = null; if (d) d(); light(); return;
     }
     let i = 0;
-    lineEl.textContent = ''; ghost.textContent = text; lineEl.classList.add('writing');
+    lineEl.textContent = ''; ghost.innerHTML = inkHTML(segs, 0, text.length); lineEl.classList.add('writing');
     nib.hidden = false; hint.hidden = false; talker.svg.classList.add('talking');
     sayTimer = setInterval(() => {
       i += 1;
       const k = Math.max(0, i - 7);
-      lineEl.innerHTML = esc(text.slice(0, k)) + '<span class="wet">' + esc(text.slice(k, i)) + '</span>';
-      ghost.textContent = text.slice(i);
+      lineEl.innerHTML = inkHTML(segs, 0, i, k);
+      ghost.innerHTML = inkHTML(segs, i, text.length);
       if (i >= text.length) inkDries();
     }, 24);
     light();
   }
   function inkDries() {
     clearInterval(sayTimer); sayTimer = null;
-    lineEl.textContent = full; ghost.textContent = '';
+    dryLine(); ghost.textContent = '';
     nib.hidden = true; hint.hidden = true; talker.svg.classList.remove('talking');
     lineEl.className = 'line'; void lineEl.offsetWidth; lineEl.className = 'line settle';
     pending = sayDone; sayDone = null;
@@ -118,7 +157,13 @@
   }
   function hurry() { if (sayTimer) inkDries(); else if (pending) flushPending(); }
   bubble.addEventListener('click', hurry);
-  bubble.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hurry(); } });
+  bubble.addEventListener('keydown', e => { if (e.target.closest('.say-link')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hurry(); } });
+  // A link in the line does exactly what the main button does. Stop the click reaching the bubble, or it would hurry the next line.
+  lineEl.addEventListener('click', e => {
+    const a = e.target.closest('button.say-link'); if (!a) return;
+    e.stopPropagation();
+    if (a.dataset.act === 'next') nextBtn.click();
+  });
 
   // ---------- Score ----------
   const roundPts = () => rounds.filter((s, i) => s && s.pick === ROUNDS[i].answer).length;
@@ -138,7 +183,7 @@
   const inputs = SAMPLE.map((_, i) => {
     const pb = i === 5, wrap = document.createElement('label');
     wrap.className = 'field' + (pb ? ' pb' : '');
-    wrap.innerHTML = `<input inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="errors"><span>${pb ? 'Powerball' : 'Ball ' + (i + 1)}</span><span class="blot" aria-hidden="true"></span><span class="skull" aria-hidden="true">${SKULL}</span>`;
+    wrap.innerHTML = `<input inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="errors"><span>${pb ? 'Red ball' : 'Ball ' + (i + 1)}</span><span class="blot" aria-hidden="true"></span><span class="skull" aria-hidden="true">${SKULL}</span>`;
     $('fields').appendChild(wrap);
     return wrap.querySelector('input');
   });
@@ -153,7 +198,7 @@
     if (v === '') return null;
     const n = Number(v), pb = i === 5, max = pb ? 26 : 69;
     if (n < 1 || n > max) {
-      return pb ? { host: `The red one only goes up to 26. ${v} won't fit in that box.`, plain: 'Powerball must be 1–26.' }
+      return pb ? { host: `The red one only goes up to 26. ${v} won't fit in that box.`, plain: 'Red ball must be 1–26.' }
         : n === 0 ? { host: "Zero isn't a ball. It's a mood. The hand smudged it.", plain: 'White balls must be 1–69.' }
         : { host: `69's the far wall of this graveyard. ${v} is in the car park.`, plain: 'White balls must be 1–69.' };
     }
@@ -188,8 +233,8 @@
     inp.dataset.said = inp.value;
     inkIn(inp);
     if (p) { say(p.host, p.plain); return; }
-    if (validate()) { say("That's the full line-up, inked in. Hit Let's dig and I'll get the shovel out.", "All six numbers entered. Press Let's dig."); renderRibbons(); return; }
-    if (i === 5) { say(n === 9 ? 'Powerball nine. The red one. That one breaks hearts.' : `Powerball ${n}. The red one. Heartbreaker, that.`, `Powerball ${n} entered.`); return; }
+    if (validate()) { say("That's the full line-up, inked in. Hit [Let's dig](next) and I'll get the shovel out.", "All six numbers entered. Press [Let's dig](next)."); renderRibbons(); return; }
+    if (i === 5) { say(n === 9 ? 'Red ball, nine. That one breaks hearts.' : `Red ball, ${n}. Heartbreaker, that.`, `Red ball: ${n}.`); return; }
     say(WORDS[n] || SPARE[n % SPARE.length].replace('{n}', n), `Ball ${i + 1}: ${n}.`);
   }
   inputs.forEach((inp, i) => {
@@ -202,7 +247,7 @@
     inp.addEventListener('change', () => react(i));
   });
   function fillTicket(nums) { inputs.forEach((inp, i) => { inp.value = pad2(nums[i]); inp.dataset.said = inp.value; inkIn(inp); }); validate(); renderRibbons(); }
-  $('sample').addEventListener('click', () => { fillTicket(SAMPLE); say("Seven, fourteen, twenty-two, thirty-one, thirty-eight and a red nine. Classic line-up. Inked. Hit Let's dig.", "Sample ticket entered. Press Let's dig."); nextBtn.focus(); });
+  $('sample').addEventListener('click', () => { fillTicket(SAMPLE); say("Seven, fourteen, twenty-two, thirty-one, thirty-eight and a red nine. Classic line-up. Inked. Hit [Let's dig](next).", "Sample ticket entered. Press [Let's dig](next)."); nextBtn.focus(); });
 
   // ---------- Ticket scanner (camera + Tesseract OCR, all in the browser) ----------
   // Tesseract (~2 MB plus language data) is only fetched when someone opens the camera.
@@ -251,7 +296,7 @@
       if (found && found.whiteBalls && found.whiteBalls.length === 5 && !LedgerReading.ticketError(found.whiteBalls, found.powerball)) {
         fillTicket([...found.whiteBalls, found.powerball]);
         closeScanner();
-        say("Squinted at your ticket by candlelight and copied it in. Check the hand got it right, then dig.", 'Ticket read. Check the numbers, then press Let\'s dig.');
+        say("Squinted at your ticket by candlelight and copied it in. Check the hand got it right, then dig.", 'Ticket read. Check the numbers, then press [Let\'s dig](next).');
         nextBtn.focus({ preventScroll: true });
       } else {
         scanStatus("Couldn't make out six numbers. Move closer, avoid glare, and try again, or type them in.");
@@ -366,7 +411,7 @@
       DRAWINGS = d.drawings;
       const dates = DRAWINGS.map(x => x.drawDate).sort();
       const fmtD = x => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-      st.textContent = `The register holds ${fmtN(DRAWINGS.length)} Powerball drawings, ${fmtD(dates[0])} to ${fmtD(dates[dates.length - 1])}.`;
+      st.textContent = `The register holds ${fmtN(DRAWINGS.length)} lottery drawings, ${fmtD(dates[0])} to ${fmtD(dates[dates.length - 1])}.`;
     }).catch(() => {
       dataError = true; st.classList.add('err');
       st.textContent = "Couldn't fetch the register of past drawings. Check your connection and reload the page.";
@@ -414,7 +459,7 @@
   function renderRound(r) {
     const R = ROUNDS[r], st = rounds[r];
     $('kicker').textContent = `ROUND ${ROMAN[r]} OF III · 10 SECONDS OF CANDLE · PAUSE ANY TIME`;
-    $('answers').setAttribute('aria-label', R.plain.replace(/^Round \d of 3: /, ''));
+    $('answers').setAttribute('aria-label', unmark(R.plain).replace(/^Round \d of 3: /, ''));
     $('answers').className = 'answers';
     $('answers').innerHTML = R.opts.map((o, i) => entry(i, o[0], o[1])).join('');
     $('keys').textContent = `Keys A–${'ABCD'[R.opts.length - 1]} work too.`;
@@ -482,8 +527,8 @@
     [...$('guess').children].forEach((b, i) => { if (g !== null) { b.disabled = true; if (i === g) { b.classList.add('picked'); const t = b.querySelector('.tag'); t.hidden = false; t.textContent = 'your guess for the Present'; } } });
     if (g === null) {
       $('dealWrap').hidden = true; $('guess').hidden = true; $('cardWait').hidden = quiet || reduced;
-      say("Come closer, my friend. I am Tomba, I read the cards. Your numbers always draw same three: past, present, future. They hide in the book. One of these is your PRESENT. Which one? Guess right, Mort gives you shovel.",
-        'Bonus round (1 shovel): Which card do you think shows up as your Present?',
+      say("Come closer, my friend. I am Tomba, I read the cards. Your numbers always draw same three: past, present, future. They hide in the book. *Which one of these is your PRESENT?* Guess right, Mort gives you shovel.",
+        'Bonus round (1 shovel): *Which one of these is your PRESENT?*',
         () => { if (STEPS[step].id !== 'cards' || cards.guess !== null) return; $('cardWait').hidden = true; $('guess').hidden = false; $('guess').querySelector('.ans').focus({ preventScroll: true });  }, 'tomba');
       return;
     }
@@ -520,16 +565,17 @@
   }
 
   // ---------- Stone & share ----------
+  const BONUS_LINK = '[Go to Bonus Round](next)';
   function stoneLine(s) {
     const N = fmtN(READING.N);
     if (READING.stone.jackpot) return [ "Nil shovels, but your numbers hit a jackpot once, so I'd say you're ahead. Engraved it on the plate anyway.",
       'One shovel. And a jackpot in the register. Engraved it all on the plate and tipped it in.',
       'Two shovels out of three, and a jackpot in the past. Engraved on the plate. In gold, nearly.',
-      "Three shovels and a jackpot. Most decorated grave in the yard. Engraved it myself." ][s];
+      "Three shovels and a jackpot. Most decorated grave in the yard. Engraved it myself." ][s] + ' ' + BONUS_LINK;
     return [ `Nil shovels. Don't fret, the balls got nil jackpots in ${N} goes, so you're level. Had it engraved on the plate anyway.`,
       `One shovel. More than your balls managed in ${N} drawings. Engraved it on the plate and tipped it in.`,
       'Two shovels out of three. Respectable dig. Engraved on the plate so the balls can see it.',
-      "Three shovels. You know these balls better than they know themselves. Engraved it myself. Spelling's mostly right." ][s];
+      "Three shovels. You know these balls better than they know themselves. Engraved it myself. Spelling's mostly right." ][s] + ' ' + BONUS_LINK;
   }
   function shareText(withUrl = true) {
     const R = READING, fate = R.stone.jackpot ? `hit the jackpot once in ${fmtN(R.N)} drawings` : `no jackpot in ${fmtN(R.N)} drawings`;
@@ -714,15 +760,15 @@
     if (booted) bubble.focus({ preventScroll: true });
     if (booted && moved) $('stepLive').textContent = `Page ${step + 1} of 8: ${s.title}.`;
 
-    if (s.id === 'hello') say("Evening, and welcome to Mort's Quiz Night! I'm Mort. I dig the graves round here and keep the register. Tonight's contestants: your lottery numbers. Pull up a headstone, make yourself comfortable, and enter your numbers",
-      "Mort's Quiz Night: enter your Powerball numbers, then answer 3 questions about how they did in every drawing since 2015.");
+    if (s.id === 'hello') say("Evening, and welcome to Mort's Quiz Night! I'm Mort. I dig the graves round here and keep the register. Tonight's contestants: your lottery numbers. Pull up a headstone, make yourself comfortable, and [enter your numbers](next)",
+      "Mort's Quiz Night: [enter your lottery numbers](next), then answer 3 questions about how they did in every drawing since 2015.");
     else if (s.id === 'ticket') {
       validate();
-      say("Five white balls, 1 to 69. Then the red one, 1 to 26. Your hand writes them in, I comment.", "Enter five white balls (1–69) and a Powerball (1–26), then press Let's dig.");
+      say("Five white balls, 1 to 69. Then the red one, 1 to 26. Your hand writes them in, I comment.", "Enter five white balls (1–69) and a red ball (1–26), then press [Let's dig](next).");
       if (booted) (inputs.find(i => i.value === '') || nextBtn).focus({ preventScroll: true });
     }
     else if (s.round !== undefined) renderRound(s.round);
-    else if (s.id === 'stone') { renderStone(); $('carved').textContent = `SHOVELS: ${roundPts()}/3`; say(stoneLine(roundPts()), `Your tombstone. Score so far: ${roundPts()}/3 shovels.`); }
+    else if (s.id === 'stone') { renderStone(); $('carved').textContent = `SHOVELS: ${roundPts()}/3`; say(stoneLine(roundPts()), `Your tombstone. Score so far: ${roundPts()}/3 shovels. ${BONUS_LINK}`); }
     else if (s.id === 'cards') { renderCards(); if (cards.guess !== null) speakDealt(); }
     else if (s.id === 'share') {
       const t = roundPts() + bonusPt();

@@ -42,7 +42,7 @@ Mort does not host the bonus round. Tomba, a separate character, hosts it: she a
 In code, Mort's lines come in pairs: the `host` line (in character) and the `plain` line (for screen readers, aria-live and "Skip the chatter" mode). Examples: `say(host, plain)`, and the `right`/`rightP`, `wrong`/`wrongP` and `time`/`timeP` pairs in `ledger-reading.js`.
 
 - When you add a host line, always add its plain twin.
-- The plain line contains no jokes and no slang. It states the fact or the instruction and includes any numbers: "Powerball must be 1–26." "Correct. Powerball 9 appeared 4 times in the past year."
+- The plain line contains no jokes and no slang. It states the fact or the instruction and includes any numbers: "Red ball must be 1–26." "Correct. Red ball 09 appeared 4 times in the past year."
 - The host line must still contain the information the player needs (what's wrong, what to do next). The joke can't be the only content.
 
 ## Patterns by situation

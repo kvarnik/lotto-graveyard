@@ -75,7 +75,7 @@
         if (!Array.isArray(whites) || whites.length !== 5) return 'Exactly 5 white balls are required.';
         if (whites.some(n => !Number.isInteger(n) || n < 1 || n > 69)) return 'White balls must be whole numbers from 1 to 69.';
         if (new Set(whites).size !== 5) return 'White balls must all be different.';
-        if (!Number.isInteger(pb) || pb < 1 || pb > 26) return 'The Powerball must be a whole number from 1 to 26.';
+        if (!Number.isInteger(pb) || pb < 1 || pb > 26) return 'The red ball must be a whole number from 1 to 26.';
         return null;
     }
     const ticketKey = (whites, pb) => whites.slice().sort((a, b) => a - b).join('-') + '|' + pb;
@@ -259,9 +259,9 @@
             const tieNote = tied.length ? ` ${list(tied.map(pad))} tied with ${S0}, so ${tied.length === 1 ? 'it was' : 'they were'} left off the list.` : '';
             const most = kind === 'most';
             return Object.assign(base, {
-                ask: most ? 'Round one. Your five white balls had a whole year to show off. Which one turned up MOST in the past year?'
-                    : 'Round one. Your five white balls had a whole year to show off. Which one turned up LEAST in the past year?',
-                plain: `Round 1 of 3: Which of your white balls appeared ${most ? 'most' : 'least'} in the past year?`,
+                ask: most ? 'Round one. Your five white balls had a whole year to show off. *Which one turned up MOST in the past year?*'
+                    : 'Round one. Your five white balls had a whole year to show off. *Which one turned up LEAST in the past year?*',
+                plain: `Round 1 of 3: *Which of your white balls appeared ${most ? 'most' : 'least'} in the past year?*`,
                 opts: opts.map(b => [pad(b), '']), answer, star: S0,
                 right: () => most
                     ? `${Wd}! Dead right. ${cap(timesN(c))} in ${fmt(N)} drawings. Most popular ball at the party, still went home with nothing.`
@@ -308,9 +308,9 @@
         const vs = v === 0 ? 'never' : times(v);
         const par = v < avgF - 0.5 ? 'Yours came in under par.' : v > avgF + 0.5 ? 'Yours was busier than most.' : 'Yours was bang on average.';
         return {
-            ask: `Round two. The red one. Powerball ${P}. How many times did it bother turning up in the past year?`,
-            plain: `Round 2 of 3: How many times did Powerball ${P} appear in the past year?`,
-            opts: opts.map(n => [String(n), sub(n)]), answer, star: `PB ${P}`,
+            ask: `Round two. The red ball, ${P}. *How many times did it bother turning up in the past year?*`,
+            plain: `Round 2 of 3: *How many times did red ball ${P} appear in the past year?*`,
+            opts: opts.map(n => [String(n), sub(n)]), answer, star: `Red ${P}`,
             right: () => v === 0 ? 'Never! Spot on. Not once all year. That ball has taken a vow of absence.'
                 : v < avgF ? `${cap(words(v))}! Spot on. The red ball clocked in ${v === 1 ? 'one day' : words(v) + ' days'} a year and called it a career.`
                     : `${cap(words(v))}! Spot on. Busy little red ball. Still never brought the jackpot with it.`,
@@ -322,12 +322,12 @@
                 return `${cap(words(p))}? Not that lazy. It turned up ${vs}. Still useless, mind.`;
             },
             time: () => v === 0 ? "Candle's out. It never turned up. Not once all year." : `Candle's out. It was ${words(v)}. About as often as the red ball could be bothered.`,
-            rightP: () => `Correct. Powerball ${P} appeared ${timesN(v)} in the past year.`,
-            wrongP: i => `Not ${opts[i]}. Powerball ${P} appeared ${timesN(v)} in the past year.`,
-            timeP: () => `Time's up. Powerball ${P} appeared ${timesN(v)} in the past year.`,
-            fact: `Powerball ${P}: ${v}× in ${fmt(N)} drawings, against an average of about ${avg}.`,
-            bars: [[`PB ${P}`, v], ['Average', avg]], max: Math.max(1, ...opts, avg),
-            note: `${fmt(N)} drawings ÷ 26 Powerballs ≈ ${avg} each. ${par}`
+            rightP: () => `Correct. Red ball ${P} appeared ${timesN(v)} in the past year.`,
+            wrongP: i => `Not ${opts[i]}. Red ball ${P} appeared ${timesN(v)} in the past year.`,
+            timeP: () => `Time's up. Red ball ${P} appeared ${timesN(v)} in the past year.`,
+            fact: `Red ball ${P}: ${v}× in ${fmt(N)} drawings, against an average of about ${avg}.`,
+            bars: [[`Red ${P}`, v], ['Average', avg]], max: Math.max(1, ...opts, avg),
+            note: `${fmt(N)} drawings ÷ 26 red balls ≈ ${avg} each. ${par}`
         };
     }
 
@@ -343,15 +343,15 @@
     }
     function describeBest(B, pb) {
         const P = pad(pb);
-        if (B.w === 0 && !B.d) return { short: 'nothing, ever', plain: 'no white balls and never the Powerball', long: 'Not one white ball and not even the red one. In every drawing. That takes talent.' };
-        if (B.w === 0) return { short: 'just the Powerball', plain: `no white balls; Powerball ${P} only, last on ${dateShort(B.d.drawDate)}`,
+        if (B.w === 0 && !B.d) return { short: 'nothing, ever', plain: 'no white balls and never the red ball', long: 'Not one white ball and not even the red one. In every drawing. That takes talent.' };
+        if (B.w === 0) return { short: 'just the red ball', plain: `no white balls; red ball ${P} only, last on ${dateShort(B.d.drawDate)}`,
             long: `Not one white ball, ever. Only the red one turned up for you, last on ${dateLong(B.d.drawDate)}.` };
         const hl = list(B.hits.map(pad)), when = dateLong(B.d.drawDate), whenS = dateShort(B.d.drawDate);
-        const pbBit = B.p ? ' plus the red one' : '', pbPlain = B.p ? ' + Powerball' : '';
+        const pbBit = B.p ? ' plus the red one' : '', pbPlain = B.p ? ' + red ball' : '';
         const rest = 5 - B.w;
         const restBit = rest === 0 ? '' : rest === 1 ? ' The other ball slept through it.' : ` The other ${words(rest)} balls slept through it.`;
         return {
-            short: `${B.w} ${whitesWord(B.w)}${B.p ? ' + PB' : ''}`,
+            short: `${B.w} ${whitesWord(B.w)}${B.p ? ' + red ball' : ''}`,
             plain: `${B.w} white ${B.w === 1 ? 'ball' : 'balls'} (${B.hits.map(pad).join(', ')})${pbPlain} on ${whenS}`,
             long: B.w === 5 && B.p ? `All five and the red one, on ${when}. That's the jackpot. Why are you talking to a gravedigger?`
                 : B.w === 5 ? `All five whites, on ${when}. No red one, but that's a million-dollar night. Hope somebody played it.`
@@ -371,14 +371,14 @@
         const nightsW = S.dist[w], nightsWPb = S.distPb[w];
         const nightsNote = w === 0 ? `${fmt(nightsW)} of them without a single white ball.`
             : `${nightsW === 1 ? 'Just the one night' : fmt(nightsW) + ' nights'} with ${w} ${whitesWord(w)}` +
-            (nightsWPb === 0 ? ', and never with the Powerball. Typical.' : nightsWPb === nightsW ? (nightsW === 1 ? ', with the Powerball.' : ', all with the Powerball.') : `, ${nightsWPb} with the Powerball.`);
+            (nightsWPb === 0 ? ', and never with the red ball. Typical.' : nightsWPb === nightsW ? (nightsW === 1 ? ', with the red ball.' : ', all with the red ball.') : `, ${nightsWPb} with the red ball.`);
         const fact = B.d
-            ? `${dateShort(B.d.drawDate)}: drawn ${B.d.whiteBalls.slice().sort((a, b) => a - b).map(pad).join(' · ')}, PB ${pad(B.d.powerball)}. ` +
+            ? `${dateShort(B.d.drawDate)}: drawn ${B.d.whiteBalls.slice().sort((a, b) => a - b).map(pad).join(' · ')}, red ball ${pad(B.d.powerball)}. ` +
               (B.w === 0 ? `You had only the ${pad(pb)}.` : `You had ${list(B.hits.map(pad))}${B.p ? ' and the ' + pad(pb) : ''}.`)
             : `${fmt(S.N)} drawings, and not a single number of yours. Not even the red one.`;
         return {
-            ask: "Final round. Think back to your numbers' finest hour. Their best-ever match had how many white balls?",
-            plain: 'Round 3 of 3: How many white balls were in your best-ever match?',
+            ask: "Final round. Think back to your numbers' finest hour. *Their best-ever match had how many white balls?*",
+            plain: 'Round 3 of 3: *How many white balls were in your best-ever match?*',
             opts: opts.map(n => [String(n), whitesWord(n)]), answer, star: `${w} ${whitesWord(w)}`,
             right: () => `${cap(words(w))}! ${w === 0 ? 'Sadly correct. ' : ''}${D.long}`,
             wrong: i => {
@@ -420,7 +420,7 @@
             pbHit: B.p && !!B.d,
             epitaph,
             dates: `${dateShort(S.earliest).toUpperCase()} – ${dateShort(S.latest).toUpperCase()} · ${jackpot ? 'JACKPOT' : 'NO JACKPOT'}`,
-            mnote: B.d ? `${dateShort(B.d.drawDate)}: drawn ${B.d.whiteBalls.slice().sort((a, b) => a - b).map(pad).join(' · ')}, PB ${pad(B.d.powerball)}.` : 'No closest call to show. There was none.',
+            mnote: B.d ? `${dateShort(B.d.drawDate)}: drawn ${B.d.whiteBalls.slice().sort((a, b) => a - b).map(pad).join(' · ')}, red ball ${pad(B.d.powerball)}.` : 'No closest call to show. There was none.',
             closest: B.d ? `Closest: ${D.short}, ${dateShort(B.d.drawDate)}.` : 'Closest: nothing at all.',
             jackpot, prize
         };

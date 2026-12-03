@@ -129,6 +129,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .line.writing { color: var(--wet); }
   .line .wet { text-shadow: 0 0 1.5px rgba(30, 43, 74, .7), 0 0 5px rgba(30, 43, 74, .3); }
   .line.settle { animation: settle .45s ease-out both; }
+  /* Emphasis in a line: bold ink with a mustard highlighter swipe across its lower half */
+  .line .hl, .ghost .hl { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 50%, var(--mustard) 50%, var(--mustard) 92%, transparent 92%); padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* A link in a line: presses the main button. Inert (a span) while the ink is wet, a button once dry. */
+  .say-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-decoration: underline 2px var(--red); text-underline-offset: 3px; }
+  button.say-link { cursor: pointer; }
+  button.say-link:hover, button.say-link:focus-visible { color: var(--red); }
+  button.say-link:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
   @keyframes settle { from { color: var(--wet); text-shadow: 0 0 2px rgba(30, 43, 74, .6), 0 0 6px rgba(30, 43, 74, .25); } to { color: var(--iron); text-shadow: 0 0 0 transparent; } }
   .ghost { visibility: hidden; }
   .nib { display: inline-block; position: relative; width: 0; height: 1em; }
