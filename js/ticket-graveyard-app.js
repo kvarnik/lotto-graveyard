@@ -534,7 +534,7 @@
   function shareText(withUrl = true) {
     const R = READING, fate = R.stone.jackpot ? `hit the jackpot once in ${fmtN(R.N)} drawings` : `no jackpot in ${fmtN(R.N)} drawings`;
     const url = withUrl && pageUrl() ? ' · ' + pageUrl() : '';
-    return `Lotto Graveyard · Mort's Quiz Night: ${R.whites.map(pad2).join('·')} +${pad2(R.pb)} · I got ${roundPts() + bonusPt()}/4 shovels · ${fate} · Cards: ${CARDS.map(c => c.name).join(', ')}${url}`;
+    return `#KiroweenHackathon26 LottoGraveyard - I buried my numbers & took the quizshow: ${R.whites.map(pad2).join('·')} +${pad2(R.pb)} · I got ${roundPts() + bonusPt()}/4 shovels · ${fate} · Cards: ${CARDS.map(c => c.name).join(', ')}${url}`;
   }
 
   // ---------- Mort's lantern: a hazy spotlight on the focus ----------
@@ -714,11 +714,11 @@
     if (booted) bubble.focus({ preventScroll: true });
     if (booted && moved) $('stepLive').textContent = `Page ${step + 1} of 8: ${s.title}.`;
 
-    if (s.id === 'hello') say("Evening, and welcome to Mort's Quiz Night! I'm Mort. I dig the graves round here and keep the register. Tonight's contestants: your lottery numbers. Pull up a headstone, make yourself comfortable, and show me your ticket when you're ready.",
+    if (s.id === 'hello') say("Evening, and welcome to Mort's Quiz Night! I'm Mort. I dig the graves round here and keep the register. Tonight's contestants: your lottery numbers. Pull up a headstone, make yourself comfortable, and enter your numbers",
       "Mort's Quiz Night: enter your Powerball numbers, then answer 3 questions about how they did in every drawing since 2015.");
     else if (s.id === 'ticket') {
       validate();
-      say("Five white balls, 1 to 69. Then the red one, 1 to 26. The hand writes them in, I comment.", "Enter five white balls (1–69) and a Powerball (1–26), then press Let's dig.");
+      say("Five white balls, 1 to 69. Then the red one, 1 to 26. Your hand writes them in, I comment.", "Enter five white balls (1–69) and a Powerball (1–26), then press Let's dig.");
       if (booted) (inputs.find(i => i.value === '') || nextBtn).focus({ preventScroll: true });
     }
     else if (s.round !== undefined) renderRound(s.round);
