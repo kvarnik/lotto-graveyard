@@ -1,9 +1,12 @@
 name: Update Lottery Data
 
 on:
-  schedule:
-    - cron: '0 2 * * *'  # 2am UTC daily
-  workflow_dispatch:      # Manual trigger
+  # Automatic schedule DISABLED for the Kiroween judging period.
+  # Competition rules require the repo to stay locked and still.
+  # Re-enable after judging ends:
+  # schedule:
+  #   - cron: '0 2 * * *'  # 2am UTC daily
+  workflow_dispatch:      # Manual trigger only
 
 permissions:
   contents: write  # Required to push the updated data file

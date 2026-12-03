@@ -1,9 +1,12 @@
 name: Deploy Static Site
 
 on:
-  push:
-    branches:
-      - main
+  # Automatic push trigger DISABLED for the Kiroween judging period.
+  # Competition rules require the repo to stay locked and still.
+  # Re-enable after judging ends:
+  # push:
+  #   branches:
+  #     - main
   workflow_dispatch:
 
 # Read-only by default. Only the deploy job gets Pages permissions.
