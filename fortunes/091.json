@@ -1,0 +1,20 @@
+{
+  "id": 91,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Moon",
+      "reading": "Fog and pale light that night. You chose numbers by the glow of a confused owl."
+    },
+    {
+      "position": "Present",
+      "card": "The World",
+      "reading": "Wreath of victory around you. You made it through, and many things in you are complete."
+    },
+    {
+      "position": "Future",
+      "card": "The Devil",
+      "reading": "Little horned fellow will grin at you from the ticket counter. Grin back, keep walking. He hates that."
+    }
+  ]
+}

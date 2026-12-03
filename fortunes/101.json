@@ -1,0 +1,20 @@
+{
+  "id": 101,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Two of Wands",
+      "reading": "You planned big from your castle window. Plans flew away with the pigeons."
+    },
+    {
+      "position": "Present",
+      "card": "The Tower",
+      "reading": "Lightning cracks the tower tonight. Old illusion crashes. Noise is loud, but air is fresh after."
+    },
+    {
+      "position": "Future",
+      "card": "Seven of Wands",
+      "reading": "You will defend a good idea against many doubters. Stand on the hill, wave your stick."
+    }
+  ]
+}

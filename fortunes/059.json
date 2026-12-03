@@ -1,0 +1,20 @@
+{
+  "id": 59,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Tower",
+      "reading": "Lightning cracked open the tower of hope. Your numbers jumped out screaming. Quite theatrical."
+    },
+    {
+      "position": "Present",
+      "card": "The Hanged Man",
+      "reading": "You wait, suspended upside down in the mist. Patience is wisdom, not punishment."
+    },
+    {
+      "position": "Future",
+      "card": "Nine of Cups",
+      "reading": "Wish comes true, a small one. Warm bed, good cheese, happy belly. Grin like fat cat."
+    }
+  ]
+}

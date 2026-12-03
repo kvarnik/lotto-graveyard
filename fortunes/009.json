@@ -1,0 +1,20 @@
+{
+  "id": 9,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Magician",
+      "reading": "Clever hands picked these numbers like a magic trick. Rabbit did not appear."
+    },
+    {
+      "position": "Present",
+      "card": "Seven of Swords",
+      "reading": "Something sneaky creeps off with your hope. Is only the lottery. It always does this."
+    },
+    {
+      "position": "Future",
+      "card": "The World",
+      "reading": "Circle closes, spirits applaud softly. You finish something big this season. Something real, not a ticket."
+    }
+  ]
+}

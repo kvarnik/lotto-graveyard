@@ -1,0 +1,20 @@
+{
+  "id": 94,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Seven of Swords",
+      "reading": "Your hopes snuck away in the night, carrying swords like little thieves."
+    },
+    {
+      "position": "Present",
+      "card": "The High Priestess",
+      "reading": "Quiet priestess sits between two pillars. Trust your intuition. It never said buy ticket."
+    },
+    {
+      "position": "Future",
+      "card": "Nine of Wands",
+      "reading": "Tired but standing, stick in hand. Persistence wins small daily battles, like the laundry."
+    }
+  ]
+}

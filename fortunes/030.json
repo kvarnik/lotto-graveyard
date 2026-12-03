@@ -1,0 +1,20 @@
+{
+  "id": 30,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Star",
+      "reading": "Wishes under starry sky made these numbers. Stars are far. They do not hear."
+    },
+    {
+      "position": "Present",
+      "card": "Three of Swords",
+      "reading": "Rain falls on a heart with swords in it. Little heartache tonight. It passes, like rain."
+    },
+    {
+      "position": "Future",
+      "card": "Two of Wands",
+      "reading": "You hold the globe and look past the graveyard wall. Plan a trip, even a small one."
+    }
+  ]
+}

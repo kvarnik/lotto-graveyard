@@ -1,0 +1,20 @@
+{
+  "id": 22,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "King of Pentacles",
+      "reading": "Wealthy ghost promised your numbers a castle. He promises castle to everyone."
+    },
+    {
+      "position": "Present",
+      "card": "The Star",
+      "reading": "Soft blue light shines over the graves. Hope is here, though not the jackpot kind."
+    },
+    {
+      "position": "Future",
+      "card": "Four of Cups",
+      "reading": "You will be bored and grumpy for a day. Ignore the cups, take a nap, wake up kinder."
+    }
+  ]
+}

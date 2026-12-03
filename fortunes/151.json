@@ -1,0 +1,20 @@
+{
+  "id": 151,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Strength",
+      "reading": "Brave heart chose these numbers, very bold. Bold is not same as lucky."
+    },
+    {
+      "position": "Present",
+      "card": "The Magician",
+      "reading": "Tools on the table, candle bright. You have real skill, real power. Use it on purpose."
+    },
+    {
+      "position": "Future",
+      "card": "Seven of Cups",
+      "reading": "Clouds full of shiny cups, castles, dragons. Many daydreams coming. Pick one real one, little one."
+    }
+  ]
+}

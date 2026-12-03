@@ -1,0 +1,20 @@
+{
+  "id": 46,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Magician",
+      "reading": "You had all the tools: wand, cup, sword, coin. You used them on a ticket. Hmm."
+    },
+    {
+      "position": "Present",
+      "card": "Six of Pentacles",
+      "reading": "Kind stranger shares bread with you at the gate. Generosity is the real luck of the graveyard."
+    },
+    {
+      "position": "Future",
+      "card": "The Devil",
+      "reading": "Old temptation will call your name again. Answer: no, thank you, busy with knitting."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 66,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Seven of Wands",
+      "reading": "You defended these numbers against all common sense. Brave. Unsuccessful."
+    },
+    {
+      "position": "Present",
+      "card": "Ace of Wands",
+      "reading": "Little flame in your hand, new spark of energy. Start something tomorrow morning."
+    },
+    {
+      "position": "Future",
+      "card": "The Lovers",
+      "reading": "Two people under the sun, angel smiling. Love finds you, or you find love. Same thing."
+    }
+  ]
+}

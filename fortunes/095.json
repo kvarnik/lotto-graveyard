@@ -1,0 +1,20 @@
+{
+  "id": 95,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Wheel of Fortune",
+      "reading": "Big wheel creaked, sphinx yawned, your numbers slid off the side."
+    },
+    {
+      "position": "Present",
+      "card": "Nine of Wands",
+      "reading": "You stand guard, weary, pride a little bruised. Almost there. Ghosts respect stubbornness."
+    },
+    {
+      "position": "Future",
+      "card": "Eight of Wands",
+      "reading": "Things fly fast soon: messages, invitations, plans. Keep shoes by the door."
+    }
+  ]
+}

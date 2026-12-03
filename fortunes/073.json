@@ -1,0 +1,20 @@
+{
+  "id": 73,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Ten of Wands",
+      "reading": "You carried these numbers like heavy firewood up the hill. For nothing."
+    },
+    {
+      "position": "Present",
+      "card": "The Fool",
+      "reading": "At the edge, smiling, unafraid. New beginnings like you tonight."
+    },
+    {
+      "position": "Future",
+      "card": "The Emperor",
+      "reading": "Stone throne, clear rules, steady hand. You will take charge of your own life."
+    }
+  ]
+}

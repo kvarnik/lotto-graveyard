@@ -1,0 +1,20 @@
+{
+  "id": 189,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Sun",
+      "reading": "Bright day, laughter, numbers picked happily. Happy, but not lucky."
+    },
+    {
+      "position": "Present",
+      "card": "Knight of Wands",
+      "reading": "Fiery rider gallops through the graveyard. Energy tonight. Go dance, or run around."
+    },
+    {
+      "position": "Future",
+      "card": "Knight of Swords",
+      "reading": "Swift knight with sword charges ahead. Ideas come fast. Write them down, then slow down."
+    }
+  ]
+}

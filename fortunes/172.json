@@ -1,0 +1,20 @@
+{
+  "id": 172,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Five of Pentacles",
+      "reading": "Cold snowy night, empty pockets, numbers shivering outside the warm window."
+    },
+    {
+      "position": "Present",
+      "card": "Wheel of Fortune",
+      "reading": "Up in the clouds, fortune keeps spinning. Bad luck is weather. It passes."
+    },
+    {
+      "position": "Future",
+      "card": "Page of Swords",
+      "reading": "Curious young mind, sword in hand, wind in hair. Learn something sharp and new."
+    }
+  ]
+}

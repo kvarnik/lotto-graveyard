@@ -1,0 +1,20 @@
+{
+  "id": 120,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Sun",
+      "reading": "Bright sunny morning, you picked these numbers smiling. Sun does not pick winners."
+    },
+    {
+      "position": "Present",
+      "card": "Four of Pentacles",
+      "reading": "Holding coins tight to your chest, like miser crow. Good instinct. Keep them there."
+    },
+    {
+      "position": "Future",
+      "card": "Knight of Wands",
+      "reading": "Fiery rider gallops toward adventure. Bold idea comes. Travel, dance class, new hat."
+    }
+  ]
+}

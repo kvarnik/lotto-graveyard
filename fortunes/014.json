@@ -1,0 +1,20 @@
+{
+  "id": 14,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Magician",
+      "reading": "You conjured these numbers with great talent. Machine has no respect for talent."
+    },
+    {
+      "position": "Present",
+      "card": "Seven of Wands",
+      "reading": "Ghosts crowd you with questions and you hold your ground. Stubborn, like good gravestone."
+    },
+    {
+      "position": "Future",
+      "card": "Nine of Swords",
+      "reading": "Bad dreams come knocking at night. Let them knock. Keep blanket. They are only worry in costume."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 51,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Wheel of Fortune",
+      "reading": "Great wheel spun and your numbers fell off the edge. Wheel does not apologise."
+    },
+    {
+      "position": "Present",
+      "card": "Six of Cups",
+      "reading": "Sweet memories drift through the graveyard like flowers. Old friend, old song, old candy shop."
+    },
+    {
+      "position": "Future",
+      "card": "Four of Wands",
+      "reading": "Garlands over a doorway, music, dancing. A homecoming is near. Wear good socks."
+    }
+  ]
+}

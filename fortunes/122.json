@@ -1,0 +1,20 @@
+{
+  "id": 122,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Fool",
+      "reading": "You skipped off a cliff with these numbers, singing. Gravity is not superstitious."
+    },
+    {
+      "position": "Present",
+      "card": "Nine of Swords",
+      "reading": "Swords on the wall, worry in your bed. Is mostly night thoughts. Light candle, they shrink."
+    },
+    {
+      "position": "Future",
+      "card": "Seven of Swords",
+      "reading": "Someone will try a sneaky trick. Watch your umbrella, your sandwich, your patience."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 37,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Magician",
+      "reading": "A spell made these numbers, very clever, very sparkly. Spell fizzled."
+    },
+    {
+      "position": "Present",
+      "card": "The Lovers",
+      "reading": "Two hearts, one choice, angel watching from above. Choose with love, not with odds."
+    },
+    {
+      "position": "Future",
+      "card": "Two of Pentacles",
+      "reading": "You juggle busy days but dance while doing it. Balance comes. Good shoes also help."
+    }
+  ]
+}

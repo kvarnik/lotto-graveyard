@@ -1,0 +1,20 @@
+{
+  "id": 64,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Nine of Wands",
+      "reading": "Wounded but stubborn, your numbers kept trying. Machine kept saying no."
+    },
+    {
+      "position": "Present",
+      "card": "The Hanged Man",
+      "reading": "Hanging still between moments, waiting. Waiting is not losing, my friend."
+    },
+    {
+      "position": "Future",
+      "card": "Two of Wands",
+      "reading": "You look out from the tower with the world in your hand. Make plans, small but bold."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 80,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hermit",
+      "reading": "Lonely old man with lantern whispered these numbers from his mountain. Bad reception up there."
+    },
+    {
+      "position": "Present",
+      "card": "Two of Pentacles",
+      "reading": "You juggle bills and chores like street performer. Ghosts would applaud, if they had hands."
+    },
+    {
+      "position": "Future",
+      "card": "Eight of Swords",
+      "reading": "Feeling stuck soon, ropes and blindfold. Wiggle a little. Knots in this graveyard are always loose."
+    }
+  ]
+}

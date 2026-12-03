@@ -1,0 +1,20 @@
+{
+  "id": 92,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Moon",
+      "reading": "Wolves howled while you picked. Moonlight makes everybody gamble strangely."
+    },
+    {
+      "position": "Present",
+      "card": "The Magician",
+      "reading": "Candles bow, tools gleam on the table. You have skills. Use them on anything except lottery."
+    },
+    {
+      "position": "Future",
+      "card": "Four of Swords",
+      "reading": "Stone knight sleeps peacefully on his tomb. Rest is coming. Long nap, very healing."
+    }
+  ]
+}

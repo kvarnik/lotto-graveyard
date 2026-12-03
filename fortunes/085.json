@@ -1,0 +1,20 @@
+{
+  "id": 85,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Moon",
+      "reading": "Strange moonlight chose your numbers. Wolves approved. Wolves are not experts."
+    },
+    {
+      "position": "Present",
+      "card": "Two of Cups",
+      "reading": "Two cups meet in a toast. Connection with someone grows. Winged lion blesses it."
+    },
+    {
+      "position": "Future",
+      "card": "Two of Wands",
+      "reading": "You hold a small globe and plan your next step. Big world. Start with nearest hill."
+    }
+  ]
+}

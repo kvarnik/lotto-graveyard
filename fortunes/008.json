@@ -1,0 +1,20 @@
+{
+  "id": 8,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Knight of Swords",
+      "reading": "Your numbers charged in fast, sword raised, and tripped over their own hurry."
+    },
+    {
+      "position": "Present",
+      "card": "Temperance",
+      "reading": "Angel pours water between two cups. Slow down, hmm, mix a little patience into your tea."
+    },
+    {
+      "position": "Future",
+      "card": "Two of Cups",
+      "reading": "Two candles lean together in the dark. A friend is coming. Bring two spoons."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 65,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Wheel of Fortune",
+      "reading": "Wheel spun, your numbers flew, landed in mud. Wheel is not personal."
+    },
+    {
+      "position": "Present",
+      "card": "Five of Swords",
+      "reading": "Someone won the argument, everyone lost the friendship. Leave those swords, walk away."
+    },
+    {
+      "position": "Future",
+      "card": "Judgement",
+      "reading": "Trumpet calls from beyond the clouds. Second chance comes, for the heart, not for a ticket."
+    }
+  ]
+}

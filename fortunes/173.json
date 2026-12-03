@@ -1,0 +1,20 @@
+{
+  "id": 173,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Star",
+      "reading": "You wished on stars for these numbers. Stars are busy, very far."
+    },
+    {
+      "position": "Present",
+      "card": "Two of Wands",
+      "reading": "Small globe in your hand, castle wall behind. Plan your next step bravely."
+    },
+    {
+      "position": "Future",
+      "card": "The Chariot",
+      "reading": "Sphinxes pull together, wheels turning. Determination brings you somewhere good."
+    }
+  ]
+}

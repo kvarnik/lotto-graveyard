@@ -1,0 +1,20 @@
+{
+  "id": 55,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Eight of Pentacles",
+      "reading": "You crafted these numbers patiently, like carpenter carving a coffin. Fine work, wrong customer."
+    },
+    {
+      "position": "Present",
+      "card": "Page of Wands",
+      "reading": "Young spirit waves a fresh stick, full of excitement. New interest calls you. Follow the spark."
+    },
+    {
+      "position": "Future",
+      "card": "The Devil",
+      "reading": "Little horned voice will whisper again soon. Let it whisper to the wall."
+    }
+  ]
+}

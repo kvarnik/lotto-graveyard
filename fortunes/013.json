@@ -1,0 +1,20 @@
+{
+  "id": 13,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Eight of Wands",
+      "reading": "Your numbers flew like arrows over the cemetery. Fast, but in wrong direction."
+    },
+    {
+      "position": "Present",
+      "card": "The Chariot",
+      "reading": "You drive two stubborn horses at once, still you hold the reins. Is impressive."
+    },
+    {
+      "position": "Future",
+      "card": "Death",
+      "reading": "Skeleton tips hat, one door closes, another opens. Endings here are just change of clothes."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 27,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hierophant",
+      "reading": "Your numbers were picked by old custom, same ritual every time. Ghosts admire loyalty, not result."
+    },
+    {
+      "position": "Present",
+      "card": "The Fool",
+      "reading": "You stand at the edge of something new, smiling like the Fool. In tarot, is compliment."
+    },
+    {
+      "position": "Future",
+      "card": "Four of Swords",
+      "reading": "Stone knight rests on the tomb, hands folded. Rest is coming. Take it, no guilt."
+    }
+  ]
+}

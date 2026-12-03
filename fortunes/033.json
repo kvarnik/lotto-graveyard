@@ -1,0 +1,20 @@
+{
+  "id": 33,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Four of Cups",
+      "reading": "Bored and sulky, you picked numbers just to feel something. Numbers felt nothing back."
+    },
+    {
+      "position": "Present",
+      "card": "The Tower",
+      "reading": "Thunder, lightning, the old tower cracks. Illusion of luck falls down. Messy, but clean air after."
+    },
+    {
+      "position": "Future",
+      "card": "Page of Swords",
+      "reading": "Curious mind wakes up in you. Ask questions, read strange books, argue with the crows."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 43,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Fool",
+      "reading": "Your numbers leapt off the cliff, happy and naive. Cliff was taller than they thought."
+    },
+    {
+      "position": "Present",
+      "card": "Eight of Wands",
+      "reading": "Everything flies past you now, wands through the air. Hold on to your hat."
+    },
+    {
+      "position": "Future",
+      "card": "Three of Wands",
+      "reading": "Ships sail toward you on the horizon. Not money, little one. Chances, friends, maybe a parrot."
+    }
+  ]
+}

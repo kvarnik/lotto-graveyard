@@ -1,0 +1,20 @@
+{
+  "id": 45,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Devil",
+      "reading": "Little red demon in the corner chose your numbers. He chooses for everybody. Very lazy."
+    },
+    {
+      "position": "Present",
+      "card": "Four of Cups",
+      "reading": "You stare at the cups, unimpressed. Even the ghosts are trying to cheer you. Look up."
+    },
+    {
+      "position": "Future",
+      "card": "Ace of Wands",
+      "reading": "Spark leaps from the candle into your hand. New idea is coming. Write it down before crow steals it."
+    }
+  ]
+}

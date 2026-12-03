@@ -1,0 +1,20 @@
+{
+  "id": 25,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hanged Man",
+      "reading": "Your numbers hung upside down for ages, waiting for a sign. Sign never came."
+    },
+    {
+      "position": "Present",
+      "card": "The Lovers",
+      "reading": "Two candles burn side by side tonight. A choice of the heart is in front of you. Choose warmly."
+    },
+    {
+      "position": "Future",
+      "card": "Ten of Pentacles",
+      "reading": "Old house, many generations, one cat ruling them all. Belonging is the real inheritance."
+    }
+  ]
+}

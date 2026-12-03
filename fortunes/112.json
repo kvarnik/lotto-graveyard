@@ -1,0 +1,20 @@
+{
+  "id": 112,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The High Priestess",
+      "reading": "Silent priestess knew these numbers would lose. She said nothing. Very rude."
+    },
+    {
+      "position": "Present",
+      "card": "The Lovers",
+      "reading": "Two figures under the angel. Heart has a choice to make. Listen to it, not to odds."
+    },
+    {
+      "position": "Future",
+      "card": "Six of Cups",
+      "reading": "Childhood flowers in old cups. Sweet memory returns, maybe old friend writes. Answer them."
+    }
+  ]
+}

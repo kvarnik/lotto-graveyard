@@ -1,0 +1,20 @@
+{
+  "id": 47,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Lovers",
+      "reading": "Chosen with love, maybe with a partner, these numbers. Love is good. Numbers, not so much."
+    },
+    {
+      "position": "Present",
+      "card": "The Tower",
+      "reading": "Lightning crack, tower tumbles, illusions fall out of windows. Loud, but you are safe here."
+    },
+    {
+      "position": "Future",
+      "card": "Three of Cups",
+      "reading": "Friends dancing with cups raised. Party is coming. You bring the bad jokes."
+    }
+  ]
+}

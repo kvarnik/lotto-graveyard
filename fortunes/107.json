@@ -1,0 +1,20 @@
+{
+  "id": 107,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The High Priestess",
+      "reading": "Mysterious priestess hid the right numbers behind her veil. She keeps secrets very well."
+    },
+    {
+      "position": "Present",
+      "card": "Strength",
+      "reading": "You close the lion's mouth with one gentle hand. Courage, very soft kind, very real."
+    },
+    {
+      "position": "Future",
+      "card": "Six of Wands",
+      "reading": "Laurel on your head, crowd cheering a small triumph. Maybe you finally beat grandmother at cards."
+    }
+  ]
+}

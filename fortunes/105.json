@@ -1,0 +1,20 @@
+{
+  "id": 105,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hermit",
+      "reading": "Wise old hermit chose numbers in the dark. Lantern needed new candle."
+    },
+    {
+      "position": "Present",
+      "card": "The Moon",
+      "reading": "Pale light on the path, dogs and wolves howling. Confusion tonight. Not all shadows are monsters."
+    },
+    {
+      "position": "Future",
+      "card": "The Tower",
+      "reading": "Lightning will knock down some old belief. Startling, then freeing. Spring cleaning of the soul."
+    }
+  ]
+}

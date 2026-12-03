@@ -1,0 +1,20 @@
+{
+  "id": 188,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "King of Wands",
+      "reading": "Bold king of fire roared these numbers. Machine was not frightened."
+    },
+    {
+      "position": "Present",
+      "card": "Queen of Pentacles",
+      "reading": "Kind queen holds a coin, garden around her. Comfort and care sit with you."
+    },
+    {
+      "position": "Future",
+      "card": "Wheel of Fortune",
+      "reading": "Sphinx rides the turning circle in the sky. Fortune changes, mood changes. Ride along."
+    }
+  ]
+}

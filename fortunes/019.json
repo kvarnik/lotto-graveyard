@@ -1,0 +1,20 @@
+{
+  "id": 19,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Magician",
+      "reading": "Wand, cup, sword, coin: you picked these numbers with real skill. Machine did not care."
+    },
+    {
+      "position": "Present",
+      "card": "The Chariot",
+      "reading": "You steer through the fog now, determined. Crows clear the road for you."
+    },
+    {
+      "position": "Future",
+      "card": "Eight of Swords",
+      "reading": "Ropes look tight, but knot is loose. Step out, little one. The swords are mostly cardboard."
+    }
+  ]
+}

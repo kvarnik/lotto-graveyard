@@ -1,0 +1,20 @@
+{
+  "id": 56,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Ace of Swords",
+      "reading": "Sharp idea sliced through your doubts and picked these numbers. Sharp, not wise."
+    },
+    {
+      "position": "Present",
+      "card": "Ten of Cups",
+      "reading": "Family of ghosts dances under a rainbow, and you are invited. Is good place to be."
+    },
+    {
+      "position": "Future",
+      "card": "The Sun",
+      "reading": "Warm stones, tall sunflowers, child on white horse. Joy returns. Wear hat, light is strong."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 23,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Six of Cups",
+      "reading": "Your numbers came from sweet childhood memories. Puppy, cake, first bicycle. Machine ate them."
+    },
+    {
+      "position": "Present",
+      "card": "Ten of Swords",
+      "reading": "Swords in the back, very dramatic. Is the bottom, little one. From here, only up."
+    },
+    {
+      "position": "Future",
+      "card": "Death",
+      "reading": "Skeleton opens a door with a squeak. Old habit dies quietly. Nobody attends the funeral."
+    }
+  ]
+}

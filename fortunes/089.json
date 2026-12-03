@@ -1,0 +1,20 @@
+{
+  "id": 89,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hierophant",
+      "reading": "Ancient priest gave you these numbers with a blessing. Blessing expired."
+    },
+    {
+      "position": "Present",
+      "card": "The Star",
+      "reading": "Under starry sky, hope returns, gentle like candle smoke. Is good sign."
+    },
+    {
+      "position": "Future",
+      "card": "The Fool",
+      "reading": "Fresh road, small dog, white rose. Adventure comes, very cheap one."
+    }
+  ]
+}

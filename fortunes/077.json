@@ -1,0 +1,20 @@
+{
+  "id": 77,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Moon",
+      "reading": "Pale light confused everybody when you picked. Even the crows took wrong turn."
+    },
+    {
+      "position": "Present",
+      "card": "The World",
+      "reading": "Dancer in the wreath, whole world around you. You are complete already, with or without numbers."
+    },
+    {
+      "position": "Future",
+      "card": "Justice",
+      "reading": "Scales come to rest. Fair outcome in some small matter. Library will forgive your late book."
+    }
+  ]
+}

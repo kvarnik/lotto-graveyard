@@ -1,0 +1,20 @@
+{
+  "id": 160,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Four of Swords",
+      "reading": "Resting knight dreamed these numbers. Dreams do not read the machine."
+    },
+    {
+      "position": "Present",
+      "card": "Queen of Wands",
+      "reading": "Sunny queen with black cat holds her sunflower high. You are warm and bold tonight."
+    },
+    {
+      "position": "Future",
+      "card": "The Hanged Man",
+      "reading": "Time to hang upside down a little, pause, see new angle. Bats recommend it."
+    }
+  ]
+}

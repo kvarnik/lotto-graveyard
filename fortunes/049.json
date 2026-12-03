@@ -1,0 +1,20 @@
+{
+  "id": 49,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Sun",
+      "reading": "Bright day, full of optimism, you picked numbers. Weather does not run the drawing."
+    },
+    {
+      "position": "Present",
+      "card": "Nine of Pentacles",
+      "reading": "You stand in your own garden, falcon on wrist, comfortable. Look what you have without lottery."
+    },
+    {
+      "position": "Future",
+      "card": "King of Swords",
+      "reading": "Clear mind, sharp thinking, honest words. Somebody will ask your advice. Give it kindly."
+    }
+  ]
+}

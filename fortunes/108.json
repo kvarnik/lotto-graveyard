@@ -1,0 +1,20 @@
+{
+  "id": 108,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Wheel of Fortune",
+      "reading": "Great wheel spun and your numbers slid under the sphinx. He sat on them."
+    },
+    {
+      "position": "Present",
+      "card": "Ten of Swords",
+      "reading": "Swords everywhere, very theatrical ending. Is lowest point, my friend. Dawn already on horizon."
+    },
+    {
+      "position": "Future",
+      "card": "Three of Pentacles",
+      "reading": "You build something with good people, stone on stone. Warm hands, sturdy result."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 125,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Justice",
+      "reading": "Blindfolded judge weighed your numbers. Scales tipped toward the house, like always."
+    },
+    {
+      "position": "Present",
+      "card": "Wheel of Fortune",
+      "reading": "Wheel creaks in the fog, spinning slowly. Fortune turns for everyone. Mostly toward lunch."
+    },
+    {
+      "position": "Future",
+      "card": "Strength",
+      "reading": "Gentle hand on the lion, calm heart. Strength grows in you, quiet and stubborn."
+    }
+  ]
+}

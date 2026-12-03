@@ -1,0 +1,20 @@
+{
+  "id": 48,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Six of Swords",
+      "reading": "Ferryman took your numbers across the misty river. One-way trip, very appropriate."
+    },
+    {
+      "position": "Present",
+      "card": "Four of Wands",
+      "reading": "Garlands on the cemetery gate, music from the crypt. Little celebration for surviving another day."
+    },
+    {
+      "position": "Future",
+      "card": "The Moon",
+      "reading": "Night will bring strange dreams, wolves and lobsters. Not prophecy. Only cheese before bed."
+    }
+  ]
+}

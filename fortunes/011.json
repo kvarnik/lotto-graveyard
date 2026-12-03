@@ -1,0 +1,20 @@
+{
+  "id": 11,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Five of Pentacles",
+      "reading": "Cold night, empty pockets, snow on graves. Numbers left you outside without a coat."
+    },
+    {
+      "position": "Present",
+      "card": "Seven of Swords",
+      "reading": "Lottery tiptoes away with your coins and pretends it was never here. Rude machine."
+    },
+    {
+      "position": "Future",
+      "card": "The Moon",
+      "reading": "Dogs howl under a pale glow, dreams get strange. Sleep anyway. Strange dream is free entertainment."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 62,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Page of Pentacles",
+      "reading": "Studious young ghost polished your numbers like a coin. Coin was fake."
+    },
+    {
+      "position": "Present",
+      "card": "Knight of Swords",
+      "reading": "Thoughts rush like knight at full gallop. Slow down, crows cannot keep up."
+    },
+    {
+      "position": "Future",
+      "card": "The Fool",
+      "reading": "New journey begins, white rose in hand. No map. Little dog insists on coming."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 169,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The High Priestess",
+      "reading": "Silent priestess guarded the truth: numbers would lose. She told nobody."
+    },
+    {
+      "position": "Present",
+      "card": "Seven of Swords",
+      "reading": "Odds sneak off with your swords again. Lottery is pickpocket in a nice coat."
+    },
+    {
+      "position": "Future",
+      "card": "The World",
+      "reading": "Wreath closes, dancer floats. Something finishes well. Celebrate with cake."
+    }
+  ]
+}

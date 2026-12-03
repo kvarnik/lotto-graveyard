@@ -1,0 +1,20 @@
+{
+  "id": 16,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Six of Swords",
+      "reading": "Quiet boat carried your numbers across the foggy river. They did not come back."
+    },
+    {
+      "position": "Present",
+      "card": "Judgement",
+      "reading": "Trumpet blows, old ghosts rise, and you hear the call. Judge the lottery, not yourself."
+    },
+    {
+      "position": "Future",
+      "card": "Ten of Pentacles",
+      "reading": "Crystal ball shows warm house, old dog, family arguing about soup. True wealth, very noisy."
+    }
+  ]
+}

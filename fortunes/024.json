@@ -1,0 +1,20 @@
+{
+  "id": 24,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Page of Swords",
+      "reading": "Curious young ghost found these numbers under a rock. Should have left them there."
+    },
+    {
+      "position": "Present",
+      "card": "Ace of Swords",
+      "reading": "Truth comes sharp and shiny now. The odds were never your friend."
+    },
+    {
+      "position": "Future",
+      "card": "The Devil",
+      "reading": "Little horned temptation knocks again soon. Do not open. Pretend you are out buying soup."
+    }
+  ]
+}

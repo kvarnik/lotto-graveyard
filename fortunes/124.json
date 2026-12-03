@@ -1,0 +1,20 @@
+{
+  "id": 124,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Star",
+      "reading": "These numbers were made from wishes on falling stars. Stars were falling for a reason."
+    },
+    {
+      "position": "Present",
+      "card": "The Hermit",
+      "reading": "Old hermit on the mountain holds his lantern. Quiet time alone tonight is good medicine."
+    },
+    {
+      "position": "Future",
+      "card": "Page of Cups",
+      "reading": "Fish pops out of a cup wearing tiny hat. Silly joy coming. Laugh at it."
+    }
+  ]
+}

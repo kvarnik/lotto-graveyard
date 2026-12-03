@@ -1,0 +1,20 @@
+{
+  "id": 12,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Devil",
+      "reading": "Horned little habit whispered: just one more ticket. Your numbers listened, sadly."
+    },
+    {
+      "position": "Present",
+      "card": "Judgement",
+      "reading": "Trumpet sounds over the graves, the dead sit up. Time to wake from old habit, my friend."
+    },
+    {
+      "position": "Future",
+      "card": "The Hermit",
+      "reading": "I see lantern, quiet room, long walk alone. Peace, finally. Maybe a book about mushrooms."
+    }
+  ]
+}

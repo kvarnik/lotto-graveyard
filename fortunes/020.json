@@ -1,0 +1,20 @@
+{
+  "id": 20,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hierophant",
+      "reading": "Old priest of tradition said lucky numbers work. Tradition, it is often wrong."
+    },
+    {
+      "position": "Present",
+      "card": "Eight of Swords",
+      "reading": "Blindfolded among swords, you think you are trapped. Ghosts can see you just walk out."
+    },
+    {
+      "position": "Future",
+      "card": "Five of Wands",
+      "reading": "Lively quarrel with friends over a board game. Nobody wins, everybody laughs, someone cheats."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 110,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Ace of Swords",
+      "reading": "One sharp idea struck you: these numbers. Blade was sharp, but pointed wrong way."
+    },
+    {
+      "position": "Present",
+      "card": "The Tower",
+      "reading": "Lightning splits the tower overhead. Old hope crumbles. Stand back, little one, let it fall."
+    },
+    {
+      "position": "Future",
+      "card": "Two of Swords",
+      "reading": "Blindfold, crossed arms, quiet sea. Hard choice ahead. Take time. Ghosts are never in hurry."
+    }
+  ]
+}

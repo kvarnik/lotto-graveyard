@@ -1,0 +1,20 @@
+{
+  "id": 192,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Ace of Swords",
+      "reading": "One sharp idea came: these numbers. Sword cut the wrong rope."
+    },
+    {
+      "position": "Present",
+      "card": "Strength",
+      "reading": "Lion bows to your gentle hand. Quiet courage tonight. You are stronger than you look."
+    },
+    {
+      "position": "Future",
+      "card": "King of Cups",
+      "reading": "Storm rolls in, but the king's cup stays steady. Emotional balance comes. Even storms get bored."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 123,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Ten of Pentacles",
+      "reading": "Grandfather's lucky numbers, handed down for generations. Tradition loses, very loyally."
+    },
+    {
+      "position": "Present",
+      "card": "Two of Swords",
+      "reading": "Blindfold, crossed swords, foggy sea. Stuck between choices. Take off blindfold first."
+    },
+    {
+      "position": "Future",
+      "card": "The Chariot",
+      "reading": "Wheels roll forward, sphinxes pulling. Determination carries you somewhere sensible."
+    }
+  ]
+}

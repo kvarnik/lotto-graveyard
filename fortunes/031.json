@@ -1,0 +1,20 @@
+{
+  "id": 31,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Nine of Wands",
+      "reading": "Battered but still standing, your numbers fought every draw. Brave little losers."
+    },
+    {
+      "position": "Present",
+      "card": "Two of Swords",
+      "reading": "Blindfold, crossed swords, calm sea of fog. You avoid choosing. Is fine, for tonight."
+    },
+    {
+      "position": "Future",
+      "card": "The Hanged Man",
+      "reading": "Hang upside down awhile and see the world differently. Answers come when you stop pushing."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 86,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Death",
+      "reading": "Old skeleton rode past and picked your numbers on his way to somewhere important."
+    },
+    {
+      "position": "Present",
+      "card": "Queen of Swords",
+      "reading": "Clear-eyed queen raises her sword against the fog. Honesty helps you tonight. Say what you mean."
+    },
+    {
+      "position": "Future",
+      "card": "Ten of Wands",
+      "reading": "You will carry too much. Put down half the sticks and ask for help. Even Mort uses a wheelbarrow."
+    }
+  ]
+}

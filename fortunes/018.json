@@ -1,0 +1,20 @@
+{
+  "id": 18,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Ace of Wands",
+      "reading": "Spark of idea, sudden flame. You chose these numbers in a rush of inspiration."
+    },
+    {
+      "position": "Present",
+      "card": "Justice",
+      "reading": "Scales in the mist balance perfectly. Lottery took what it always takes, fair and boring."
+    },
+    {
+      "position": "Future",
+      "card": "Knight of Pentacles",
+      "reading": "Slow steady work, step by step, like a tortoise in a cemetery. Tortoise lives very long."
+    }
+  ]
+}

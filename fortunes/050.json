@@ -1,0 +1,20 @@
+{
+  "id": 50,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Three of Wands",
+      "reading": "You watched the horizon for your numbers to sail home. Fog swallowed the whole fleet."
+    },
+    {
+      "position": "Present",
+      "card": "The Magician",
+      "reading": "Candle flames bend toward you. Is power in your hands tonight, real power, not luck."
+    },
+    {
+      "position": "Future",
+      "card": "King of Wands",
+      "reading": "You will lead something soon: a choir, a team, a stubborn committee. Bring loud voice."
+    }
+  ]
+}

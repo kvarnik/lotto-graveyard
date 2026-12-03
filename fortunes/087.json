@@ -1,0 +1,20 @@
+{
+  "id": 87,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Knight of Wands",
+      "reading": "Fiery rider galloped in, shouted these numbers, galloped out. Very dramatic, no follow-through."
+    },
+    {
+      "position": "Present",
+      "card": "Ace of Pentacles",
+      "reading": "Hand from the cloud offers one coin, a simple seed. Small, practical start. Plant it wisely."
+    },
+    {
+      "position": "Future",
+      "card": "The Hanged Man",
+      "reading": "You will hang upside down awhile, waiting. Calm face, new view. Bats know this trick."
+    }
+  ]
+}

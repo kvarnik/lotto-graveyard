@@ -1,0 +1,20 @@
+{
+  "id": 136,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hanged Man",
+      "reading": "You hung upside down from the tree of hope so long. Tree got tired first."
+    },
+    {
+      "position": "Present",
+      "card": "Ten of Swords",
+      "reading": "Swords everywhere, very theatrical. Lowest point. From here only up, I swear on my candle."
+    },
+    {
+      "position": "Future",
+      "card": "The High Priestess",
+      "reading": "Priestess between pillars knows secrets. Intuition will guide you. Trust the quiet voice."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 67,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Six of Swords",
+      "reading": "Your numbers rowed away across grey water, leaving you on the shore. Ungrateful."
+    },
+    {
+      "position": "Present",
+      "card": "The Hanged Man",
+      "reading": "Suspended upside down, calm face. Surrender a little. Ghosts do it all the time."
+    },
+    {
+      "position": "Future",
+      "card": "The World",
+      "reading": "Wreath of laurels, dancers in the sky. Chapter finishes. You did it, whatever it was."
+    }
+  ]
+}

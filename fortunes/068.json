@@ -1,0 +1,20 @@
+{
+  "id": 68,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Tower",
+      "reading": "Lightning hit, stones flew, illusions burned. Your numbers lived on the top floor."
+    },
+    {
+      "position": "Present",
+      "card": "Seven of Swords",
+      "reading": "Something sneaky creeps away with swords under its cloak. Is the odds. They always steal."
+    },
+    {
+      "position": "Future",
+      "card": "The Magician",
+      "reading": "Infinity sign above your head, tools on table. You can make things happen. Start with breakfast."
+    }
+  ]
+}

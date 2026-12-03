@@ -1,0 +1,20 @@
+{
+  "id": 180,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Tower",
+      "reading": "Storm struck the old tower, and your hopes tumbled out like pigeons."
+    },
+    {
+      "position": "Present",
+      "card": "Seven of Cups",
+      "reading": "Cups in the clouds full of dragons, castles, jewels. Daydreams tonight. Enjoy, just do not buy them."
+    },
+    {
+      "position": "Future",
+      "card": "Six of Pentacles",
+      "reading": "Kind merchant shares coins with those in need. Generosity flows both ways. Help, and be helped."
+    }
+  ]
+}

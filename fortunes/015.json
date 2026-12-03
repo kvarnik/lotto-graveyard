@@ -1,0 +1,20 @@
+{
+  "id": 15,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Eight of Wands",
+      "reading": "Everything happened very fast. Numbers picked, ticket bought, hope buried. Efficient."
+    },
+    {
+      "position": "Present",
+      "card": "The Chariot",
+      "reading": "You ride through the graveyard like a general on parade. Crows salute, a little confused."
+    },
+    {
+      "position": "Future",
+      "card": "Six of Wands",
+      "reading": "Small victory comes, neighbours clapping. For something sensible, like fixing the wobbly shelf."
+    }
+  ]
+}

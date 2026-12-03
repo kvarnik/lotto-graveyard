@@ -1,0 +1,20 @@
+{
+  "id": 10,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Queen of Cups",
+      "reading": "Your numbers were chosen with tender heart, and crystal ball wept a little."
+    },
+    {
+      "position": "Present",
+      "card": "Four of Cups",
+      "reading": "Ghost offers you a cup, you ignore it, sulking at the others. Look up, offer is good."
+    },
+    {
+      "position": "Future",
+      "card": "Wheel of Fortune",
+      "reading": "Big wheel turns in the mist. Luck goes around, mostly to weather and mood. Tomorrow, sunnier."
+    }
+  ]
+}

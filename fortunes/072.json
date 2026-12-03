@@ -1,0 +1,20 @@
+{
+  "id": 72,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Fool",
+      "reading": "Your numbers stepped happily off a cliff. Nobody told them about gravity."
+    },
+    {
+      "position": "Present",
+      "card": "Queen of Pentacles",
+      "reading": "Warm queen in her garden, rabbit at her feet. Comfort is near. Home is near."
+    },
+    {
+      "position": "Future",
+      "card": "Ten of Swords",
+      "reading": "Dramatic ending, swords everywhere, very theatrical. Then dawn. Bad chapter closes and you sleep well."
+    }
+  ]
+}

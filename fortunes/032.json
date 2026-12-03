@@ -1,0 +1,20 @@
+{
+  "id": 32,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Four of Wands",
+      "reading": "Your numbers were chosen at a celebration, garlands and music. Party was better than the draw."
+    },
+    {
+      "position": "Present",
+      "card": "Two of Swords",
+      "reading": "You sit very still, arms crossed, pretending not to decide. Mist is patient. So am I."
+    },
+    {
+      "position": "Future",
+      "card": "The Hanged Man",
+      "reading": "A pause is coming, hmm, like a bat hanging in the belfry. From there, new view of everything."
+    }
+  ]
+}

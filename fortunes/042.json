@@ -1,0 +1,20 @@
+{
+  "id": 42,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Tower",
+      "reading": "Old hope collapsed in a flash of lightning. Bricks everywhere. Ghosts are still sweeping."
+    },
+    {
+      "position": "Present",
+      "card": "Eight of Wands",
+      "reading": "Things move fast now, arrows flying through the dusk. News is coming. Answer your phone."
+    },
+    {
+      "position": "Future",
+      "card": "Ten of Cups",
+      "reading": "Rainbow over little house, family dancing badly. Happiness at home, cheap and plentiful."
+    }
+  ]
+}

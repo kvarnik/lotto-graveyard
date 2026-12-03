@@ -1,0 +1,20 @@
+{
+  "id": 97,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Justice",
+      "reading": "Cold scales weighed your numbers and shrugged. Fairness does not mean winning."
+    },
+    {
+      "position": "Present",
+      "card": "Seven of Swords",
+      "reading": "Odds tiptoe away with the swords again. Sneaky little thieves, every time."
+    },
+    {
+      "position": "Future",
+      "card": "Knight of Cups",
+      "reading": "Rider on white horse brings a cup, an offer from the heart. Accept it."
+    }
+  ]
+}

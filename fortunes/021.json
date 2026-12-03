@@ -1,0 +1,20 @@
+{
+  "id": 21,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Justice",
+      "reading": "Cold scales weighed your numbers and found them light. Is not personal. Is lottery."
+    },
+    {
+      "position": "Present",
+      "card": "Ace of Swords",
+      "reading": "Sharp sword of clear thought cuts through the mist. You see now what the machine really is."
+    },
+    {
+      "position": "Future",
+      "card": "Five of Swords",
+      "reading": "Someone tries to win a petty argument with you. Let them have it. Take the dessert instead."
+    }
+  ]
+}

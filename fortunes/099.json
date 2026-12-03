@@ -1,0 +1,20 @@
+{
+  "id": 99,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Empress",
+      "reading": "Mother Nature herself sowed these numbers. Harvest was disappointing."
+    },
+    {
+      "position": "Present",
+      "card": "Four of Cups",
+      "reading": "Sulking under a tree, cups ignored. Hmm, another one floats by. Notice it."
+    },
+    {
+      "position": "Future",
+      "card": "Three of Wands",
+      "reading": "From the cliff you see ships of plans setting out. Future grows slowly, but grows."
+    }
+  ]
+}

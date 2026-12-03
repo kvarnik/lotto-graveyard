@@ -1,0 +1,20 @@
+{
+  "id": 35,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "King of Swords",
+      "reading": "Sharp, logical ghost calculated these numbers. Logic has no power over the machine."
+    },
+    {
+      "position": "Present",
+      "card": "The Hermit",
+      "reading": "Lantern in hand, you walk alone on the hill. Good. Quiet helps you think."
+    },
+    {
+      "position": "Future",
+      "card": "Four of Pentacles",
+      "reading": "You will guard your coins like a miser in a crypt. For once, very wise."
+    }
+  ]
+}

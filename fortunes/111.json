@@ -1,0 +1,20 @@
+{
+  "id": 111,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "King of Wands",
+      "reading": "Bold fiery king shouted these numbers at the crystal ball. Ball was not impressed."
+    },
+    {
+      "position": "Present",
+      "card": "The World",
+      "reading": "Wreath, dancer, whole world turning. You are complete tonight, even with losing ticket."
+    },
+    {
+      "position": "Future",
+      "card": "Three of Pentacles",
+      "reading": "You and others build something together in old church. Patient work, praised by the monks."
+    }
+  ]
+}

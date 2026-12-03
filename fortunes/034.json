@@ -1,0 +1,20 @@
+{
+  "id": 34,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hierophant",
+      "reading": "Old teacher told you lucky numbers exist. He also believed in ghosts. Well, he was half right."
+    },
+    {
+      "position": "Present",
+      "card": "The Sun",
+      "reading": "Warm light breaks over the cemetery, children ride ponies between the graves. Strange, but cheerful."
+    },
+    {
+      "position": "Future",
+      "card": "Ten of Pentacles",
+      "reading": "Big house, many generations, everyone bickering lovingly. Spirits call this treasure."
+    }
+  ]
+}

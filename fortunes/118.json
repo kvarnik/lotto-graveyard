@@ -1,0 +1,20 @@
+{
+  "id": 118,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hanged Man",
+      "reading": "You waited upside down for these numbers to make sense. Still waiting."
+    },
+    {
+      "position": "Present",
+      "card": "Page of Wands",
+      "reading": "Eager young spirit with fresh stick bounces through the graves. New spark, new idea."
+    },
+    {
+      "position": "Future",
+      "card": "Wheel of Fortune",
+      "reading": "Big wheel turns. Change comes, like weather. Bring scarf, bring sense of humour."
+    }
+  ]
+}

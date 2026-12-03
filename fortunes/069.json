@@ -1,0 +1,20 @@
+{
+  "id": 69,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hermit",
+      "reading": "Old hermit in a cave chose these numbers by lantern light. Bad lighting, bad numbers."
+    },
+    {
+      "position": "Present",
+      "card": "Six of Cups",
+      "reading": "Childhood memories float up, flowers in cups, old games. You remember better times."
+    },
+    {
+      "position": "Future",
+      "card": "Page of Cups",
+      "reading": "Fish pops out of a cup with a message. Silly surprise comes, maybe a letter, maybe a joke."
+    }
+  ]
+}

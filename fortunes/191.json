@@ -1,0 +1,20 @@
+{
+  "id": 191,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Seven of Swords",
+      "reading": "Sneaky fellow ran off with your chances. Odds are always thieves."
+    },
+    {
+      "position": "Present",
+      "card": "The Hanged Man",
+      "reading": "Upside down, calm, glowing head. Pause and see differently, my friend."
+    },
+    {
+      "position": "Future",
+      "card": "The Emperor",
+      "reading": "Stern king on stone throne. Structure returns. You will make good rules and keep them."
+    }
+  ]
+}

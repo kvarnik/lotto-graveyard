@@ -1,0 +1,20 @@
+{
+  "id": 60,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Four of Cups",
+      "reading": "You picked these numbers with a yawn. Numbers yawned back."
+    },
+    {
+      "position": "Present",
+      "card": "The Chariot",
+      "reading": "Black and white sphinxes pull you forward. Determination drives you tonight. Hold the reins."
+    },
+    {
+      "position": "Future",
+      "card": "The Empress",
+      "reading": "Wheat fields, ripe fruit, soft cushion. Comfort grows from what you plant. Plant beans."
+    }
+  ]
+}

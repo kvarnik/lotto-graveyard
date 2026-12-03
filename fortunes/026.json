@@ -1,0 +1,20 @@
+{
+  "id": 26,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Three of Wands",
+      "reading": "You stood on a hill watching for ships of luck. Ships went to other harbour."
+    },
+    {
+      "position": "Present",
+      "card": "Page of Wands",
+      "reading": "Eager young spirit holds a sprouting stick and grins at you. New hobby is calling, I think."
+    },
+    {
+      "position": "Future",
+      "card": "The Fool",
+      "reading": "Step into the unknown with a light bag. Small dog follows. Dog knows the way."
+    }
+  ]
+}

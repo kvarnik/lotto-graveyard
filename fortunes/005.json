@@ -1,0 +1,20 @@
+{
+  "id": 5,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Two of Pentacles",
+      "reading": "You juggled coins and hopes. Both dropped in the mud. Graceful, though."
+    },
+    {
+      "position": "Present",
+      "card": "Two of Swords",
+      "reading": "Blindfold on, two choices, mist everywhere. Take off blindfold, choose soup."
+    },
+    {
+      "position": "Future",
+      "card": "The Emperor",
+      "reading": "Firm hand returns to your life. You make the rules now, and first rule says: keep coins in pocket."
+    }
+  ]
+}

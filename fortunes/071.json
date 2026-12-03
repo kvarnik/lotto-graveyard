@@ -1,0 +1,20 @@
+{
+  "id": 71,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Emperor",
+      "reading": "Strict old king ordered these numbers to win. Machine does not follow orders."
+    },
+    {
+      "position": "Present",
+      "card": "Page of Wands",
+      "reading": "Young adventurer stares at a sprouting stick, curious. Is time for new hobby."
+    },
+    {
+      "position": "Future",
+      "card": "Knight of Cups",
+      "reading": "Rider brings a cup and a poem. Romance or kindness is coming at walking pace."
+    }
+  ]
+}

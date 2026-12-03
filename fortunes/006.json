@@ -1,0 +1,20 @@
+{
+  "id": 6,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Tower",
+      "reading": "Lightning struck the tower where your numbers lived. Everybody out, very loud, nobody hurt."
+    },
+    {
+      "position": "Present",
+      "card": "Ten of Pentacles",
+      "reading": "Old family ghosts gather around you, rich in stories, poor in coins. They brought cake."
+    },
+    {
+      "position": "Future",
+      "card": "The Empress",
+      "reading": "Garden grows where tower stood. Plant tomatoes, my friend. Tomatoes always come back."
+    }
+  ]
+}

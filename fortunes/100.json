@@ -1,0 +1,20 @@
+{
+  "id": 100,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Queen of Swords",
+      "reading": "Clear-eyed widow in grey cloak chose these numbers. Sharp judgement, terrible machine."
+    },
+    {
+      "position": "Present",
+      "card": "The Devil",
+      "reading": "Chains clink softly in candlelight. Habit holds you loosely. Lift it off like an old hat."
+    },
+    {
+      "position": "Future",
+      "card": "Nine of Pentacles",
+      "reading": "Garden, grapes, quiet pride. You will enjoy what you built yourself, without anybody's draw."
+    }
+  ]
+}

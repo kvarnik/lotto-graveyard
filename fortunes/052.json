@@ -1,0 +1,20 @@
+{
+  "id": 52,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Seven of Wands",
+      "reading": "Your numbers fought off every other number bravely. Then the machine ignored them all."
+    },
+    {
+      "position": "Present",
+      "card": "Wheel of Fortune",
+      "reading": "Wheel turns in the mist, creak, creak. Luck is moving. Toward the weather, mostly."
+    },
+    {
+      "position": "Future",
+      "card": "Judgement",
+      "reading": "Trumpet sounds, dead wake up, you wake up too. Clear head, fresh decision, no more tickets."
+    }
+  ]
+}

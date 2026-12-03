@@ -1,0 +1,20 @@
+{
+  "id": 36,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Ten of Wands",
+      "reading": "You carried the hope of many tickets on your back. Heavy load, small reward."
+    },
+    {
+      "position": "Present",
+      "card": "Wheel of Fortune",
+      "reading": "Great wheel creaks in the fog, turning, turning. Moods change, seasons change. This one will too."
+    },
+    {
+      "position": "Future",
+      "card": "The Fool",
+      "reading": "Open road, no map, a butterfly for company. Go somewhere new. A new café counts."
+    }
+  ]
+}

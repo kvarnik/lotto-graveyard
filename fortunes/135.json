@@ -1,0 +1,20 @@
+{
+  "id": 135,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Tower",
+      "reading": "Lightning struck your castle of numbers. Everything tumbled, very operatic."
+    },
+    {
+      "position": "Present",
+      "card": "Ace of Pentacles",
+      "reading": "One coin, simple and real, floats down from the cloud. Small honest start, not from lottery."
+    },
+    {
+      "position": "Future",
+      "card": "Three of Pentacles",
+      "reading": "You build something with others, arch by arch. Old monks notice good craftsmanship."
+    }
+  ]
+}

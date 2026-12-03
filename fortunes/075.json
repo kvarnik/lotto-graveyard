@@ -1,0 +1,20 @@
+{
+  "id": 75,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "Queen of Swords",
+      "reading": "Cold clever queen in the mist picked your numbers. Very sharp mind, very bad luck."
+    },
+    {
+      "position": "Present",
+      "card": "Strength",
+      "reading": "Lion lays its head in your lap. Quiet strength, little one. You have more than you think."
+    },
+    {
+      "position": "Future",
+      "card": "Nine of Cups",
+      "reading": "I see full belly, soft chair, smug grin. Small wish comes true, probably about dinner."
+    }
+  ]
+}

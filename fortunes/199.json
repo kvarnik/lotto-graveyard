@@ -1,0 +1,20 @@
+{
+  "id": 199,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Hanged Man",
+      "reading": "You waited upside down for these numbers to come. Only headache came."
+    },
+    {
+      "position": "Present",
+      "card": "Ten of Cups",
+      "reading": "Rainbow of cups over little house, family dancing. Real treasure is right here."
+    },
+    {
+      "position": "Future",
+      "card": "The Fool",
+      "reading": "Happy wanderer at cliff edge, small dog barking. New beginning. Go, little one, travel light."
+    }
+  ]
+}

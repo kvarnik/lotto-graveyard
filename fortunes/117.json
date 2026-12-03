@@ -1,0 +1,20 @@
+{
+  "id": 117,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Fool",
+      "reading": "Happy wanderer picked these numbers at the cliff edge, humming. Fell off, still humming."
+    },
+    {
+      "position": "Present",
+      "card": "Knight of Pentacles",
+      "reading": "Patient rider on heavy horse plods along. Slow and steady, like funeral procession."
+    },
+    {
+      "position": "Future",
+      "card": "Five of Pentacles",
+      "reading": "Cold days may come, snow at the window. Go inside where it is warm. People help, ask them."
+    }
+  ]
+}

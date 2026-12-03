@@ -1,0 +1,20 @@
+{
+  "id": 81,
+  "cards": [
+    {
+      "position": "Past",
+      "card": "The Tower",
+      "reading": "Thunder broke the tower, and your numbers fell out of the top window. Splendid exit."
+    },
+    {
+      "position": "Present",
+      "card": "Page of Swords",
+      "reading": "Young sharp-eyed spirit watches the wind. Stay curious, ask the awkward question."
+    },
+    {
+      "position": "Future",
+      "card": "Three of Cups",
+      "reading": "Friends raise cups in a garden, laughing. Celebration comes. You dance badly. Is perfect."
+    }
+  ]
+}
