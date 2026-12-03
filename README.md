@@ -29,23 +29,41 @@ The page is a burial register drawn as an old ledger, lit by one candle. Mort's 
 6. **The torn page.** Your score, numbers and tarot reading on a page torn from the register. Share it through the device's share sheet (with a PNG of the page), post it to X, Facebook or WhatsApp, download the image, or copy the text.
 
 The same ticket always gets the same questions, tombstone and cards, whatever order you enter the numbers in.
+
 ## Screenshots
+
 A full game with the ticket 3, 6, 9, 12, 15 and Powerball 18.
+
 **1. The Index.** Mort welcomes you and lists tonight's entries.
+
 ![The Index page of the Burial Register. On the left, Mort, a lottery ball in a top hat holding a lantern and a shovel, says: "Evening, and welcome to Mort's Quiz Night! I'm Mort. I dig the graves round here and keep the register." On the right, an index lists Ticket, Rounds I–III, The Plate, The Cards and The Torn Page, with a Start the game button. The tally in the header reads 0/4.](assets/screen-captures/Capture-1-Intro.png)
+
 **2. Tonight's Contestant.** Enter five white balls and a Powerball, scan a ticket, or use the sample ticket.
+
 ![The Tonight's Contestant page. The register line holds the white balls 3, 6, 9, 12 and 15 and the red Powerball 18. Mort says: "That's the full line-up, inked in. Hit Let's dig and I'll get the shovel out." Buttons read Scan ticket instead, Use the sample ticket, Back and Let's dig.](assets/screen-captures/Capture-2-Enter-Numbers.png)
+
 **3. Round I.** A question about your own numbers, against a 10-second candle you can pause.
+
 ![Round One. Mort says he dug through 1,519 drawings from January 2015 to November 2026 with no jackpot, then asks which of your five white balls turned up most in the past year. The answers are 03, 09, 12 and 15, keyed A to D, beside a lit candle showing 3 seconds left and a Pause button.](assets/screen-captures/Capture-3-Question-1.png)
+
 **4. The reveal.** The true figure, a bar chart against the average, and Mort's comment.
+
 ![Round Two answered. The player's answer of 6 times is struck out and the correct answer, 4 times, carries a red "Verified by the dead" seal. Under the heading No shovel, a bar chart compares Powerball 18's 4 appearances in 157 drawings with an average of about 6. Mort says: "Six? That's far too much credit for that ball. Four. It knows the odds are 1 in 26 and it's pacing itself."](assets/screen-captures/Capture-4-Answer-2.png)
+
 **5. The tombstone.** Your numbers on a headstone, with an epitaph and your score. The closest-call balls are highlighted.
+
 ![A tombstone headed Here Lies shows the balls 03, 06, 09, 12, 15 and 18, with 09, 12 and 15 highlighted in mustard. The epitaph reads: "Checked 1,519 times. Best was three balls, 3 times, last in January 2020. Rest easy." Below are Shovels: 0/3 and the dates 3 Jan 2015 to 30 Nov 2026, no jackpot. Mort says: "Nil shovels. Don't fret, the balls got nil jackpots in 1,519 goes, so you're level."](assets/screen-captures/Capture-5-Results.png)
+
 **6. Bonus round.** Tomba asks which of three cards is your Present.
+
 ![Tomba, a fortune teller in a starred hood holding a candle and a crystal ball, says: "One of these is your PRESENT. Which one? Guess right, Mort gives you shovel." The choices are Five of Cups, Eight of Wands and Five of Wands.](assets/screen-captures/Capture-6-Fortune-Question.png)
+
 **7. The reading.** Past, Present and Future turn over, each with a short reading.
+
 ![The guess Eight of Wands is underlined as "your guess for the Present", with the note "No shovel this time." Three Rider-Waite cards are laid out: Past, Knight of Wands; Present, Five of Wands; Future, The Moon. Tomba says: "Future: The Moon. Moon rises, mist lies to you. Trust nothing tonight except your blanket."](assets/screen-captures/Capture-7-Fortune-Answer.png)
+
 **8. The torn page.** Your score, numbers and reading, ready to share.
+
 ![A page torn from the register reads "I got 0/4 shovels" above the balls 03, 06, 09, 12, 15 and 18, with "No jackpot in 1,519 drawings. Closest: 3 whites, 29 Jan 2020." It lists the three cards with Tomba's reading for each. Below are the share text and buttons for Share, Copy share text, Play again, X, Facebook, WhatsApp, Download image and Copy image. Mort says: "Show someone. Leave the ticket shop out of it."](assets/screen-captures/Capture-8-Sharecard.png)
 
 ## Why it matters
