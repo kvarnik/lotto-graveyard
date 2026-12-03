@@ -102,8 +102,13 @@ async function runIntegrationTest() {
                 valid = false;
             }
             
+            // Powerball changed its matrix on 2015-10-07 (same rule as scripts/fetch-powerball-data.js):
+            // before it, white balls were 1-59 and the Powerball 1-35.
+            const oldMatrix = drawing.drawDate < '2015-10-07';
+            const maxWhite = oldMatrix ? 59 : 69;
+            const maxPowerball = oldMatrix ? 35 : 26;
             if (drawing.whiteBalls) {
-                const invalidBalls = drawing.whiteBalls.filter(b => b < 1 || b > 69);
+                const invalidBalls = drawing.whiteBalls.filter(b => b < 1 || b > maxWhite);
                 if (invalidBalls.length > 0) {
                     issues.push(`Drawing ${idx}: White balls out of range: ${invalidBalls.join(', ')}`);
                     valid = false;
@@ -116,7 +121,7 @@ async function runIntegrationTest() {
                 }
             }
             
-            if (typeof drawing.powerball !== 'number' || drawing.powerball < 1 || drawing.powerball > 26) {
+            if (typeof drawing.powerball !== 'number' || drawing.powerball < 1 || drawing.powerball > maxPowerball) {
                 issues.push(`Drawing ${idx}: Invalid powerball (${drawing.powerball})`);
                 valid = false;
             }
@@ -182,6 +187,10 @@ async function runIntegrationTest() {
             console.log(`  ${ball}: ${count} times (${((count / data.totalDrawings) * 100).toFixed(1)}%)`);
         });
         
+        if (invalidCount > 0) {
+            console.error(`\n❌ Integration test failed: ${invalidCount} invalid drawings in the data file`);
+            process.exit(1);
+        }
         console.log('\n✅ Integration test completed successfully!');
         process.exit(0);
         

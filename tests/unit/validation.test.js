@@ -3,6 +3,7 @@
 
 // Import the validation module
 const { validateLotteryNumbers, ERROR_MESSAGES } = require('../../js/validation.js');
+const { RUNS, forAll } = require('./random-cases.js');
 
 // Helper function to run tests
 function runTests() {
@@ -234,6 +235,26 @@ function runTests() {
         );
     });
     
+    // Feature: ticket-graveyard, Property 1: Lottery Number Validation
+    // Validates: Requirements 1.5, 1.6, 1.7, 1.8
+    test(`Property 1: valid iff 5 unique whites in 1-69 and Powerball in 1-26 (${RUNS} cases)`, () => {
+        const problem = forAll('property-1', (rng) => {
+            // Mix in-range and out-of-range values so both branches are exercised
+            const whites = Array.from({ length: rng.int(4, 6) }, () => rng.int(-2, 72));
+            const pb = rng.int(-2, 29);
+            const expected = whites.length === 5 &&
+                new Set(whites).size === 5 &&
+                whites.every(b => b >= 1 && b <= 69) &&
+                pb >= 1 && pb <= 26;
+            const result = validateLotteryNumbers(whites, pb);
+            if (result.valid !== expected) {
+                return `[${whites}] + ${pb}: expected valid=${expected}, got ${result.valid}`;
+            }
+            return null;
+        });
+        assertTrue(problem === null, problem);
+    });
+
     console.log(`\n=== Test Results ===`);
     console.log(`Passed: ${passed}`);
     console.log(`Failed: ${failed}`);

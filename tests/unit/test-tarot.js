@@ -139,9 +139,49 @@ console.log(test5Pass ? '✓ PASS' : '✗ FAIL');
 console.log(`Deck size: ${TAROT_DECK.length}, Unique IDs: ${new Set(TAROT_DECK.map(c => c.id)).size}`);
 console.log('');
 
+// Properties 6-8 from .kiro/specs/ticket-graveyard/design.md, over generated tickets and questions
+const { RUNS, forAll } = require('./random-cases.js');
+const randomSeedInput = (rng) => {
+    const t = rng.ticket();
+    return { numbers: { whiteBalls: t.whiteBalls.sort((x, y) => x - y), powerball: t.powerball }, question: rng.string(200, 'abcdefg ?') || 'x' };
+};
+const ids = (cards) => cards.map(c => c.id);
+const propertyChecks = [
+    // Feature: ticket-graveyard, Property 6: Deterministic Card Selection (Requirements 7.2, 7.3)
+    ['Property 6: Deterministic Card Selection', (rng) => {
+        const { numbers, question } = randomSeedInput(rng);
+        const a = ids(tarotModule.selectCards(numbers, question));
+        const b = ids(tarotModule.selectCards(numbers, question));
+        // Ball order isn't part of this property: js/input.js sorts the balls before they reach selectCards
+        return a.join() === b.join() ? null : `got [${a}] then [${b}]`;
+    }],
+    // Feature: ticket-graveyard, Property 7: Card Uniqueness (Requirement 7.4)
+    ['Property 7: Card Uniqueness', (rng) => {
+        const { numbers, question } = randomSeedInput(rng);
+        const got = ids(tarotModule.selectCards(numbers, question));
+        return got.length === 3 && new Set(got).size === 3 ? null : `got [${got}]`;
+    }],
+    // Feature: ticket-graveyard, Property 8: Valid Card Selection (Requirement 7.2)
+    ['Property 8: Valid Card Selection', (rng) => {
+        const { numbers, question } = randomSeedInput(rng);
+        const cards = tarotModule.selectCards(numbers, question);
+        const ok = cards.every(card => Number.isInteger(card.id) && card.id >= 0 && card.id <= 77 &&
+            TAROT_DECK[card.id] && TAROT_DECK[card.id].name === card.name);
+        const positions = cards.map(c => c.position).join();
+        return ok && positions === 'past,present,future' ? null : `got ${JSON.stringify(cards.map(c => [c.id, c.name, c.position]))}`;
+    }]
+];
+let propertiesPass = true;
+propertyChecks.forEach(([name, check]) => {
+    const problem = forAll(name, check);
+    if (problem) propertiesPass = false;
+    console.log(`${problem ? '✗ FAIL' : '✓ PASS'} ${name} (${RUNS} cases)${problem ? '\n  ' + problem : ''}`);
+});
+console.log('');
+
 // Summary
 console.log('=== Test Summary ===');
-const allTestsPassed = test1Pass && test2Pass && test3Pass && test4Pass && test5Pass;
+const allTestsPassed = test1Pass && test2Pass && test3Pass && test4Pass && test5Pass && propertiesPass;
 console.log(allTestsPassed ? '✓ ALL TESTS PASSED' : '✗ SOME TESTS FAILED');
 console.log('');
 

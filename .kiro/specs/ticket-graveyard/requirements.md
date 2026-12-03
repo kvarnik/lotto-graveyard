@@ -1,5 +1,12 @@
 # Requirements Document
 
+> **Status: version 1 record.** This spec describes the first version of the app: a typed
+> question, AI fortunes from AWS Bedrock through a Lambda function, and the Rider-Waite
+> styling. The live site no longer uses the Lambda, `js/fortune-client.js`, `js/app.js` or
+> `css/main.css`. The current game (Mort's Quiz Night, `js/ledger-reading.js` and
+> `js/ticket-graveyard-app.js`) has no spec; see the README section "From Lambda and Bedrock
+> to pre-cached fortunes". Run this spec's tests with `npm run test:v1`.
+
 ## Introduction
 
 The Lotto Graveyard is a web application that allows users to explore their Powerball lottery numbers' historical performance and receive tarot-based fortunes. Users can enter Powerball numbers (5 white ball numbers from 1-69 and 1 Powerball from 1-26) manually or via webcam, view historical win analysis and frequency statistics displayed on a tombstone, and receive AI-generated tarot readings based on their numbers and personal questions. Historical data is stored as a flat file updated nightly via GitHub Action. The application uses 1909 Rider-Waite artistic styling throughout.

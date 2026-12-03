@@ -139,6 +139,7 @@ class HistoricalAnalysis {
             whiteMatches: 0,
             powerballMatch: false
         };
+        let bestScore = -1; // so a drawing is chosen even when nothing matches (Property 4)
         
         for (const drawing of this.drawings) {
             const whiteMatches = this._countWhiteBallMatches(drawing.whiteBalls, lotteryNumbers.whiteBalls);
@@ -146,10 +147,10 @@ class HistoricalAnalysis {
             
             // Calculate total score
             const totalScore = whiteMatches + (powerballMatch ? 1 : 0);
-            const bestScore = best.whiteMatches + (best.powerballMatch ? 1 : 0);
             
             // Update best if this drawing is better
             if (totalScore > bestScore) {
+                bestScore = totalScore;
                 best = {
                     drawing,
                     whiteMatches,
@@ -207,14 +208,12 @@ class HistoricalAnalysis {
      * @returns {Object} { whiteBalls: { [number]: count }, powerball: count }
      */
     _calculateFrequency(lotteryNumbers) {
-        // Get drawings from past year
-        const oneYearAgo = new Date();
-        oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+        // Past year = the 365 days up to the latest drawing in the data (task 7.5),
+        // so the figure stays meaningful when the data is old
+        const latest = Math.max(...this.drawings.map(d => Date.parse(d.drawDate)));
+        const cutoff = latest - 365 * 24 * 60 * 60 * 1000;
         
-        const pastYearDrawings = this.drawings.filter(drawing => {
-            const drawDate = new Date(drawing.drawDate);
-            return drawDate >= oneYearAgo;
-        });
+        const pastYearDrawings = this.drawings.filter(drawing => Date.parse(drawing.drawDate) >= cutoff);
         
         // Initialize frequency counters
         const frequency = {

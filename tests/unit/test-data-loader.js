@@ -193,21 +193,19 @@ async function runTests() {
         // Test 7: Caching performance
         console.log('\n--- Test 7: Caching Performance ---');
         
+        // Count network fetches instead of timing them: both loads take about 1ms on a
+        // local file, so "cached is faster" passed or failed at random.
         loader.clearCache();
+        const realFetch = global.fetch;
+        let fetches = 0;
+        global.fetch = (...args) => { fetches++; return realFetch(...args); };
+        const first = await loader.loadHistoricalData();
+        const second = await loader.loadHistoricalData();
+        global.fetch = realFetch;
         
-        const start1 = Date.now();
-        await loader.loadHistoricalData();
-        const time1 = Date.now() - start1;
-        
-        const start2 = Date.now();
-        await loader.loadHistoricalData();
-        const time2 = Date.now() - start2;
-        
-        test('Cached load is faster', time2 < time1,
-            `First load: ${time1}ms, Cached load: ${time2}ms`);
-        
-        const speedup = (time1 / Math.max(time2, 1)).toFixed(1);
-        console.log(`  Speed improvement: ${speedup}x faster`);
+        test('First load fetches the data file once', fetches === 1, `fetch called ${fetches} times`);
+        test('Second load is served from the cache without fetching', fetches === 1 &&
+            JSON.stringify(second) === JSON.stringify(first));
         
         // Test 8: Error handling
         console.log('\n--- Test 8: Error Handling ---');

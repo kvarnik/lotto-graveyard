@@ -1,5 +1,13 @@
 # Implementation Plan: Lotto Graveyard
 
+> **Status: version 1 record.** This spec describes the first version of the app: a typed
+> question, AI fortunes from AWS Bedrock through a Lambda function, and the Rider-Waite
+> styling. The live site no longer uses the Lambda, `js/fortune-client.js`, `js/app.js` or
+> `css/main.css`. The current game (Mort's Quiz Night, `js/ledger-reading.js` and
+> `js/ticket-graveyard-app.js`) has no spec; see the README section "From Lambda and Bedrock
+> to pre-cached fortunes". Run this spec's tests with `npm run test:v1`.
+
+
 ## Overview
 
 The Lotto Graveyard is a static web application that analyzes Powerball lottery numbers against historical data and provides mystical tarot readings. Implementation uses vanilla JavaScript for the frontend, Python for the AWS Lambda fortune generator, and GitHub Actions for nightly data updates. The application features deterministic tarot card selection, in-browser OCR, and 1909 Rider-Waite artistic styling throughout.
@@ -57,7 +65,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Display inline error messages next to invalid fields
     - _Requirements: 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 1.15_
   
-  - [ ]* 3.3 Write property test for lottery number validation
+  - [x]* 3.3 Write property test for lottery number validation
+    - **Done:** `tests/unit/validation.test.js`, "Property 1" test, using seeded random cases from `tests/unit/random-cases.js` (seedrandom, 200 per property) instead of fast-check
     - **Property 1: Lottery Number Validation**
     - **Validates: Requirements 1.5, 1.6, 1.7, 1.8**
     - Use fast-check to generate random valid/invalid lottery numbers
@@ -162,7 +171,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Determine date range (earliest to latest drawing)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
   
-  - [ ]* 7.3 Write property test for historical match detection
+  - [x]* 7.3 Write property test for historical match detection
+    - **Done:** `tests/unit/test-analysis.js`, "Property 3", against generated registers, using seeded random cases from `tests/unit/random-cases.js` (seedrandom, 200 per property) instead of fast-check
     - **Property 3: Historical Match Detection**
     - **Validates: Requirements 3.1, 3.2, 3.3**
     - Generate random lottery numbers and historical drawings
@@ -170,7 +180,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Verify exact matches are detected when all 6 numbers match
     - Run minimum 100 iterations
   
-  - [ ]* 7.4 Write property test for closest match identification
+  - [x]* 7.4 Write property test for closest match identification
+    - **Done:** `tests/unit/test-analysis.js`, "Property 4", including ties and registers with no matches. It found that `_findClosestMatch` returned no drawing when nothing matched; fixed in `js/analysis.js`.
     - **Property 4: Closest Match Identification**
     - **Validates: Requirements 3.4**
     - Generate random lottery numbers and drawings with known best match
@@ -186,7 +197,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Return frequency object: `{ whiteBalls: { [num]: count }, powerball: count }`
     - _Requirements: 3.6, 3.7, 3.8, 3.9, 3.10_
   
-  - [ ]* 7.6 Write property test for frequency calculation accuracy
+  - [x]* 7.6 Write property test for frequency calculation accuracy
+    - **Done:** `tests/unit/test-analysis.js`, "Property 5". It found that `_calculateFrequency` counted the year back from today instead of from the latest drawing (task 7.5); fixed in `js/analysis.js`.
     - **Property 5: Frequency Calculation Accuracy**
     - **Validates: Requirements 3.6, 3.7, 3.8**
     - Generate random past-year drawings and lottery numbers
@@ -218,6 +230,7 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - _Requirements: 4.1, 4.2, 4.8, 4.9, 4.10, 4.11, 4.12_
   
   - [ ]* 8.3 Write unit tests for tombstone rendering
+    - **Partly covered:** `tests/unit/tombstone.test.js` and `tests/unit/test-tombstone.js` test epitaphs for exact-match, never-won and frequency results, rendering, ARIA labels and escaping. Layout at different viewport sizes isn't tested.
     - Test epitaph generation with various analysis results
     - Test exact match formatting
     - Test never-won formatting
@@ -234,7 +247,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Return cards with positions: ['past', 'present', 'future']
     - _Requirements: 7.2, 7.3_
   
-  - [ ]* 9.2 Write property test for deterministic card selection
+  - [x]* 9.2 Write property test for deterministic card selection
+    - **Done:** `tests/unit/test-tarot.js`, "Property 6", using seeded random cases from `tests/unit/random-cases.js` (seedrandom, 200 per property) instead of fast-check
     - **Property 6: Deterministic Card Selection**
     - **Validates: Requirements 7.2, 7.3**
     - Generate random lottery numbers and questions
@@ -242,7 +256,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Verify identical card sequences produced
     - Run minimum 100 iterations
   
-  - [ ]* 9.3 Write property test for card uniqueness
+  - [x]* 9.3 Write property test for card uniqueness
+    - **Done:** `tests/unit/test-tarot.js`, "Property 7", using seeded random cases from `tests/unit/random-cases.js` (seedrandom, 200 per property) instead of fast-check
     - **Property 7: Card Uniqueness**
     - **Validates: Requirements 7.4**
     - Generate random seeds (lottery numbers + questions)
@@ -250,7 +265,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Verify no card ID appears more than once
     - Run minimum 100 iterations
   
-  - [ ]* 9.4 Write property test for valid card selection
+  - [x]* 9.4 Write property test for valid card selection
+    - **Done:** `tests/unit/test-tarot.js`, "Property 8", using seeded random cases from `tests/unit/random-cases.js` (seedrandom, 200 per property) instead of fast-check
     - **Property 8: Valid Card Selection**
     - **Validates: Requirements 7.2**
     - Generate random seeds
@@ -268,7 +284,8 @@ The Lotto Graveyard is a static web application that analyzes Powerball lottery 
     - Display validation errors for empty or too-long questions
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 6.1, 6.2, 6.3_
   
-  - [ ]* 9.6 Write property test for question validation
+  - [x]* 9.6 Write property test for question validation
+    - **Done:** `tests/unit/test-tarot-validation.js`, "Property 2", using seeded random cases from `tests/unit/random-cases.js` (seedrandom, 200 per property) instead of fast-check
     - **Property 2: Question Validation**
     - **Validates: Requirements 6.4, 6.5, 6.6**
     - Generate random strings with varying lengths and content

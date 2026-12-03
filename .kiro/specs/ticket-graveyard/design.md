@@ -1,5 +1,12 @@
 # Design Document
 
+> **Status: version 1 record.** This spec describes the first version of the app: a typed
+> question, AI fortunes from AWS Bedrock through a Lambda function, and the Rider-Waite
+> styling. The live site no longer uses the Lambda, `js/fortune-client.js`, `js/app.js` or
+> `css/main.css`. The current game (Mort's Quiz Night, `js/ledger-reading.js` and
+> `js/ticket-graveyard-app.js`) has no spec; see the README section "From Lambda and Bedrock
+> to pre-cached fortunes". Run this spec's tests with `npm run test:v1`.
+
 ## Overview
 
 The Lotto Graveyard is a static web application that analyzes Powerball lottery numbers against historical data and provides mystical tarot readings. The system operates entirely in the browser except for AI-powered fortune generation, which uses an AWS Lambda function. The application features a 1909 Rider-Waite artistic theme throughout.
@@ -1223,6 +1230,25 @@ This feature uses a combination of **unit tests** (specific examples and edge ca
 - **Minimum 100 iterations per property test** (due to randomization)
 - Each property test MUST reference its design document property
 - Tag format: `Feature: ticket-graveyard, Property {number}: {property_text}`
+
+**As built:** the 8 properties are checked inside the existing Node test files rather than with
+fast-check, so the project needs no extra dependency. `tests/unit/random-cases.js` generates
+200 cases per property from a fixed seed with `seedrandom` (set `PROPERTY_SEED` to try another
+sample), and each failure names the case that broke. Each check carries the tag above.
+
+| Property | Test file |
+|---|---|
+| 1 Lottery Number Validation | `tests/unit/validation.test.js` |
+| 2 Question Validation | `tests/unit/test-tarot-validation.js` |
+| 3 Historical Match Detection | `tests/unit/test-analysis.js` |
+| 4 Closest Match Identification | `tests/unit/test-analysis.js` |
+| 5 Frequency Calculation Accuracy | `tests/unit/test-analysis.js` |
+| 6 Deterministic Card Selection | `tests/unit/test-tarot.js` |
+| 7 Card Uniqueness | `tests/unit/test-tarot.js` |
+| 8 Valid Card Selection | `tests/unit/test-tarot.js` |
+
+Run them all with `npm run test:v1`. Unlike fast-check, the generators don't shrink a
+failing case to a minimal one.
 
 **Property Test Implementation**:
 

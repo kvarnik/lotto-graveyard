@@ -87,14 +87,16 @@ The Lambda, CDK stack and `js/fortune-client.js` are still in the repo as the ve
 
 ## Built with Kiro
 
+The full write-up, covering the strategy, specs compared with vibe coding, steering, hooks, powers and testing, is in [docs/KIRO.md](docs/KIRO.md).
+
 | Kiro feature | Where | What it does |
 |---|---|---|
-| Specs | `.kiro/specs/ticket-graveyard/` | The original app: requirements, design (with 8 correctness properties) and tasks |
+| Specs | `.kiro/specs/ticket-graveyard/` | Version 1 of the app: requirements, design (with 8 correctness properties) and tasks. All 8 properties are tested (`npm run test:v1`). |
 | Specs | `.kiro/specs/funeral-march-redesign/` | The bold "Funeral March" visual redesign, whose tokens the current CSS still uses |
 | Steering | `.kiro/steering/mort-character.md` | Mort's voice, hard rules and the plain-twin rule. Loaded only for the files where Mort speaks (`fileMatch`). |
 | Steering | `.kiro/steering/tarotmancer.md` | Tomba's voice and the fortune format. Loaded only for `fortunes/**` and the fortune script. |
-| Hook | `.kiro/hooks/regenerate-fortunes.kiro.hook` | Manually triggered. Regenerates and commits the fortune pool. |
-| Hook | `.kiro/hooks/test-on-ledger-save.json` | Runs `npm test` automatically whenever `js/ledger-reading.js` is saved |
+| Hook | `.kiro/hooks/regenerate-fortunes.kiro.hook` | Manually triggered. Regenerates and commits the fortune pool. Uses the legacy IDE hook format, because the current format has no manual trigger. |
+| Hook | `.kiro/hooks/test-on-ledger-save.json` | Runs `npm test` whenever the Kiro agent saves `js/ledger-reading.js` (`PostFileSave` trigger) |
 | Power | `.kiro/powers/tarotmancer/` | Generates, checks, replaces, commits and restores the fortunes |
 | Power | `.kiro/powers/kiroween-judge/` | Scores the project offline against the Kiroween 2026 rules and suggests improvements |
 
@@ -147,11 +149,11 @@ npm test
 - `tests/ledger-reading.test.js` builds a full game for every white ball in every slot, every Powerball, edge-case and real winning tickets, synthetic data for the tie and never-matched paths, and 20,000 random tickets. It checks every round, every answer (including time-outs), the tombstone, the cards and the guess, and that no text contains `undefined`, `NaN` or `null`.
 - `node scripts/fortunes.js check` validates the fortune pool.
 
-In Kiro, saving `js/ledger-reading.js` runs `npm test` automatically (hook: `.kiro/hooks/test-on-ledger-save.json`).
+In Kiro, `npm test` runs automatically whenever the agent saves `js/ledger-reading.js` (hook: `.kiro/hooks/test-on-ledger-save.json`). File hooks fire on the agent's edits, not on edits you make by hand, so run `npm test` yourself after manual changes.
 
 The rest are from version 1:
 
-- `tests/unit/`: Node tests for the version 1 modules (analysis, data loader, tarot, tombstone, validation). Run each with `node`, for example `node tests/unit/validation.test.js`.
+- `tests/unit/`: Node tests for the version 1 modules (analysis, data loader, tarot, tombstone, validation). They include checks for all 8 correctness properties in `.kiro/specs/ticket-graveyard/design.md`, each run over 200 seeded random cases. Run them all with `npm run test:v1`, or one at a time with `node`, for example `node tests/unit/validation.test.js`. `npm run test:all` runs both sets.
 - `tests/browser/`: manual test pages. Serve the repo root and open them in a browser, for example `http://localhost:8000/tests/browser/webcam-test.html`.
 
 ## Regenerate the fortunes

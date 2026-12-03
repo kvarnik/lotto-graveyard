@@ -8,7 +8,9 @@
     "serve": "npx http-server -p 8000 -c-1",
     "deploy:github": "./scripts/deploy-github-pages.sh",
     "deploy:s3": "./scripts/deploy-s3.sh",
-    "test": "node tests/ledger-reading.test.js && node scripts/fortunes.js check"
+    "test": "node tests/ledger-reading.test.js && node scripts/fortunes.js check",
+    "test:v1": "node tests/run-v1.js",
+    "test:all": "npm test && npm run test:v1"
   },
   "repository": {
     "type": "git",
@@ -21,7 +23,7 @@
     "analysis",
     "mystical"
   ],
-  "author": "",
+  "author": "kvarnik",
   "license": "GPL-3.0-only",
   "devDependencies": {
     "http-server": "^14.1.1"

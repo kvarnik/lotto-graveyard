@@ -1,5 +1,26 @@
 # Funeral March Redesign - Tasks
 
+## Status
+
+Tasks 1–11 shipped on `redesign/funeral-march` and are on `main`. The Funeral March page
+(`css/main.css`, `js/app.js`) was later replaced by the Inkwell ledger design in
+`css/ticket-graveyard.css`. That file keeps this spec's tokens (`--mustard`, `--ink`, `--cream`,
+`--paper`, `--red`, Bungee and Bricolage Grotesque) and its 3px ink borders and offset shadows.
+
+- [x] 1. Setup Branch & Fonts (commit "Setup: Add Bungee and Bricolage Grotesque fonts")
+- [x] 2. CSS Variables & Base Styles ("CSS: Add Funeral March design tokens and base styles")
+- [x] 3. Hero Section HTML ("HTML: Add hero share card and procession SVG")
+- [x] 4. Hero Section CSS ("CSS: Style hero card and share buttons")
+- [x] 5. Tombstone Input Styling ("CSS: Style tombstone inputs and submit button")
+- [x] 6. Buttons & Submit CTA (same commit as task 5)
+- [x] 7. Results Tombstone & All Sections ("CSS: Style tombstone results and all sections")
+- [x] 8. Footer & Utility Classes (footer markup in "Meta: Add Open Graph, Twitter Card tags, and update footer"; utilities in tasks 5 and 7)
+- [x] 9. Desktop Responsive Layout ("CSS: Add desktop responsive layout", then "Fix: Center hero card, constrain component widths, improve responsive layout")
+- [x] 10. JavaScript for Share Buttons ("JS: Add Web Share API and toast notifications")
+- [x] 11. Social Meta Tags ("Meta: Add Open Graph, Twitter Card tags, and update footer")
+- [ ] 12. QA & Testing. The checklist was written ("Docs: Add redesign summary and testing checklist"), but no results were recorded.
+- [ ] 13. PR Preparation. The repo has no record of a PR or of the before/after screenshots. The commits are on `main`.
+
 ## Overview
 
 This is a **CSS reskin + minimal HTML additions** to transform the Lotto Graveyard from grayscale Rider-Waite to the bold Funeral March aesthetic. The existing HTML structure, JavaScript, and all functionality stay intact.

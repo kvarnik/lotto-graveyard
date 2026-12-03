@@ -132,6 +132,23 @@ test('Question with only spaces in middle should be valid', () => {
     assertTrue(result.valid, 'Spaces in middle validation');
 });
 
+// Feature: ticket-graveyard, Property 2: Question Validation
+// Validates: Requirements 6.4, 6.5, 6.6
+const { RUNS, forAll } = require('./random-cases.js');
+test(`Property 2: valid iff 1+ non-whitespace chars and at most 200 chars (${RUNS} cases)`, () => {
+    const problem = forAll('property-2', (rng) => {
+        // Lengths up to 260 so the 200-char limit is crossed; whitespace-heavy alphabet
+        const q = rng.string(260, rng.int(0, 1) ? ' \t\n' : 'ab ?\n');
+        const expected = q.trim().length > 0 && q.length <= 200;
+        const result = tarot.validateQuestion(q);
+        if (result.valid !== expected) {
+            return `${JSON.stringify(q.slice(0, 40))}… (length ${q.length}): expected valid=${expected}, got ${result.valid}`;
+        }
+        return null;
+    });
+    if (problem) throw new Error(problem);
+});
+
 console.log('\n=== Test Results ===\n');
 console.log(`Passed: ${passed}`);
 console.log(`Failed: ${failed}`);
