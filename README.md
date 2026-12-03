@@ -2,6 +2,8 @@
 
 **Play it: [lottograveyard.com](https://lottograveyard.com)**
 
+**Watch the demo: [Lotto Graveyard on YouTube](https://youtu.be/7wiyWJ4DXfY)**
+
 A game show for losing lottery tickets. Enter your Powerball numbers and Mort, the gravedigger who keeps the Burial Register, quizzes you on how badly they've done across every drawing since 2015. Then he carves them a tombstone. Tomba, the fortune teller at the back of the yard, reads three tarot cards for them. You leave with a torn page from the register to share.
 
 ![The Tonight's Contestant page of the Burial Register. On the left page, an etching of Mort, a lottery ball in a top hat holding a lantern and a shovel, says: "Five white balls, 1 to 69. Then the red one, 1 to 26. The hand writes them in, I comment." On the right page, a register line holds the white balls 42, 28, 16, 15 and 8 and the red Powerball 4, each under a small skull, with buttons for Scan ticket instead, Use the sample ticket, Back and Let's dig.](assets/lotto-graveyard-capture.png)
